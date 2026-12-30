@@ -1364,5 +1364,1704 @@
     "coordinateSource": "https://github.com/Yao9888/earth-roulette/blob/v20/data.js",
     "existing": true,
     "batch": "V21"
+  },
+  {
+    "cn": "乞力马扎罗国家公园",
+    "en": "Kilimanjaro National Park",
+    "country": "坦桑尼亚",
+    "lat": -3.06667,
+    "lon": 37.36667,
+    "region": "非洲",
+    "topics": [
+      "high",
+      "wonders",
+      "volcano",
+      "parks"
+    ],
+    "films": [
+      [
+        "BV1BnPpeaEBp",
+        "新手登顶乞力马扎罗雪山｜非洲之巅",
+        "自然实景"
+      ],
+      [
+        "BV15TpmzYEw3",
+        "登顶乞力马扎罗的沿途风景：从雨林到荒野到雪山",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/403/",
+    "coordinateSource": "https://whc.unesco.org/en/list/403/",
+    "reason": "坦桑尼亚国家公园，非洲最高山，火山地貌",
+    "batch": "V22"
+  },
+  {
+    "cn": "马特洪峰",
+    "en": "Matterhorn",
+    "country": "瑞士／意大利",
+    "lat": 45.97641,
+    "lon": 7.65862,
+    "region": "欧洲",
+    "topics": [
+      "high"
+    ],
+    "films": [
+      [
+        "BV1XS421X7nc",
+        "「4K风光延时摄影」瑞士马特洪峰日照金山 Matterhorn",
+        "自然实景"
+      ],
+      [
+        "s-Vc_pToYOU",
+        "【Stephen同遊 純白瑞士】征服 Matterhorn 馬特洪峰 冰川3000 巔峰吊橋 Peak Walk 超震撼 | 奢華名流小鎮 Gstaad 🇨🇭 EP3 | #Stephen吃喝玩樂",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.myswitzerland.com/en-us/destinations/matterhorn-symbol-for-switzerland/",
+    "coordinateSource": "https://www.peakbagger.com/peak.aspx?pid=10027",
+    "reason": "瑞意边界阿尔卑斯山标志性金字塔状峰",
+    "batch": "V22"
+  },
+  {
+    "cn": "珠穆朗玛峰",
+    "en": "Mount Everest",
+    "country": "中国／尼泊尔",
+    "lat": 27.983,
+    "lon": 86.933,
+    "region": "亚洲",
+    "topics": [
+      "high",
+      "wonders"
+    ],
+    "films": [
+      [
+        "BV1xT4219714",
+        "徒步14天探访世界最高峰珠穆朗玛全记录｜百国旅行第21国-尼泊尔（4）",
+        "自然实景"
+      ],
+      [
+        "MQV9_11C0vA",
+        "EVEREST 4K 🏔️ Base Camp Trek, Mount Everest Summit View ＆ Majestic Nepal",
+        "自然实景"
+      ]
+    ],
+    "source": "https://collections.tepapa.govt.nz/place/2025893",
+    "coordinateSource": "https://collections.tepapa.govt.nz/place/2025893",
+    "reason": "喜马拉雅山世界最高峰，博物馆地名坐标",
+    "batch": "V22"
+  },
+  {
+    "cn": "阿空加瓜山",
+    "en": "Aconcagua",
+    "country": "阿根廷",
+    "lat": -32.653099,
+    "lon": -70.012088,
+    "region": "南美洲",
+    "topics": [
+      "high"
+    ],
+    "films": [
+      [
+        "Lm79O2Qakkc",
+        "Aconcagua 2023 en 4K - Cumbre expedición - Documental completo",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.argentina.gob.ar/ciencia/conae/educacion-y-formacion-masiva/materiales-educativos/cerro-aconcagua-mendoza-sentinel-2a-msi-28-de-febrero-de-2017",
+    "coordinateSource": "https://www.peakbagger.com/peak.aspx?pid=8594",
+    "reason": "安第斯山脉最高峰；专门登山地理数据库峰顶坐标",
+    "batch": "V22"
+  },
+  {
+    "cn": "德纳里国家公园",
+    "en": "Denali National Park",
+    "country": "美国",
+    "lat": 63.297775,
+    "lon": -151.052657,
+    "region": "北美洲",
+    "topics": [
+      "high",
+      "parks"
+    ],
+    "films": [
+      [
+        "t1XxXY5JHIs",
+        "Denali [4K UHD] Caribou, Moose, Bear + Savage Alpine and Horseshoe Lake Hikes",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.nps.gov/dena/planyourvisit/directions.htm",
+    "coordinateSource": "https://www.recreation.gov/gateways/2658",
+    "reason": "美国国家公园，包含德纳里高山及苔原",
+    "batch": "V22"
+  },
+  {
+    "cn": "库克山",
+    "en": "Aoraki Mount Cook",
+    "country": "新西兰",
+    "lat": -43.5951,
+    "lon": 170.14184,
+    "region": "大洋洲",
+    "topics": [
+      "high"
+    ],
+    "films": [
+      [
+        "sv8RoaHiLDk",
+        "[4K]紐西蘭庫克山直升機Snow landing,Aoraki/Mount Cook, 30分鐘過程..",
+        "自然实景"
+      ]
+    ],
+    "source": "https://en.wikipedia.org/wiki/Aoraki_/_Mount_Cook",
+    "coordinateSource": "https://www.peakbagger.com/peak.aspx?pid=11737",
+    "reason": "南阿尔卑斯山新西兰最高峰，登山数据库峰顶坐标",
+    "batch": "V22"
+  },
+  {
+    "cn": "勃朗峰",
+    "en": "Mont Blanc",
+    "country": "法国／意大利",
+    "lat": 45.833,
+    "lon": 6.864,
+    "region": "欧洲",
+    "topics": [
+      "high"
+    ],
+    "films": [
+      [
+        "BV1984y1i7Fn",
+        "暴风雪中的环勃朗峰徒步Tour du Mont Blanc - TMB（带功略）",
+        "自然实景"
+      ],
+      [
+        "BV1UW411j7Fx",
+        "环勃郎峰徒步旅行 Vlog #2 TMB Tour Du Mont Blanc",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.geonames.org/3181986",
+    "coordinateSource": "https://www.geonames.org/3181986",
+    "reason": "阿尔卑斯山脉高峰；GeoNames 山峰地名坐标",
+    "batch": "V22"
+  },
+  {
+    "cn": "彩虹山",
+    "en": "Vinicunca",
+    "country": "秘鲁",
+    "lat": -13.86903,
+    "lon": -71.30355,
+    "region": "南美洲",
+    "topics": [
+      "high",
+      "wonders"
+    ],
+    "films": [
+      [
+        "s0G01bn2ju4",
+        "Rainbow Mountain, Peru [Amazing Places 4K]",
+        "自然实景"
+      ],
+      [
+        "EEzNCdM6Dl0",
+        "Vinicunca Rainbow Mountain 4k | The Most Impressive Hike in Peru | PERU VIP 🇵🇪",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.peru.travel/es/inspirate/vinicunca-la-hermosa-montana-de-los-siete-colores",
+    "coordinateSource": "https://www.tourvinicuncaperu.com/en/climate-in-the-rainbow-mountain/",
+    "reason": "秘鲁安第斯山高海拔多色山体",
+    "batch": "V22"
+  },
+  {
+    "cn": "乌尤尼盐沼",
+    "en": "Salar de Uyuni",
+    "country": "玻利维亚",
+    "lat": -20.2296,
+    "lon": -67.3972,
+    "region": "南美洲",
+    "topics": [
+      "desert",
+      "wonders"
+    ],
+    "films": [
+      [
+        "Pn2rAzBkRzM",
+        "Salar de Uyuni | 4 Day Tour | Bolivia | Cinematic Drone Video 4K",
+        "自然实景"
+      ],
+      [
+        "i394s4XDh-I",
+        "UYUNI SALT FLATS, ALL-INCLUSIVE ONE-DAY TOUR, MIRROR EFFECT | BOLIVIA | 4K |",
+        "自然实景"
+      ]
+    ],
+    "source": "https://repo.dgfi.tum.de/en/1643/",
+    "coordinateSource": "https://repo.dgfi.tum.de/en/1643/",
+    "reason": "玻利维亚大型盐沼，水文时序数据库代表点",
+    "batch": "V22"
+  },
+  {
+    "cn": "纳米布沙漠·索苏斯弗雷",
+    "en": "Sossusvlei",
+    "country": "纳米比亚",
+    "lat": -24.73665,
+    "lon": 15.3082,
+    "region": "非洲",
+    "topics": [
+      "desert",
+      "wonders"
+    ],
+    "films": [
+      [
+        "dfhRM9xxZ9w",
+        "Exploring the Mysterious Beauty of Sossusvlei, Namibia: A Journey of Discovery",
+        "自然实景"
+      ],
+      [
+        "BV1LN411s7iP",
+        "纳米比亚一周公路旅行，看这片自然的非洲大地｜死亡谷｜沙漠海洋的火烈鸟｜红沙漠｜45号沙丘｜鲸鱼港出海｜Vlog",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.sossusvlei.org/attractions/sossusvlei/",
+    "coordinateSource": "https://www.geonames.org/10227164/sossusvlei.html",
+    "reason": "纳米布沙漠红色沙丘与盐盆景观",
+    "batch": "V22"
+  },
+  {
+    "cn": "瓦迪拉姆",
+    "en": "Wadi Rum",
+    "country": "约旦",
+    "lat": 29.63972,
+    "lon": 35.43389,
+    "region": "亚洲",
+    "topics": [
+      "desert",
+      "wonders"
+    ],
+    "films": [
+      [
+        "ZJ6fQhE4pcY",
+        "Wadi Rum, Jordan [Amazing Places 4K]",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1377/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1377/",
+    "reason": "约旦瓦迪拉姆保护区沙岩峡谷及沙漠",
+    "batch": "V22"
+  },
+  {
+    "cn": "撒哈拉·锡瓦绿洲",
+    "en": "Siwa Oasis",
+    "country": "埃及",
+    "lat": 29.21629,
+    "lon": 25.55287,
+    "region": "非洲",
+    "topics": [
+      "desert"
+    ],
+    "films": [
+      [
+        "E6x9ckgWekA",
+        "72 hours in the most magical oasis town in Sahara Desert! Salt Lakes and crazy Dune Bashing in Egypt",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.geonames.org/347860/siwa-oasis.html",
+    "coordinateSource": "https://www.geonames.org/347860/siwa-oasis.html",
+    "reason": "埃及西部撒哈拉盐湖绿洲",
+    "batch": "V22"
+  },
+  {
+    "cn": "戈壁·洪戈尔沙丘",
+    "en": "Khongoryn Els",
+    "country": "蒙古国",
+    "lat": 43.73333,
+    "lon": 102.33333,
+    "region": "亚洲",
+    "topics": [
+      "desert"
+    ],
+    "films": [
+      [
+        "QOAReJjrfn4",
+        "[4K] 🇲🇳Post-COVID Mongolia Travel🇲🇳 - Khongoryn Els, the 'Singing Sand Dunes' (The Largest Sand ",
+        "自然实景"
+      ],
+      [
+        "BtjmsZXgFi8",
+        "#03: Dalanzadgad to Khongoryn Els",
+        "自然实景"
+      ]
+    ],
+    "source": "https://mapcarta.com/16406798",
+    "coordinateSource": "https://mapcarta.com/16406798",
+    "reason": "蒙古国戈壁洪戈尔沙丘带",
+    "batch": "V22"
+  },
+  {
+    "cn": "白沙国家公园",
+    "en": "White Sands National Park",
+    "country": "美国",
+    "lat": 32.779079,
+    "lon": -106.333346,
+    "region": "北美洲",
+    "topics": [
+      "desert",
+      "parks"
+    ],
+    "films": [
+      [
+        "nFgw8Caz6kc",
+        "White Sands Best Hikes, Dune Sledding, ＆ AMAZING SUNSET SPOT! National Park Guide [4K]",
+        "自然实景"
+      ],
+      [
+        "OHZnYm_xf8k",
+        "WHITE SANDS National Park in 4K | FULL TIME Truck Camper Living | Van Life",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.nps.gov/whsa/planyourvisit/directions.htm",
+    "coordinateSource": "https://www.recreation.gov/gateways/2979",
+    "reason": "美国白色石膏沙丘国家公园",
+    "batch": "V22"
+  },
+  {
+    "cn": "乌鲁鲁-卡塔丘塔国家公园",
+    "en": "Uluru-Kata Tjuta National Park",
+    "country": "澳大利亚",
+    "lat": -25.3415,
+    "lon": 131.0354,
+    "region": "大洋洲",
+    "topics": [
+      "desert",
+      "wonders",
+      "parks"
+    ],
+    "films": [
+      [
+        "BV1EC4y1M71Z",
+        "在世界的中心，追一场浪漫不渝的梦吧！|4K乌鲁鲁旅拍-澳大利亚北领地",
+        "自然实景"
+      ],
+      [
+        "-Jpc6UWMoG0",
+        "Uluru-Kata Tjuta National Park in 4K Timelapse",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.ntlis.nt.gov.au/placenames/print_extract.jsp?id=10532",
+    "coordinateSource": "https://www.ntlis.nt.gov.au/placenames/print_extract.jsp?id=10532",
+    "reason": "北领地官方地名记录；澳洲中部红色巨岩",
+    "batch": "V22"
+  },
+  {
+    "cn": "伊卢利萨特冰峡湾",
+    "en": "Ilulissat Icefjord",
+    "country": "格陵兰",
+    "lat": 69.13333,
+    "lon": -49.5,
+    "region": "北美洲",
+    "topics": [
+      "polar",
+      "wonders"
+    ],
+    "films": [
+      [
+        "bthnOfUP024",
+        "ILULISSAT ICEFJORD 4K - ICEBERGS of GREENLAND",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1149/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1149/",
+    "reason": "格陵兰世界遗产冰川峡湾",
+    "batch": "V22"
+  },
+  {
+    "cn": "约库尔萨龙冰河湖",
+    "en": "Jokulsarlon",
+    "country": "冰岛",
+    "lat": 64.0784,
+    "lon": -16.2306,
+    "region": "欧洲",
+    "topics": [
+      "polar",
+      "lakes"
+    ],
+    "films": [
+      [
+        "z2TlsfspHM0",
+        "[4K] Jökulsárlón Glacial Lagoon Boat Ride ＆ Walking Tour | Iceland",
+        "自然实景"
+      ]
+    ],
+    "source": "https://nat.is/jokulsarlon/",
+    "coordinateSource": "https://nat.is/jokulsarlon/",
+    "reason": "冰岛冰川融水湖与浮冰",
+    "batch": "V22"
+  },
+  {
+    "cn": "佩里托莫雷诺冰川",
+    "en": "Perito Moreno Glacier",
+    "country": "阿根廷",
+    "lat": -50.47917,
+    "lon": -73.06611,
+    "region": "南美洲",
+    "topics": [
+      "polar",
+      "wonders"
+    ],
+    "films": [
+      [
+        "mwvKg7cSGac",
+        "GLACIAR PERITO MORENO Walking Tour | SANTA CRUZ 4K",
+        "自然实景"
+      ]
+    ],
+    "source": "https://iugs-geoheritage.org/geoheritage_sites/perito-moreno-glacier/",
+    "coordinateSource": "https://iugs-geoheritage.org/geoheritage_sites/perito-moreno-glacier/",
+    "reason": "国际地质科学联合会地质遗产地，巴塔哥尼亚冰川（非地理极地，冰雪专题）",
+    "batch": "V22"
+  },
+  {
+    "cn": "斯瓦尔巴群岛·巴伦支堡",
+    "en": "Barentsburg",
+    "country": "挪威",
+    "lat": 78.066667,
+    "lon": 14.25,
+    "region": "欧洲",
+    "topics": [
+      "polar"
+    ],
+    "films": [
+      [
+        "NE40-xC107E",
+        "Exploring an Abandoned Soviet Town in the Arctic (Barentsburg)",
+        "自然实景"
+      ]
+    ],
+    "source": "https://en.wikipedia.org/wiki/Barentsburg",
+    "coordinateSource": "https://psmsl.org/data/obtaining/stations/541.php",
+    "reason": "北极斯瓦尔巴群岛聚落，海平面站代表点",
+    "batch": "V22"
+  },
+  {
+    "cn": "丘吉尔镇",
+    "en": "Churchill Manitoba",
+    "country": "加拿大",
+    "lat": 58.780833,
+    "lon": -94.186944,
+    "region": "北美洲",
+    "topics": [
+      "polar"
+    ],
+    "films": [
+      [
+        "RFjqJiGl54U",
+        "The Best Place to See Polar Bears (Churchill, Manitoba in Canada 🇨🇦)",
+        "自然实景"
+      ],
+      [
+        "mbmMaV7Gjao",
+        "Polar Bear Capital of the World in Churchill Manitoba | Explore Canada",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.gov.mb.ca/sd/eal/registries/5803churchill/eap.pdf#page=23",
+    "coordinateSource": "https://geonames.nrcan.gc.ca/search-place-names/unique?id=GAFAB",
+    "reason": "加拿大哈德逊湾苔原与北极熊观察地",
+    "batch": "V22"
+  },
+  {
+    "cn": "维多利亚湖",
+    "en": "Lake Victoria",
+    "country": "坦桑尼亚／乌干达／肯尼亚",
+    "lat": -1.428075,
+    "lon": 33.00293,
+    "region": "非洲",
+    "topics": [
+      "lakes"
+    ],
+    "films": [
+      [
+        "LWV-AmXGfTo",
+        "The Final Stretch Around Lake Victoria! | Usenge → Port Bunyala",
+        "自然实景"
+      ],
+      [
+        "Tp9eDvFKxWI",
+        "Final Episode | We Completed Our Road Trip Around Lake Victoria | Lake Victoria Circuit | Liv Kenya",
+        "自然实景"
+      ]
+    ],
+    "source": "https://iaglr.org/lakes/profile/victoria/",
+    "coordinateSource": "https://iaglr.org/lakes/profile/victoria/",
+    "reason": "东非大湖，国际大型湖泊研究协会资料",
+    "batch": "V22"
+  },
+  {
+    "cn": "提提喀喀湖",
+    "en": "Lake Titicaca",
+    "country": "秘鲁／玻利维亚",
+    "lat": -15.8715,
+    "lon": -69.343,
+    "region": "南美洲",
+    "topics": [
+      "lakes",
+      "high"
+    ],
+    "films": [
+      [
+        "YTdC7a-6k1w",
+        "出發去最後一個國家秘魯!! | 的的喀喀湖 Lake Titicaca Peru | 88日中南美EP33",
+        "自然实景"
+      ],
+      [
+        "c7n87kqbqaQ",
+        "Lake Titicaca [Amazing Places 4K]",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/tentativelists/5080/",
+    "coordinateSource": "https://repo.dgfi.tum.de/en/181/",
+    "reason": "安第斯高原跨国大湖，水文时序数据库代表点",
+    "batch": "V22"
+  },
+  {
+    "cn": "普卡基湖",
+    "en": "Lake Pukaki",
+    "country": "新西兰",
+    "lat": -44.0585,
+    "lon": 170.181,
+    "region": "大洋洲",
+    "topics": [
+      "lakes"
+    ],
+    "films": [
+      [
+        "ltWaSh-lvQ0",
+        "Lake Pukaki New Zealand | Drone New Zealand | New Zealand Walking Tours 4K | South Island",
+        "自然实景"
+      ],
+      [
+        "A14Sg-h27xg",
+        "New Zealand Travel vlog 🇳🇿 Aoraki Mount Cook 😎 HOOKER VALLEY Hiking☃️新西兰南岛雪山 • Lake Pukaki ＆ Snow",
+        "自然实景"
+      ]
+    ],
+    "source": "https://collections.tepapa.govt.nz/place/2815553",
+    "coordinateSource": "https://repo.dgfi.tum.de/en/11414/",
+    "reason": "新西兰南岛冰川湖",
+    "batch": "V22"
+  },
+  {
+    "cn": "露易丝湖",
+    "en": "Lake Louise",
+    "country": "加拿大",
+    "lat": 51.4116666,
+    "lon": -116.2280556,
+    "region": "北美洲",
+    "topics": [
+      "lakes",
+      "wonders"
+    ],
+    "films": [
+      [
+        "BV1eh4y1S7bH",
+        "班芙美景大赏（2）：弓谷大道+露易丝湖+梦莲湖〖庄也杂谈加拿大146〗",
+        "自然实景"
+      ],
+      [
+        "cESD4Eg7210",
+        "LAKE LOUISE | ALBERTA , CANADA - A TRAVEL TOUR - UHD 4K",
+        "自然实景"
+      ]
+    ],
+    "source": "https://parks.canada.ca/pn-np/ab/banff/visit/les10-top10/louise",
+    "coordinateSource": "https://geonames.nrcan.gc.ca/search-place-names/unique?id=IAFIG",
+    "reason": "加拿大落基山冰川湖，官方地名记录的湖体位置",
+    "batch": "V22"
+  },
+  {
+    "cn": "莫雷恩湖",
+    "en": "Moraine Lake",
+    "country": "加拿大",
+    "lat": 51.3225,
+    "lon": -116.1855556,
+    "region": "北美洲",
+    "topics": [
+      "lakes",
+      "wonders"
+    ],
+    "films": [
+      [
+        "rIl3RGF0PQY",
+        "Moraine Lake – Banff National Park’s Iconic Blue Jewel | Alberta, Canada 4K",
+        "自然实景"
+      ]
+    ],
+    "source": "https://parks.canada.ca/pn-np/ab/banff/visit/les10-top10/louise",
+    "coordinateSource": "https://geonames.nrcan.gc.ca/search-place-names/unique?id=IALHP",
+    "reason": "班夫国家公园的冰川湖",
+    "batch": "V22"
+  },
+  {
+    "cn": "九寨沟",
+    "en": "Jiuzhaigou Valley",
+    "country": "中国",
+    "lat": 33.08333,
+    "lon": 103.91667,
+    "region": "亚洲",
+    "topics": [
+      "lakes",
+      "wonders",
+      "falls"
+    ],
+    "films": [
+      [
+        "BV1uTUKBXEL2",
+        "九寨沟vlog｜长海｜五彩池｜树正群海｜老虎海｜原始森林｜五花海｜珍珠滩",
+        "自然实景"
+      ],
+      [
+        "BV1bEe6zwEMU",
+        "[4K HDR] 带你漫步人间仙境九寨沟 | 漫游中国 | 四川 | 云旅行 沉浸式 漫步 旅行 风景 Pocket3",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/637/",
+    "coordinateSource": "https://whc.unesco.org/en/list/637/maps/",
+    "reason": "九寨沟世界遗产景区，多彩湖泊群与瀑布，采用景区代表点",
+    "batch": "V22"
+  },
+  {
+    "cn": "西湖",
+    "en": "West Lake Hangzhou",
+    "country": "中国",
+    "lat": 30.2375,
+    "lon": 120.140833,
+    "region": "亚洲",
+    "topics": [
+      "lakes"
+    ],
+    "films": [
+      [
+        "BV1Gj411x7on",
+        "最美人间西湖景，带你游杭州西湖 | 漫游中国 | 杭州 西湖 | 云旅行 沉浸式 漫步 POV 旅行 白噪音 4K60",
+        "自然实景"
+      ],
+      [
+        "BV1tJubzvEvs",
+        "杭州西湖 城市漫步 旅游 4K｜湖滨商店街｜西湖十景｜曲院风荷｜水雾荷花 银泰商圈｜Apple苹果商店｜延安路商店街｜工联CC商场｜苏堤春晓",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1334/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1334/maps",
+    "reason": "杭州西湖文化景观，世界遗产代表点",
+    "batch": "V22"
+  },
+  {
+    "cn": "布莱德湖",
+    "en": "Lake Bled",
+    "country": "斯洛文尼亚",
+    "lat": 46.36389,
+    "lon": 14.09694,
+    "region": "欧洲",
+    "topics": [
+      "lakes"
+    ],
+    "films": [
+      [
+        "BV1S8bPzJEat",
+        "斯洛文尼亚布莱德湖",
+        "自然实景"
+      ],
+      [
+        "yzDPjzyl-ek",
+        "Walking around LAKE BLED / Slovenia 🇸🇮 - 4K 60fps (UHD)",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.marineregions.org/gazetteer.php?id=31228&p=details",
+    "coordinateSource": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1186434/Slovenia_Toponymic_Factfile.pdf#page=10",
+    "reason": "斯洛文尼亚特色冰川湖，英国地名官方资料",
+    "batch": "V22"
+  },
+  {
+    "cn": "科莫湖",
+    "en": "Lake Como",
+    "country": "意大利",
+    "lat": 46.0079,
+    "lon": 9.2608,
+    "region": "欧洲",
+    "topics": [
+      "lakes"
+    ],
+    "films": [
+      [
+        "spol4znVaVU",
+        "🇮🇹 Walking Into the Movie Scene | Lake Como, Italy 4K 義大利科莫湖",
+        "自然实景"
+      ],
+      [
+        "vsdr2rfIS3g",
+        "Lake Como Walking Tour 2026 🇮🇹 | 4K UHD Virtual Walk | Relaxing Travel",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.sciencedirect.com/science/article/pii/S0031018207005172",
+    "coordinateSource": "https://mapcarta.com/Lake_Como",
+    "reason": "意大利南阿尔卑斯山冰川湖，水体地图代表点",
+    "batch": "V22"
+  },
+  {
+    "cn": "纳木错",
+    "en": "Namtso",
+    "country": "中国",
+    "lat": 30.716,
+    "lon": 90.645,
+    "region": "亚洲",
+    "topics": [
+      "lakes",
+      "high"
+    ],
+    "films": [
+      [
+        "BV1Dy4y1r72x",
+        "西藏·纳木错 座落在苍蓝天空的圣湖〖4K VLOG〗",
+        "自然实景"
+      ]
+    ],
+    "source": "https://geodoi.ac.cn/weben/geodoi.aspx?Id=1366",
+    "coordinateSource": "https://geodoi.ac.cn/weben/geodoi.aspx?Id=1366",
+    "reason": "青藏高原高海拔湖泊，地理研究数据库经纬范围中点",
+    "batch": "V22"
+  },
+  {
+    "cn": "维多利亚瀑布",
+    "en": "Victoria Falls",
+    "country": "赞比亚／津巴布韦",
+    "lat": -17.92453,
+    "lon": 25.85539,
+    "region": "非洲",
+    "topics": [
+      "falls",
+      "wonders"
+    ],
+    "films": [
+      [
+        "BV198jT6XEx3",
+        "环球旅行2194天：直升机看维多利亚大瀑布，还看见好几条彩虹",
+        "自然实景"
+      ],
+      [
+        "GtA6kyk4mgw",
+        "Victoria Falls | Complete Guide to all Viewpoints | Zimbabwe August 2021 | 4K-Video",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/509/",
+    "coordinateSource": "https://whc.unesco.org/en/list/509/",
+    "reason": "赞比亚与津巴布韦交界宽幅瀑布世界遗产",
+    "batch": "V22"
+  },
+  {
+    "cn": "安赫尔瀑布",
+    "en": "Angel Falls",
+    "country": "委内瑞拉",
+    "lat": 5.96754,
+    "lon": -62.53554,
+    "region": "南美洲",
+    "topics": [
+      "falls",
+      "wonders"
+    ],
+    "films": [
+      [
+        "BV13x411M7op",
+        "委内瑞拉。安赫尔瀑布。空中视频_〖720P版本+8K版〗",
+        "自然实景"
+      ],
+      [
+        "xUTVM4AQEO0",
+        "Angel Falls Flight and Jungle Hike: A Journey Like No Other",
+        "自然实景"
+      ]
+    ],
+    "source": "https://mapcarta.com/32260288",
+    "coordinateSource": "https://mapcarta.com/32260288",
+    "reason": "委内瑞拉高落差瀑布，地图水体要素坐标",
+    "batch": "V22"
+  },
+  {
+    "cn": "塞里雅兰瀑布",
+    "en": "Seljalandsfoss",
+    "country": "冰岛",
+    "lat": 63.61561,
+    "lon": -19.98861,
+    "region": "欧洲",
+    "topics": [
+      "falls"
+    ],
+    "films": [
+      [
+        "BV1kiY4zEEXW",
+        "冰岛 | 塞里雅兰瀑布 | 原来这里也有水帘洞",
+        "自然实景"
+      ],
+      [
+        "MRLfVTZGsmc",
+        "[4K] Seljalandsfoss Waterfall Walking Tour | Iceland #amazing",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.south.is/en/destinations/nature/waterfalls/seljalandsfoss-waterfall",
+    "coordinateSource": "https://www.travelreykjavik.com/attractions/seljalandsfoss-waterfall",
+    "reason": "冰岛可以从瀑布后方观察的代表性景观",
+    "batch": "V22"
+  },
+  {
+    "cn": "斯科加瀑布",
+    "en": "Skogafoss",
+    "country": "冰岛",
+    "lat": 63.533333,
+    "lon": -19.516667,
+    "region": "欧洲",
+    "topics": [
+      "falls"
+    ],
+    "films": [
+      [
+        "XTsvldvO-uQ",
+        "Beyond Skógafoss: Iceland’s Waterfall Way Hike in 4K",
+        "自然实景"
+      ],
+      [
+        "_KMCXd-6cgg",
+        "Iceland Walking Tour - Skógafoss [4K]",
+        "自然实景"
+      ]
+    ],
+    "source": "https://nat.is/skogafoss/",
+    "coordinateSource": "https://nat.is/skogafoss/",
+    "reason": "冰岛南岸斯科加河瀑布",
+    "batch": "V22"
+  },
+  {
+    "cn": "黄果树瀑布",
+    "en": "Huangguoshu Waterfall",
+    "country": "中国",
+    "lat": 25.992,
+    "lon": 105.666,
+    "region": "亚洲",
+    "topics": [
+      "falls"
+    ],
+    "films": [
+      [
+        "4kVi0r9-rZw",
+        "China Huangguoshu Great Waterfall, The Largest Waterfall in Asia - 4K Walking Tour, 2022",
+        "自然实景"
+      ],
+      [
+        "-02pDDh2JkE",
+        "Huangguoshu Waterfall, Guizhou🇨🇳 Spectacular! The Largest Waterfall in China (4K HDR)",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/tentativelists/6380",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Huangguoshu_Waterfall",
+    "reason": "贵州大型喀斯特瀑布，列入世界遗产预备名单景区",
+    "batch": "V22"
+  },
+  {
+    "cn": "克里姆尔瀑布",
+    "en": "Krimml Waterfalls",
+    "country": "奥地利",
+    "lat": 47.20838,
+    "lon": 12.17022,
+    "region": "欧洲",
+    "topics": [
+      "falls"
+    ],
+    "films": [
+      [
+        "imS1xGOaYYg",
+        "Krimml Waterfalls - The highest falls in Austria | Krimmler Wasserfälle | EXPLORE in 4K",
+        "自然实景"
+      ],
+      [
+        "YQhIjEGDYtM",
+        "Krimml Waterfalls | Krimmler Wasserfälle | Austria 🇦🇹 #4k #travel",
+        "自然实景"
+      ]
+    ],
+    "source": "https://mapcarta.com/17892544",
+    "coordinateSource": "https://mapcarta.com/17892544",
+    "reason": "奥地利阿尔卑斯山多级瀑布，地理地图瀑布坐标",
+    "batch": "V22"
+  },
+  {
+    "cn": "凯厄图尔瀑布",
+    "en": "Kaieteur Falls",
+    "country": "圭亚那",
+    "lat": 5.166667,
+    "lon": -59.466667,
+    "region": "南美洲",
+    "topics": [
+      "falls",
+      "wonders"
+    ],
+    "films": [
+      [
+        "m7AYzzq64VQ",
+        "One of the most beautiful places I've ever visited 🤩Kaieteur! 🤩",
+        "自然实景"
+      ]
+    ],
+    "source": "https://mapcarta.com/19101888",
+    "coordinateSource": "https://geographic.org/geographic_names/name.php?c=guyana&fid=2243&uni=-1362609",
+    "reason": "圭亚那凯厄图尔国家公园内大型单级瀑布，地名数据库位置",
+    "batch": "V22"
+  },
+  {
+    "cn": "布罗莫火山",
+    "en": "Mount Bromo",
+    "country": "印度尼西亚",
+    "lat": -7.93333,
+    "lon": 112.95833,
+    "region": "亚洲",
+    "topics": [
+      "volcano",
+      "wonders"
+    ],
+    "films": [
+      [
+        "elYVJ7iMbXM",
+        "Bromo Vlog🌋 | 凌晨4点登顶布罗莫火山，我看见了世界的边界 Woke up 3am to Witness This... | Bromo, Indonesia",
+        "自然实景"
+      ],
+      [
+        "BV1BJ4m1T7n7",
+        "VLOG｜布罗莫火山看日出｜巴厘岛追海豚 爬悬崖｜苹果壁纸拍摄地｜印度尼西亚旅行",
+        "自然实景"
+      ]
+    ],
+    "source": "https://wtlab.iis.u-tokyo.ac.jp/wataru/publication/pdf/insar_mt_bromo.pdf#page=1",
+    "coordinateSource": "https://wtlab.iis.u-tokyo.ac.jp/wataru/publication/pdf/insar_mt_bromo.pdf#page=1",
+    "reason": "东爪哇活火山，大学遥感研究地理坐标",
+    "batch": "V22"
+  },
+  {
+    "cn": "伊真火山",
+    "en": "Kawah Ijen",
+    "country": "印度尼西亚",
+    "lat": -8.058,
+    "lon": 114.242,
+    "region": "亚洲",
+    "topics": [
+      "volcano"
+    ],
+    "films": [
+      [
+        "BV1WM411S7uc",
+        "参观燃蓝火的伊真火山，需带防毒面具，风景绝美｜百国旅行第17国-印尼（4）",
+        "自然实景"
+      ],
+      [
+        "Vd2_IYvrgAQ",
+        "We hiked KAWAH IJEN in EAST JAVA, Indonesia - Daytrip from Bali",
+        "自然实景"
+      ]
+    ],
+    "source": "https://volcano.si.edu/volcano.cfm?vn=263350",
+    "coordinateSource": "https://gbank.gsj.jp/vsidb/image/Ijen/aster_p2.html",
+    "reason": "印尼伊真火山，蓝色硫化气体与酸性火山湖",
+    "batch": "V22"
+  },
+  {
+    "cn": "埃特纳火山",
+    "en": "Mount Etna",
+    "country": "意大利",
+    "lat": 37.748,
+    "lon": 14.999,
+    "region": "欧洲",
+    "topics": [
+      "volcano",
+      "high"
+    ],
+    "films": [
+      [
+        "jXBJn-UOcTc",
+        "🌋 Mount Etna in 4K – Epic Volcano Adventure to the Summit! 🚡✨",
+        "自然实景"
+      ],
+      [
+        "iXf06YNFjkA",
+        "Hiking Mount Etna volcano, Sicily 🇮🇹 | 4K Volcano Adventure from Catania",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1427/",
+    "coordinateSource": "https://volcano.si.edu/volcano.cfm?vn=211060",
+    "reason": "西西里岛活火山及高山世界遗产",
+    "batch": "V22"
+  },
+  {
+    "cn": "维苏威火山",
+    "en": "Mount Vesuvius",
+    "country": "意大利",
+    "lat": 40.821,
+    "lon": 14.426,
+    "region": "欧洲",
+    "topics": [
+      "volcano"
+    ],
+    "films": [
+      [
+        "AvIYmRzwujw",
+        "Mt. Vesuvius Hike Naples, Italy - 4K 60fps with Captions",
+        "自然实景"
+      ],
+      [
+        "nAVtDyKIrvM",
+        "🌋 VESUBIO, walk to the volcano | POMPEII | 2023 | ✅ (4K) Italy HISTORY",
+        "自然实景"
+      ]
+    ],
+    "source": "https://volcano.si.edu/volcano.cfm?vn=211020",
+    "coordinateSource": "https://volcano.si.edu/volcano.cfm?vn=211020",
+    "reason": "意大利那不勒斯湾活火山",
+    "batch": "V22"
+  },
+  {
+    "cn": "基拉韦厄火山",
+    "en": "Kilauea",
+    "country": "美国",
+    "lat": 19.421,
+    "lon": -155.287,
+    "region": "大洋洲",
+    "topics": [
+      "volcano"
+    ],
+    "films": [
+      [
+        "BV1vt411k7ue",
+        "生肉 中文字幕 PBS 《夏威夷基拉韦厄火山 Kilauea Mountain Of Fire》",
+        "自然实景"
+      ],
+      [
+        "zsnV6Uju5HQ",
+        "Full Walk Crater Rim Drive To Kilauea Caldera Hawaii Volcanoes National Park",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.usgs.gov/volcanoes/kilauea/",
+    "coordinateSource": "https://volcano.si.edu/volcano.cfm?vn=332010",
+    "reason": "夏威夷基拉韦厄火山，USGS与史密森火山数据库",
+    "batch": "V22"
+  },
+  {
+    "cn": "马荣火山",
+    "en": "Mayon Volcano",
+    "country": "菲律宾",
+    "lat": 13.257,
+    "lon": 123.685,
+    "region": "亚洲",
+    "topics": [
+      "volcano"
+    ],
+    "films": [
+      [
+        "Zp-DbSvU1YE",
+        "Mayon Volcano ＆ Cagsawa Ruins Walkthrough | 4K POV Tour Philippines 🇵🇭",
+        "自然实景"
+      ],
+      [
+        "ru47dhdHOuE",
+        "[4K] Mayon Black Lava Trail ATV with Zipline Adventure | Ultimate Travel Guide! Exploring Bicol!",
+        "自然实景"
+      ]
+    ],
+    "source": "https://volcano.si.edu/volcano.cfm?vn=273030",
+    "coordinateSource": "https://volcano.si.edu/volcano.cfm?vn=273030",
+    "reason": "菲律宾吕宋岛锥形活火山",
+    "batch": "V22"
+  },
+  {
+    "cn": "帕卡亚火山",
+    "en": "Pacaya",
+    "country": "危地马拉",
+    "lat": 14.382,
+    "lon": -90.601,
+    "region": "北美洲",
+    "topics": [
+      "volcano"
+    ],
+    "films": [
+      [
+        "NKmlxbz0uWA",
+        "GUATEMALA 🇬🇹 Pacaya Volcano Hike",
+        "自然实景"
+      ],
+      [
+        "yEBc8agr5ME",
+        "HIKING PACAYA VOLCANO (Antigua's Most Popular Day Trip)",
+        "自然实景"
+      ]
+    ],
+    "source": "https://volcano.si.edu/volcano.cfm?vn=342110",
+    "coordinateSource": "https://volcano.si.edu/volcano.cfm?vn=342110",
+    "reason": "危地马拉活火山，史密森全球火山数据库",
+    "batch": "V22"
+  },
+  {
+    "cn": "科托帕希火山",
+    "en": "Cotopaxi",
+    "country": "厄瓜多尔",
+    "lat": -0.677,
+    "lon": -78.436,
+    "region": "南美洲",
+    "topics": [
+      "volcano",
+      "high"
+    ],
+    "films": [
+      [
+        "6wK9NMgowIE",
+        "Ecuador - Hiking to Cotopaxi volcano.",
+        "自然实景"
+      ]
+    ],
+    "source": "https://volcano.si.edu/volcano.cfm?vn=352050",
+    "coordinateSource": "https://volcano.si.edu/volcano.cfm?vn=352050",
+    "reason": "厄瓜多尔安第斯高海拔火山",
+    "batch": "V22"
+  },
+  {
+    "cn": "哥斯达黎加·科尔科瓦多国家公园",
+    "en": "Corcovado National Park",
+    "country": "哥斯达黎加",
+    "lat": 8.55,
+    "lon": -83.58333,
+    "region": "北美洲",
+    "topics": [
+      "rainforest",
+      "parks"
+    ],
+    "films": [
+      [
+        "gcPA-mPQ7TU",
+        "Corcovado National Park (Costa Rica), most biologically intense place on Earth",
+        "自然实景"
+      ],
+      [
+        "4b1kR6LUeDY",
+        "Day Tour Corcovado National Park | Discover Costa Rica | Travel | 2023",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.sinac.go.cr/EN-US/ac/acosa/pnc/lpls/Pages/default.aspx",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Corcovado_National_Park",
+    "reason": "哥斯达黎加奥萨半岛国家公园，热带雨林",
+    "batch": "V22"
+  },
+  {
+    "cn": "蒙特维德云雾森林",
+    "en": "Monteverde Cloud Forest",
+    "country": "哥斯达黎加",
+    "lat": 10.3,
+    "lon": -84.78333,
+    "region": "北美洲",
+    "topics": [
+      "rainforest"
+    ],
+    "films": [
+      [
+        "KvyGAojdbRE",
+        "Exploring MONTEVERDE, COSTA RICA! (CLOUD FOREST ＆ ZIP LINES)",
+        "自然实景"
+      ]
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4767876/",
+    "coordinateSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4767876/",
+    "reason": "哥斯达黎加云雾森林保护区，学术研究区域坐标",
+    "batch": "V22"
+  },
+  {
+    "cn": "塔曼尼加拉国家公园",
+    "en": "Taman Negara",
+    "country": "马来西亚",
+    "lat": 4.767,
+    "lon": 102.4438,
+    "region": "亚洲",
+    "topics": [
+      "rainforest",
+      "parks"
+    ],
+    "films": [
+      [
+        "TMKJ2jNSX3s",
+        "Taman Negara (National Park) - 3D2N tour complete guide (Day1)",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/tentativelists/5927",
+    "coordinateSource": "https://mapcarta.com/Taman_Negara",
+    "reason": "马来西亚热带雨林国家公园，保护区代表点",
+    "batch": "V22"
+  },
+  {
+    "cn": "姆鲁山国家公园",
+    "en": "Gunung Mulu National Park",
+    "country": "马来西亚",
+    "lat": 4.13333,
+    "lon": 114.91667,
+    "region": "亚洲",
+    "topics": [
+      "rainforest",
+      "parks",
+      "wonders"
+    ],
+    "films": [
+      [
+        "7pLVUIvgbiM",
+        "Mulu🇲🇾 Inside Borneo's Hidden UNESCO World of Giant Caves | 4K",
+        "自然实景"
+      ],
+      [
+        "qCONqCAvMbs",
+        "4K MULU National Park, Malaysia: exploring the Mulu Caves and the jungle of Borneo",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1013/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1013/",
+    "reason": "马来西亚婆罗洲国家公园世界遗产，原始热带雨林与大型喀斯特洞穴",
+    "batch": "V22"
+  },
+  {
+    "cn": "辛哈拉加森林保护区",
+    "en": "Sinharaja Forest Reserve",
+    "country": "斯里兰卡",
+    "lat": 6.3863,
+    "lon": 80.4918,
+    "region": "亚洲",
+    "topics": [
+      "rainforest"
+    ],
+    "films": [
+      [
+        "pw6QorX-nvo",
+        "[Sri Lanka Tourism] Complete Guide to the Natural Heritage Site, Sinharaja Forest Reserve",
+        "自然实景"
+      ],
+      [
+        "tLNInpTZphk",
+        "The Best Way for Sinharaja Forest | සිංහරාජ වනාන්තරය ට හොඳම විදිහට | Tips",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.unesco.org/en/mab/sinharaja?hub=66369",
+    "coordinateSource": "https://www.unesco.org/en/mab/sinharaja?hub=66369",
+    "reason": "斯里兰卡低地常绿热带雨林保护区，生物圈保护区代表点",
+    "batch": "V22"
+  },
+  {
+    "cn": "布温迪不可穿越森林",
+    "en": "Bwindi Impenetrable National Park",
+    "country": "乌干达",
+    "lat": -1.047,
+    "lon": 29.692,
+    "region": "非洲",
+    "topics": [
+      "rainforest",
+      "parks"
+    ],
+    "films": [
+      [
+        "ByvHSqXkWGU",
+        "Exploring Uganda's Bwindi Impenetrable National Park | Extreme Treks",
+        "自然实景"
+      ],
+      [
+        "kgSBKmvkw60",
+        "Bwindi Impenetrable National Park",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/682/",
+    "coordinateSource": "https://whc.unesco.org/en/list/682/",
+    "reason": "乌干达热带山地森林国家公园世界遗产",
+    "batch": "V22"
+  },
+  {
+    "cn": "苏门答腊·古农列尤泽国家公园",
+    "en": "Gunung Leuser National Park",
+    "country": "印度尼西亚",
+    "lat": 3.75872,
+    "lon": 97.17424,
+    "region": "亚洲",
+    "topics": [
+      "rainforest",
+      "parks"
+    ],
+    "films": [
+      [
+        "Wl3uXWIFefY",
+        "BUKIT LAWANG - Orangutangs, Rafting ＆ Motorcycles (Gunung Leuser, North Sumatra)",
+        "自然实景"
+      ],
+      [
+        "6ZqCQRrXebk",
+        "The Last Orang Utans • INDONESIA 4K | World trip vlog #29",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1167/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1167/maps",
+    "reason": "苏门答腊热带雨林世界遗产组成部分",
+    "batch": "V22"
+  },
+  {
+    "cn": "马努国家公园",
+    "en": "Manu National Park",
+    "country": "秘鲁",
+    "lat": -12.25,
+    "lon": -71.75,
+    "region": "南美洲",
+    "topics": [
+      "rainforest",
+      "parks"
+    ],
+    "films": [
+      [
+        "5FXgp8-bbRw",
+        "A journey to the Manu National Park",
+        "自然实景"
+      ],
+      [
+        "73qlxI5zcTQ",
+        "Into the Amazon - Manu National Park (S3:E70)",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/402/",
+    "coordinateSource": "https://whc.unesco.org/en/list/402/",
+    "reason": "秘鲁亚马孙热带雨林国家公园世界遗产",
+    "batch": "V22"
+  },
+  {
+    "cn": "塞伦盖蒂国家公园",
+    "en": "Serengeti National Park",
+    "country": "坦桑尼亚",
+    "lat": -2.691,
+    "lon": 34.81,
+    "region": "非洲",
+    "topics": [
+      "parks"
+    ],
+    "films": [
+      [
+        "vLiXhEEYmNE",
+        "Serengeti | 4K |",
+        "自然实景"
+      ],
+      [
+        "IfxoZ_tiE0g",
+        "Serengeti National Park, Tanzania [Amazing Places 4K]",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/156/",
+    "coordinateSource": "https://whc.unesco.org/en/list/00156/",
+    "reason": "坦桑尼亚保护大型稀树草原生态与野生动物迁徙的国家公园",
+    "batch": "V22"
+  },
+  {
+    "cn": "约塞米蒂国家公园",
+    "en": "Yosemite National Park",
+    "country": "美国",
+    "lat": 37.74611,
+    "lon": -119.59667,
+    "region": "北美洲",
+    "topics": [
+      "parks",
+      "wonders"
+    ],
+    "films": [
+      [
+        "BV1QX6mBXExU",
+        "在优胜美地国家公园荒野腹地8天徒步——安静徒步之旅 Harmen Hoek 38〖4K沉浸式徒步视频〗",
+        "自然实景"
+      ],
+      [
+        "d8AtpBtjZ18",
+        "9 hour hike in YOSEMITE National Park (German language video) 4k",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/308/",
+    "coordinateSource": "https://whc.unesco.org/en/list/308/",
+    "reason": "美国内华达山脉国家公园，冰蚀峡谷与花岗岩地貌",
+    "batch": "V22"
+  },
+  {
+    "cn": "五渔村国家公园",
+    "en": "Cinque Terre National Park",
+    "country": "意大利",
+    "lat": 44.1,
+    "lon": 9.75,
+    "region": "欧洲",
+    "topics": [
+      "parks"
+    ],
+    "films": [
+      [
+        "BV1yt411x7yg",
+        "【kayan c】夏天千万不要去意大利！五渔村一日游 Cinque Terre Italy｜kayan.c（粤语中字）",
+        "自然实景"
+      ],
+      [
+        "uX-Tge3TVMY",
+        "Cinque Terre National Park: A Scenic 4K Drone Journey Through Italy's Coastal Marvel",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.parconazionale5terre.it/page.php?id=346",
+    "coordinateSource": "https://en.wikipedia.org/wiki/Cinque_Terre_National_Park",
+    "reason": "意大利五渔村海岸国家公园，有山海步道",
+    "batch": "V22"
+  },
+  {
+    "cn": "普利特维采湖群国家公园",
+    "en": "Plitvice Lakes National Park",
+    "country": "克罗地亚",
+    "lat": 44.87778,
+    "lon": 15.61444,
+    "region": "欧洲",
+    "topics": [
+      "parks",
+      "lakes",
+      "falls",
+      "wonders"
+    ],
+    "films": [
+      [
+        "ThEvj9h8kJA",
+        "Plitvice Lakes National Park, Croatia Walking Tour 4K - With Captions",
+        "自然实景"
+      ],
+      [
+        "o7mKIYM_OcY",
+        "Croatia's Most Beautiful Place? What It Feels Like to Walk on Water",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/98/",
+    "coordinateSource": "https://whc.unesco.org/en/list/098/maps/",
+    "reason": "克罗地亚世界遗产国家公园，钙华湖群与瀑布",
+    "batch": "V22"
+  },
+  {
+    "cn": "米尔福德峡湾",
+    "en": "Milford Sound",
+    "country": "新西兰",
+    "lat": -44.648281,
+    "lon": 167.905777,
+    "region": "大洋洲",
+    "topics": [
+      "wonders"
+    ],
+    "films": [
+      [
+        "BV1nj421o7GS",
+        "VLOG32｜在南半球过夏天｜新西兰南岛之旅4K｜走入中土世界｜但尼丁·蒂阿瑙·米尔福德海峡·皇后镇·蒂卡波·基督城｜电影感旅拍VLOG",
+        "自然实景"
+      ]
+    ],
+    "source": "https://milfordsoundnz.com/location/",
+    "coordinateSource": "https://milfordsoundnz.com/location/",
+    "reason": "新西兰峡湾国家公园内冰蚀峡湾，景区官网坐标",
+    "batch": "V22"
+  },
+  {
+    "cn": "百内国家公园",
+    "en": "Torres del Paine National Park",
+    "country": "智利",
+    "lat": -51.21,
+    "lon": -72.85,
+    "region": "南美洲",
+    "topics": [
+      "parks",
+      "wonders"
+    ],
+    "films": [
+      [
+        "0BGNe-sNodE",
+        "Patagonia - Torres Del Paine Solo Travel Guide (4K)",
+        "自然实景"
+      ],
+      [
+        "BV1cudYYGEjg",
+        "旅行vlog-智利百内国家公园打卡～",
+        "自然实景"
+      ]
+    ],
+    "source": "https://www.unesco.org/en/mab/torres-del-paine",
+    "coordinateSource": "https://www.unesco.org/en/mab/torres-del-paine",
+    "reason": "智利巴塔哥尼亚湖山冰川国家公园",
+    "batch": "V22"
+  },
+  {
+    "cn": "张家界国家森林公园",
+    "en": "Zhangjiajie National Forest Park",
+    "country": "中国",
+    "lat": 29.3499204,
+    "lon": 110.435151,
+    "region": "亚洲",
+    "topics": [
+      "wonders"
+    ],
+    "films": [
+      [
+        "BV1rZsXe3ERg",
+        "[4K HDR]幽谷清泉画中游，漫步湖南张家界金鞭溪| 漫游中国 | 湖南 张家界 | 云旅行 沉浸式 漫步 POV 旅行 白噪音",
+        "自然实景"
+      ],
+      [
+        "BV1uCMy6cEHD",
+        "张家界国家森林公园｜金鞭溪完整线路攻略，少走冤枉路✨",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whhlyt.hunan.gov.cn/whhlyt/english/Tourism/NationalForestParks/202205/t20220530_24762927.html",
+    "coordinateSource": "https://www.wikidata.org/wiki/Q3895620",
+    "reason": "湖南砂岩柱峰森林公园；国家森林公园不冒充国家公园",
+    "batch": "V22"
+  },
+  {
+    "cn": "卡卡杜国家公园",
+    "en": "Kakadu National Park",
+    "country": "澳大利亚",
+    "lat": -13.010833,
+    "lon": 132.519167,
+    "region": "大洋洲",
+    "topics": [
+      "parks",
+      "wonders"
+    ],
+    "films": [
+      [
+        "gark248t8RQ",
+        "Kakadu National Park in 4K, landscapes, crocodiles, Australia Nature",
+        "自然实景"
+      ],
+      [
+        "XaEiN5Z1XQc",
+        "KAKADU NATIONAL PARK - Exploring Kakadu",
+        "自然实景"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/147/",
+    "coordinateSource": "https://whc.unesco.org/en/list/147/maps/",
+    "reason": "澳大利亚北领地热带湿地、岩壁与生物多样性世界遗产国家公园",
+    "batch": "V22"
+  },
+  {
+    "cn": "伊卢利萨特冰峡湾",
+    "en": "Ilulissat Icefjord",
+    "country": "格陵兰",
+    "lat": 69.13333,
+    "lon": -49.5,
+    "region": "北美洲",
+    "topics": [
+      "polar",
+      "wonders"
+    ],
+    "films": [
+      [
+        "BV1Q3QMBBE5G",
+        "格陵兰岛 VLOG：首府努克、伊卢利萨特、徒步极光",
+        "自然实地"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1149/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1149/",
+    "reason": "格陵兰世界遗产冰川峡湾",
+    "batch": "V22"
+  },
+  {
+    "cn": "佩里托莫雷诺冰川",
+    "en": "Perito Moreno Glacier",
+    "country": "阿根廷",
+    "lat": -50.47917,
+    "lon": -73.06611,
+    "region": "南美洲",
+    "topics": [
+      "polar",
+      "wonders"
+    ],
+    "films": [
+      [
+        "BV1bp411R7bG",
+        "佩里托莫雷诺国家公园的冰川风景",
+        "自然实地"
+      ]
+    ],
+    "source": "https://iugs-geoheritage.org/geoheritage_sites/perito-moreno-glacier/",
+    "coordinateSource": "https://iugs-geoheritage.org/geoheritage_sites/perito-moreno-glacier/",
+    "reason": "国际地质科学联合会地质遗产地，巴塔哥尼亚冰川（非地理极地，冰雪专题）",
+    "batch": "V22"
+  },
+  {
+    "cn": "蒙特维德云雾森林",
+    "en": "Monteverde Cloud Forest",
+    "country": "哥斯达黎加",
+    "lat": 10.3,
+    "lon": -84.78333,
+    "region": "北美洲",
+    "topics": [
+      "rainforest"
+    ],
+    "films": [
+      [
+        "BV1niUWBdES4",
+        "哥斯达黎加：阿雷纳火山、蒙特维多云雾森林与海滨雨林",
+        "自然实地"
+      ]
+    ],
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4767876/",
+    "coordinateSource": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4767876/",
+    "reason": "哥斯达黎加云雾森林保护区，学术研究区域坐标",
+    "batch": "V22"
+  },
+  {
+    "cn": "姆鲁山国家公园",
+    "en": "Gunung Mulu National Park",
+    "country": "马来西亚",
+    "lat": 4.13333,
+    "lon": 114.91667,
+    "region": "亚洲",
+    "topics": [
+      "rainforest",
+      "parks",
+      "wonders"
+    ],
+    "films": [
+      [
+        "BV1G6QwBsETF",
+        "从地心到巅峰——我在姆鲁与世界失联的72小时",
+        "自然实地"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1013/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1013/",
+    "reason": "马来西亚婆罗洲国家公园世界遗产，原始热带雨林与大型喀斯特洞穴",
+    "batch": "V22"
   }
 ]

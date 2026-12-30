@@ -864,3 +864,78 @@ appendCatalogBatch([
 ["亚历山大","Alexandria","埃及",31.1934,29.9518,"非洲",["ports"],[["XC8Dj0Xvnh8","🇪🇬 Alexandria, Egypt Walking Tour | Strolling Egypts Corniche Waterfront [4K HD /60fps]","港湾漫游"]]],
 ["孟买","Mumbai","印度",19.08,72.88,"亚洲",["ports"],[["62reVy0PrwE","Sassoon Dock at Sunrise: Inside Mumbai's Oldest Fishing Harbor | India Walking Tour 4K","港湾漫游"]]]
 ])
+
+// V22 natural：2026-12-30，权威/公开地理来源与原站视频索引交叉核对。
+appendCatalogBatch([
+["乞力马扎罗国家公园","Kilimanjaro National Park","坦桑尼亚",-3.06667,37.36667,"非洲",["high","wonders","volcano","parks"],[["BV1BnPpeaEBp","新手登顶乞力马扎罗雪山｜非洲之巅","自然实景"],["BV15TpmzYEw3","登顶乞力马扎罗的沿途风景：从雨林到荒野到雪山","自然实景"]]],
+["马特洪峰","Matterhorn","瑞士／意大利",45.97641,7.65862,"欧洲",["high"],[["BV1XS421X7nc","「4K风光延时摄影」瑞士马特洪峰日照金山 Matterhorn","自然实景"],["s-Vc_pToYOU","【Stephen同遊 純白瑞士】征服 Matterhorn 馬特洪峰 冰川3000 巔峰吊橋 Peak Walk 超震撼 | 奢華名流小鎮 Gstaad 🇨🇭 EP3 | #Stephen吃喝玩樂","自然实景"]]],
+["珠穆朗玛峰","Mount Everest","中国／尼泊尔",27.983,86.933,"亚洲",["high","wonders"],[["BV1xT4219714","徒步14天探访世界最高峰珠穆朗玛全记录｜百国旅行第21国-尼泊尔（4）","自然实景"],["MQV9_11C0vA","EVEREST 4K 🏔️ Base Camp Trek, Mount Everest Summit View ＆ Majestic Nepal","自然实景"]]],
+["阿空加瓜山","Aconcagua","阿根廷",-32.653099,-70.012088,"南美洲",["high"],[["Lm79O2Qakkc","Aconcagua 2023 en 4K - Cumbre expedición - Documental completo","自然实景"]]],
+["德纳里国家公园","Denali National Park","美国",63.297775,-151.052657,"北美洲",["high","parks"],[["t1XxXY5JHIs","Denali [4K UHD] Caribou, Moose, Bear + Savage Alpine and Horseshoe Lake Hikes","自然实景"]]],
+["库克山","Aoraki Mount Cook","新西兰",-43.5951,170.14184,"大洋洲",["high"],[["sv8RoaHiLDk","[4K]紐西蘭庫克山直升機Snow landing,Aoraki/Mount Cook, 30分鐘過程..","自然实景"]]],
+["勃朗峰","Mont Blanc","法国／意大利",45.833,6.864,"欧洲",["high"],[["BV1984y1i7Fn","暴风雪中的环勃朗峰徒步Tour du Mont Blanc - TMB（带功略）","自然实景"],["BV1UW411j7Fx","环勃郎峰徒步旅行 Vlog #2 TMB Tour Du Mont Blanc","自然实景"]]],
+["彩虹山","Vinicunca","秘鲁",-13.86903,-71.30355,"南美洲",["high","wonders"],[["s0G01bn2ju4","Rainbow Mountain, Peru [Amazing Places 4K]","自然实景"],["EEzNCdM6Dl0","Vinicunca Rainbow Mountain 4k | The Most Impressive Hike in Peru | PERU VIP 🇵🇪","自然实景"]]],
+["乌尤尼盐沼","Salar de Uyuni","玻利维亚",-20.2296,-67.3972,"南美洲",["desert","wonders"],[["Pn2rAzBkRzM","Salar de Uyuni | 4 Day Tour | Bolivia | Cinematic Drone Video 4K","自然实景"],["i394s4XDh-I","UYUNI SALT FLATS, ALL-INCLUSIVE ONE-DAY TOUR, MIRROR EFFECT | BOLIVIA | 4K |","自然实景"]]],
+["纳米布沙漠·索苏斯弗雷","Sossusvlei","纳米比亚",-24.73665,15.3082,"非洲",["desert","wonders"],[["dfhRM9xxZ9w","Exploring the Mysterious Beauty of Sossusvlei, Namibia: A Journey of Discovery","自然实景"],["BV1LN411s7iP","纳米比亚一周公路旅行，看这片自然的非洲大地｜死亡谷｜沙漠海洋的火烈鸟｜红沙漠｜45号沙丘｜鲸鱼港出海｜Vlog","自然实景"]]],
+["瓦迪拉姆","Wadi Rum","约旦",29.63972,35.43389,"亚洲",["desert","wonders"],[["ZJ6fQhE4pcY","Wadi Rum, Jordan [Amazing Places 4K]","自然实景"]]],
+["撒哈拉·锡瓦绿洲","Siwa Oasis","埃及",29.21629,25.55287,"非洲",["desert"],[["E6x9ckgWekA","72 hours in the most magical oasis town in Sahara Desert! Salt Lakes and crazy Dune Bashing in Egypt","自然实景"]]],
+["戈壁·洪戈尔沙丘","Khongoryn Els","蒙古国",43.73333,102.33333,"亚洲",["desert"],[["QOAReJjrfn4","[4K] 🇲🇳Post-COVID Mongolia Travel🇲🇳 - Khongoryn Els, the 'Singing Sand Dunes' (The Largest Sand ","自然实景"],["BtjmsZXgFi8","#03: Dalanzadgad to Khongoryn Els","自然实景"]]],
+["白沙国家公园","White Sands National Park","美国",32.779079,-106.333346,"北美洲",["desert","parks"],[["nFgw8Caz6kc","White Sands Best Hikes, Dune Sledding, ＆ AMAZING SUNSET SPOT! National Park Guide [4K]","自然实景"],["OHZnYm_xf8k","WHITE SANDS National Park in 4K | FULL TIME Truck Camper Living | Van Life","自然实景"]]],
+["乌鲁鲁-卡塔丘塔国家公园","Uluru-Kata Tjuta National Park","澳大利亚",-25.3415,131.0354,"大洋洲",["desert","wonders","parks"],[["BV1EC4y1M71Z","在世界的中心，追一场浪漫不渝的梦吧！|4K乌鲁鲁旅拍-澳大利亚北领地","自然实景"],["-Jpc6UWMoG0","Uluru-Kata Tjuta National Park in 4K Timelapse","自然实景"]]],
+["伊卢利萨特冰峡湾","Ilulissat Icefjord","格陵兰",69.13333,-49.5,"北美洲",["polar","wonders"],[["bthnOfUP024","ILULISSAT ICEFJORD 4K - ICEBERGS of GREENLAND","自然实景"]]],
+["约库尔萨龙冰河湖","Jokulsarlon","冰岛",64.0784,-16.2306,"欧洲",["polar","lakes"],[["z2TlsfspHM0","[4K] Jökulsárlón Glacial Lagoon Boat Ride ＆ Walking Tour | Iceland","自然实景"]]],
+["佩里托莫雷诺冰川","Perito Moreno Glacier","阿根廷",-50.47917,-73.06611,"南美洲",["polar","wonders"],[["mwvKg7cSGac","GLACIAR PERITO MORENO Walking Tour | SANTA CRUZ 4K","自然实景"]]],
+["斯瓦尔巴群岛·巴伦支堡","Barentsburg","挪威",78.066667,14.25,"欧洲",["polar"],[["NE40-xC107E","Exploring an Abandoned Soviet Town in the Arctic (Barentsburg)","自然实景"]]],
+["丘吉尔镇","Churchill Manitoba","加拿大",58.780833,-94.186944,"北美洲",["polar"],[["RFjqJiGl54U","The Best Place to See Polar Bears (Churchill, Manitoba in Canada 🇨🇦)","自然实景"],["mbmMaV7Gjao","Polar Bear Capital of the World in Churchill Manitoba | Explore Canada","自然实景"]]],
+["维多利亚湖","Lake Victoria","坦桑尼亚／乌干达／肯尼亚",-1.428075,33.00293,"非洲",["lakes"],[["LWV-AmXGfTo","The Final Stretch Around Lake Victoria! | Usenge → Port Bunyala","自然实景"],["Tp9eDvFKxWI","Final Episode | We Completed Our Road Trip Around Lake Victoria | Lake Victoria Circuit | Liv Kenya","自然实景"]]],
+["提提喀喀湖","Lake Titicaca","秘鲁／玻利维亚",-15.8715,-69.343,"南美洲",["lakes","high"],[["YTdC7a-6k1w","出發去最後一個國家秘魯!! | 的的喀喀湖 Lake Titicaca Peru | 88日中南美EP33","自然实景"],["c7n87kqbqaQ","Lake Titicaca [Amazing Places 4K]","自然实景"]]],
+["普卡基湖","Lake Pukaki","新西兰",-44.0585,170.181,"大洋洲",["lakes"],[["ltWaSh-lvQ0","Lake Pukaki New Zealand | Drone New Zealand | New Zealand Walking Tours 4K | South Island","自然实景"],["A14Sg-h27xg","New Zealand Travel vlog 🇳🇿 Aoraki Mount Cook 😎 HOOKER VALLEY Hiking☃️新西兰南岛雪山 • Lake Pukaki ＆ Snow","自然实景"]]],
+["露易丝湖","Lake Louise","加拿大",51.4116666,-116.2280556,"北美洲",["lakes","wonders"],[["BV1eh4y1S7bH","班芙美景大赏（2）：弓谷大道+露易丝湖+梦莲湖〖庄也杂谈加拿大146〗","自然实景"],["cESD4Eg7210","LAKE LOUISE | ALBERTA , CANADA - A TRAVEL TOUR - UHD 4K","自然实景"]]],
+["莫雷恩湖","Moraine Lake","加拿大",51.3225,-116.1855556,"北美洲",["lakes","wonders"],[["rIl3RGF0PQY","Moraine Lake – Banff National Park’s Iconic Blue Jewel | Alberta, Canada 4K","自然实景"]]],
+["九寨沟","Jiuzhaigou Valley","中国",33.08333,103.91667,"亚洲",["lakes","wonders","falls"],[["BV1uTUKBXEL2","九寨沟vlog｜长海｜五彩池｜树正群海｜老虎海｜原始森林｜五花海｜珍珠滩","自然实景"],["BV1bEe6zwEMU","[4K HDR] 带你漫步人间仙境九寨沟 | 漫游中国 | 四川 | 云旅行 沉浸式 漫步 旅行 风景 Pocket3","自然实景"]]],
+["西湖","West Lake Hangzhou","中国",30.2375,120.140833,"亚洲",["lakes"],[["BV1Gj411x7on","最美人间西湖景，带你游杭州西湖 | 漫游中国 | 杭州 西湖 | 云旅行 沉浸式 漫步 POV 旅行 白噪音 4K60","自然实景"],["BV1tJubzvEvs","杭州西湖 城市漫步 旅游 4K｜湖滨商店街｜西湖十景｜曲院风荷｜水雾荷花 银泰商圈｜Apple苹果商店｜延安路商店街｜工联CC商场｜苏堤春晓","自然实景"]]],
+["布莱德湖","Lake Bled","斯洛文尼亚",46.36389,14.09694,"欧洲",["lakes"],[["BV1S8bPzJEat","斯洛文尼亚布莱德湖","自然实景"],["yzDPjzyl-ek","Walking around LAKE BLED / Slovenia 🇸🇮 - 4K 60fps (UHD)","自然实景"]]],
+["科莫湖","Lake Como","意大利",46.0079,9.2608,"欧洲",["lakes"],[["spol4znVaVU","🇮🇹 Walking Into the Movie Scene | Lake Como, Italy 4K 義大利科莫湖","自然实景"],["vsdr2rfIS3g","Lake Como Walking Tour 2026 🇮🇹 | 4K UHD Virtual Walk | Relaxing Travel","自然实景"]]],
+["纳木错","Namtso","中国",30.716,90.645,"亚洲",["lakes","high"],[["BV1Dy4y1r72x","西藏·纳木错 座落在苍蓝天空的圣湖〖4K VLOG〗","自然实景"]]],
+["维多利亚瀑布","Victoria Falls","赞比亚／津巴布韦",-17.92453,25.85539,"非洲",["falls","wonders"],[["BV198jT6XEx3","环球旅行2194天：直升机看维多利亚大瀑布，还看见好几条彩虹","自然实景"],["GtA6kyk4mgw","Victoria Falls | Complete Guide to all Viewpoints | Zimbabwe August 2021 | 4K-Video","自然实景"]]],
+["安赫尔瀑布","Angel Falls","委内瑞拉",5.96754,-62.53554,"南美洲",["falls","wonders"],[["BV13x411M7op","委内瑞拉。安赫尔瀑布。空中视频_〖720P版本+8K版〗","自然实景"],["xUTVM4AQEO0","Angel Falls Flight and Jungle Hike: A Journey Like No Other","自然实景"]]],
+["塞里雅兰瀑布","Seljalandsfoss","冰岛",63.61561,-19.98861,"欧洲",["falls"],[["BV1kiY4zEEXW","冰岛 | 塞里雅兰瀑布 | 原来这里也有水帘洞","自然实景"],["MRLfVTZGsmc","[4K] Seljalandsfoss Waterfall Walking Tour | Iceland #amazing","自然实景"]]],
+["斯科加瀑布","Skogafoss","冰岛",63.533333,-19.516667,"欧洲",["falls"],[["XTsvldvO-uQ","Beyond Skógafoss: Iceland’s Waterfall Way Hike in 4K","自然实景"],["_KMCXd-6cgg","Iceland Walking Tour - Skógafoss [4K]","自然实景"]]],
+["黄果树瀑布","Huangguoshu Waterfall","中国",25.992,105.666,"亚洲",["falls"],[["4kVi0r9-rZw","China Huangguoshu Great Waterfall, The Largest Waterfall in Asia - 4K Walking Tour, 2022","自然实景"],["-02pDDh2JkE","Huangguoshu Waterfall, Guizhou🇨🇳 Spectacular! The Largest Waterfall in China (4K HDR)","自然实景"]]],
+["克里姆尔瀑布","Krimml Waterfalls","奥地利",47.20838,12.17022,"欧洲",["falls"],[["imS1xGOaYYg","Krimml Waterfalls - The highest falls in Austria | Krimmler Wasserfälle | EXPLORE in 4K","自然实景"],["YQhIjEGDYtM","Krimml Waterfalls | Krimmler Wasserfälle | Austria 🇦🇹 #4k #travel","自然实景"]]],
+["凯厄图尔瀑布","Kaieteur Falls","圭亚那",5.166667,-59.466667,"南美洲",["falls","wonders"],[["m7AYzzq64VQ","One of the most beautiful places I've ever visited 🤩Kaieteur! 🤩","自然实景"]]],
+["布罗莫火山","Mount Bromo","印度尼西亚",-7.93333,112.95833,"亚洲",["volcano","wonders"],[["elYVJ7iMbXM","Bromo Vlog🌋 | 凌晨4点登顶布罗莫火山，我看见了世界的边界 Woke up 3am to Witness This... | Bromo, Indonesia","自然实景"],["BV1BJ4m1T7n7","VLOG｜布罗莫火山看日出｜巴厘岛追海豚 爬悬崖｜苹果壁纸拍摄地｜印度尼西亚旅行","自然实景"]]],
+["伊真火山","Kawah Ijen","印度尼西亚",-8.058,114.242,"亚洲",["volcano"],[["BV1WM411S7uc","参观燃蓝火的伊真火山，需带防毒面具，风景绝美｜百国旅行第17国-印尼（4）","自然实景"],["Vd2_IYvrgAQ","We hiked KAWAH IJEN in EAST JAVA, Indonesia - Daytrip from Bali","自然实景"]]],
+["埃特纳火山","Mount Etna","意大利",37.748,14.999,"欧洲",["volcano","high"],[["jXBJn-UOcTc","🌋 Mount Etna in 4K – Epic Volcano Adventure to the Summit! 🚡✨","自然实景"],["iXf06YNFjkA","Hiking Mount Etna volcano, Sicily 🇮🇹 | 4K Volcano Adventure from Catania","自然实景"]]],
+["维苏威火山","Mount Vesuvius","意大利",40.821,14.426,"欧洲",["volcano"],[["AvIYmRzwujw","Mt. Vesuvius Hike Naples, Italy - 4K 60fps with Captions","自然实景"],["nAVtDyKIrvM","🌋 VESUBIO, walk to the volcano | POMPEII | 2023 | ✅ (4K) Italy HISTORY","自然实景"]]],
+["基拉韦厄火山","Kilauea","美国",19.421,-155.287,"大洋洲",["volcano"],[["BV1vt411k7ue","生肉 中文字幕 PBS 《夏威夷基拉韦厄火山 Kilauea Mountain Of Fire》","自然实景"],["zsnV6Uju5HQ","Full Walk Crater Rim Drive To Kilauea Caldera Hawaii Volcanoes National Park","自然实景"]]],
+["马荣火山","Mayon Volcano","菲律宾",13.257,123.685,"亚洲",["volcano"],[["Zp-DbSvU1YE","Mayon Volcano ＆ Cagsawa Ruins Walkthrough | 4K POV Tour Philippines 🇵🇭","自然实景"],["ru47dhdHOuE","[4K] Mayon Black Lava Trail ATV with Zipline Adventure | Ultimate Travel Guide! Exploring Bicol!","自然实景"]]],
+["帕卡亚火山","Pacaya","危地马拉",14.382,-90.601,"北美洲",["volcano"],[["NKmlxbz0uWA","GUATEMALA 🇬🇹 Pacaya Volcano Hike","自然实景"],["yEBc8agr5ME","HIKING PACAYA VOLCANO (Antigua's Most Popular Day Trip)","自然实景"]]],
+["科托帕希火山","Cotopaxi","厄瓜多尔",-0.677,-78.436,"南美洲",["volcano","high"],[["6wK9NMgowIE","Ecuador - Hiking to Cotopaxi volcano.","自然实景"]]],
+["哥斯达黎加·科尔科瓦多国家公园","Corcovado National Park","哥斯达黎加",8.55,-83.58333,"北美洲",["rainforest","parks"],[["gcPA-mPQ7TU","Corcovado National Park (Costa Rica), most biologically intense place on Earth","自然实景"],["4b1kR6LUeDY","Day Tour Corcovado National Park | Discover Costa Rica | Travel | 2023","自然实景"]]],
+["蒙特维德云雾森林","Monteverde Cloud Forest","哥斯达黎加",10.3,-84.78333,"北美洲",["rainforest"],[["KvyGAojdbRE","Exploring MONTEVERDE, COSTA RICA! (CLOUD FOREST ＆ ZIP LINES)","自然实景"]]],
+["塔曼尼加拉国家公园","Taman Negara","马来西亚",4.767,102.4438,"亚洲",["rainforest","parks"],[["TMKJ2jNSX3s","Taman Negara (National Park) - 3D2N tour complete guide (Day1)","自然实景"]]],
+["姆鲁山国家公园","Gunung Mulu National Park","马来西亚",4.13333,114.91667,"亚洲",["rainforest","parks","wonders"],[["7pLVUIvgbiM","Mulu🇲🇾 Inside Borneo's Hidden UNESCO World of Giant Caves | 4K","自然实景"],["qCONqCAvMbs","4K MULU National Park, Malaysia: exploring the Mulu Caves and the jungle of Borneo","自然实景"]]],
+["辛哈拉加森林保护区","Sinharaja Forest Reserve","斯里兰卡",6.3863,80.4918,"亚洲",["rainforest"],[["pw6QorX-nvo","[Sri Lanka Tourism] Complete Guide to the Natural Heritage Site, Sinharaja Forest Reserve","自然实景"],["tLNInpTZphk","The Best Way for Sinharaja Forest | සිංහරාජ වනාන්තරය ට හොඳම විදිහට | Tips","自然实景"]]],
+["布温迪不可穿越森林","Bwindi Impenetrable National Park","乌干达",-1.047,29.692,"非洲",["rainforest","parks"],[["ByvHSqXkWGU","Exploring Uganda's Bwindi Impenetrable National Park | Extreme Treks","自然实景"],["kgSBKmvkw60","Bwindi Impenetrable National Park","自然实景"]]],
+["苏门答腊·古农列尤泽国家公园","Gunung Leuser National Park","印度尼西亚",3.75872,97.17424,"亚洲",["rainforest","parks"],[["Wl3uXWIFefY","BUKIT LAWANG - Orangutangs, Rafting ＆ Motorcycles (Gunung Leuser, North Sumatra)","自然实景"],["6ZqCQRrXebk","The Last Orang Utans • INDONESIA 4K | World trip vlog #29","自然实景"]]],
+["马努国家公园","Manu National Park","秘鲁",-12.25,-71.75,"南美洲",["rainforest","parks"],[["5FXgp8-bbRw","A journey to the Manu National Park","自然实景"],["73qlxI5zcTQ","Into the Amazon - Manu National Park (S3:E70)","自然实景"]]],
+["塞伦盖蒂国家公园","Serengeti National Park","坦桑尼亚",-2.691,34.81,"非洲",["parks"],[["vLiXhEEYmNE","Serengeti | 4K |","自然实景"],["IfxoZ_tiE0g","Serengeti National Park, Tanzania [Amazing Places 4K]","自然实景"]]],
+["约塞米蒂国家公园","Yosemite National Park","美国",37.74611,-119.59667,"北美洲",["parks","wonders"],[["BV1QX6mBXExU","在优胜美地国家公园荒野腹地8天徒步——安静徒步之旅 Harmen Hoek 38〖4K沉浸式徒步视频〗","自然实景"],["d8AtpBtjZ18","9 hour hike in YOSEMITE National Park (German language video) 4k","自然实景"]]],
+["五渔村国家公园","Cinque Terre National Park","意大利",44.1,9.75,"欧洲",["parks"],[["BV1yt411x7yg","【kayan c】夏天千万不要去意大利！五渔村一日游 Cinque Terre Italy｜kayan.c（粤语中字）","自然实景"],["uX-Tge3TVMY","Cinque Terre National Park: A Scenic 4K Drone Journey Through Italy's Coastal Marvel","自然实景"]]],
+["普利特维采湖群国家公园","Plitvice Lakes National Park","克罗地亚",44.87778,15.61444,"欧洲",["parks","lakes","falls","wonders"],[["ThEvj9h8kJA","Plitvice Lakes National Park, Croatia Walking Tour 4K - With Captions","自然实景"],["o7mKIYM_OcY","Croatia's Most Beautiful Place? What It Feels Like to Walk on Water","自然实景"]]],
+["米尔福德峡湾","Milford Sound","新西兰",-44.648281,167.905777,"大洋洲",["wonders"],[["BV1nj421o7GS","VLOG32｜在南半球过夏天｜新西兰南岛之旅4K｜走入中土世界｜但尼丁·蒂阿瑙·米尔福德海峡·皇后镇·蒂卡波·基督城｜电影感旅拍VLOG","自然实景"]]],
+["百内国家公园","Torres del Paine National Park","智利",-51.21,-72.85,"南美洲",["parks","wonders"],[["0BGNe-sNodE","Patagonia - Torres Del Paine Solo Travel Guide (4K)","自然实景"],["BV1cudYYGEjg","旅行vlog-智利百内国家公园打卡～","自然实景"]]],
+["张家界国家森林公园","Zhangjiajie National Forest Park","中国",29.3499204,110.435151,"亚洲",["wonders"],[["BV1rZsXe3ERg","[4K HDR]幽谷清泉画中游，漫步湖南张家界金鞭溪| 漫游中国 | 湖南 张家界 | 云旅行 沉浸式 漫步 POV 旅行 白噪音","自然实景"],["BV1uCMy6cEHD","张家界国家森林公园｜金鞭溪完整线路攻略，少走冤枉路✨","自然实景"]]],
+["卡卡杜国家公园","Kakadu National Park","澳大利亚",-13.010833,132.519167,"大洋洲",["parks","wonders"],[["gark248t8RQ","Kakadu National Park in 4K, landscapes, crocodiles, Australia Nature","自然实景"],["XaEiN5Z1XQc","KAKADU NATIONAL PARK - Exploring Kakadu","自然实景"]]]
+])
+
+// V22 natural-extra：2026-12-30，权威/公开地理来源与原站视频索引交叉核对。
+appendCatalogBatch([
+["伊卢利萨特冰峡湾","Ilulissat Icefjord","格陵兰",69.13333,-49.5,"北美洲",["polar","wonders"],[["BV1Q3QMBBE5G","格陵兰岛 VLOG：首府努克、伊卢利萨特、徒步极光","自然实地"]]],
+["佩里托莫雷诺冰川","Perito Moreno Glacier","阿根廷",-50.47917,-73.06611,"南美洲",["polar","wonders"],[["BV1bp411R7bG","佩里托莫雷诺国家公园的冰川风景","自然实地"]]],
+["蒙特维德云雾森林","Monteverde Cloud Forest","哥斯达黎加",10.3,-84.78333,"北美洲",["rainforest"],[["BV1niUWBdES4","哥斯达黎加：阿雷纳火山、蒙特维多云雾森林与海滨雨林","自然实地"]]],
+["姆鲁山国家公园","Gunung Mulu National Park","马来西亚",4.13333,114.91667,"亚洲",["rainforest","parks","wonders"],[["BV1G6QwBsETF","从地心到巅峰——我在姆鲁与世界失联的72小时","自然实地"]]]
+])
+// 跨境地貌与特别地区搜索的英文地理限定。
+Object.assign(videoSearchCountries,{"瑞士／意大利":"Switzerland Italy","中国／尼泊尔":"China Nepal","法国／意大利":"France Italy","格陵兰":"Greenland","坦桑尼亚／乌干达／肯尼亚":"Tanzania Uganda Kenya","秘鲁／玻利维亚":"Peru Bolivia","赞比亚／津巴布韦":"Zambia Zimbabwe"})
