@@ -1,0 +1,38 @@
+name: Publish EarthBox v19
+on:
+  push:
+    branches: ['release/v19-build']
+    paths: ['.github/workflows/publish-v19.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'Yao9888/earth-roulette'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TARGET: c54841ef0323e9016ab9b0fe82dd6d79f0552d4d
+    steps:
+      - name: Fetch the verified public main commit
+        run: |
+          git init source
+          git -C source fetch --depth=1 https://github.com/Yao9888/earth-roulette.git "$TARGET"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$TARGET"
+      - name: Test and build portable archive
+        working-directory: source
+        run: |
+          node coverage.cjs
+          python3 portable.py
+          mv EarthBox.zip EarthBox-v19.zip
+          unzip -t EarthBox-v19.zip
+          python3 -c "from zipfile import ZipFile; s=ZipFile('EarthBox-v19.zip').read('EarthBox.html').decode(); assert 'data:image/jpeg;base64,' in s and 'V19' in s"
+          sha256sum EarthBox-v19.zip
+      - name: Publish the versioned release
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v19 EarthBox-v19.zip --repo Yao9888/earth-roulette --target "$TARGET" --title "地球盲盒 V19 · 视频内容完善" --latest --notes '下载 EarthBox-v19.zip，解压后双击 EarthBox.html 即可使用。地球浏览可离线运行，播放视频需要联网。755 个地点、1498 条视频直链编号，754 个地点有直链；新增 423 条。四大专题分批补齐，奥蒂特保留精准搜索。原有界面、足迹、坐标及地球引擎未改变。'
