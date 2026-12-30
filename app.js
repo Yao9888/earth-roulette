@@ -414,10 +414,11 @@ function renderVideos(){
   const note=document.createElement('p');note.className='explain'
   note.textContent='暂无'+(mode==='only'?' B 站':'')+'直链 · 以下为搜索入口'
   videos.replaceChildren(note)
-  link('https://search.bilibili.com/all?keyword=',countryKeys(id).length>1?c+' 旅行 Vlog':n+' '+c+' 旅行 Vlog','B 站搜索 · '+c+' 旅行 Vlog')
+  const q=videoSearchQueries(id)
+  link('https://search.bilibili.com/all?keyword=',q.b,'B 站搜索 · '+c+' 实地游记')
   if(mode!=='only'){
-   link('https://www.youtube.com/results?search_query=',countryKeys(id).length>1?c+' 中文旅行 Vlog':n+' '+c+' 中文旅行 Vlog','YouTube 搜索 · 中文 Vlog')
-   link('https://www.youtube.com/results?search_query=',en+' travel vlog English','YouTube 搜索 · '+en+' 英文 Vlog')
+   link('https://www.youtube.com/results?search_query=',q.walk,'YouTube 搜索 · '+c+(q.nature?' 实地徒步':' 街头实拍'))
+   link('https://www.youtube.com/results?search_query=',q.travel,'YouTube 搜索 · '+c+' 旅行见闻')
   }
   return
  }
