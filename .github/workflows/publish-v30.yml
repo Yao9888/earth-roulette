@@ -1,0 +1,45 @@
+name: Publish EarthBox v30
+on:
+  push:
+    branches: ['release/v30-build']
+    paths: ['.github/workflows/publish-v30.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'Yao9888/earth-roulette'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TARGET: 609458214fae8fd6da7f525110f9e6ea6b40b299
+    steps:
+      - name: Fetch the verified public main commit
+        run: |
+          git init source
+          git -C source fetch --depth=1 https://github.com/Yao9888/earth-roulette.git "$TARGET"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$TARGET"
+      - name: Test and build portable archive
+        working-directory: source
+        run: |
+          node coverage.cjs
+          node quality.cjs
+          node catalog-check.cjs
+          node knowledge-check.cjs
+          node smart-search-check.cjs
+          node encyclopedia-check.cjs
+          node country-check.cjs
+          node quote-check.cjs
+          python3 portable.py
+          mv EarthBox.zip EarthBox-v30.zip
+          unzip -t EarthBox-v30.zip
+          python3 -c "from zipfile import ZipFile; import hashlib; b=ZipFile('EarthBox-v30.zip').read('EarthBox.html'); s=b.decode(); assert hashlib.sha256(b).hexdigest()=='ef57748cd8343600a91787a0fb5c8a06bfeeac3d350d0b3dcd123e14961b46a6'; assert s.count('data:image/jpeg;base64,')==2 and 'const encyclopediaRows=' in s and 'const knowledgeRows=' in s and 'function smartSearchOptions(' in s and 'id=knowledgeScroll' in s and 'id=videoPane' in s and '历史名言' in s and 'id=globeStage' in s and 'id=layoutSplit1' not in s and s.count('Object.assign(countryQuoteRecords,')==3; assert '<script src=' not in s"
+          sha256sum EarthBox-v30.zip
+      - name: Publish the versioned release
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v30 EarthBox-v30.zip --repo Yao9888/earth-roulette --target "$TARGET" --title "地球盲盒 V30 · 地球布局与历史名言修复" --latest --notes '下载 EarthBox-v30.zip，解压后双击 EarthBox.html。第一栏地球以真实可用宽高等比例适配，取消第一与第二栏之间的拖动条；第二和第三栏之间保留轻量调宽把手。隐藏地点栏、隐藏视频栏和重置栏宽按钮放在右上角。第八类改名历史名言，199个国家地区与1,141条名言、1,347处原文出处完整保留。5种屏幕33种布局组合及全屏模式已验证，原977地点、1892视频及旧版足迹保持不变。升级前先备份旧版足迹JSON；地图与知识离线可用，视频、外部来源及搜索需联网。'
