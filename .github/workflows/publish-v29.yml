@@ -1,0 +1,45 @@
+name: Publish EarthBox v29
+on:
+  push:
+    branches: ['release/v29-build']
+    paths: ['.github/workflows/publish-v29.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'Yao9888/earth-roulette'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TARGET: 5aea1cc40c5cf73420f8295b42e710175e7b25dc
+    steps:
+      - name: Fetch the verified public main commit
+        run: |
+          git init source
+          git -C source fetch --depth=1 https://github.com/Yao9888/earth-roulette.git "$TARGET"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$TARGET"
+      - name: Test and build portable archive
+        working-directory: source
+        run: |
+          node coverage.cjs
+          node quality.cjs
+          node catalog-check.cjs
+          node knowledge-check.cjs
+          node smart-search-check.cjs
+          node encyclopedia-check.cjs
+          node country-check.cjs
+          node quote-check.cjs
+          python3 portable.py
+          mv EarthBox.zip EarthBox-v29.zip
+          unzip -t EarthBox-v29.zip
+          python3 -c "from zipfile import ZipFile; import hashlib; b=ZipFile('EarthBox-v29.zip').read('EarthBox.html'); s=b.decode(); assert hashlib.sha256(b).hexdigest()=='c7e66c65c937337a3db1c59e5827ebce2f4363642b324fa3925559db415589cf'; assert s.count('data:image/jpeg;base64,')==2 and 'const encyclopediaRows=' in s and 'const knowledgeRows=' in s and 'function smartSearchOptions(' in s and 'id=knowledgeScroll' in s and 'id=videoPane' in s and '历代思想与价值名言' in s and s.count('Object.assign(countryQuoteRecords,')==3; assert '<script src=' not in s"
+          sha256sum EarthBox-v29.zip
+      - name: Publish the versioned release
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v29 EarthBox-v29.zip --repo Yao9888/earth-roulette --target "$TARGET" --title "地球盲盒 V29 · 全球历代思想与价值名言" --latest --notes '下载 EarthBox-v29.zip，解压后双击 EarthBox.html。国家人文系统新增第八类：199 个国家和地区全部覆盖，1,141 条历代名言、格言、演说与制度文献节选，1,347 处可点击出处引用，每地 2–22 条（中国 22 条）。中英文或来源原语分开展示，历史文献与人物思想不视为国民共同价值；部分中文为辅助翻译。包含 V28 三栏拖拽调整、独立隐藏恢复及双入口国家知识系统。原 977 地点、1,892 视频与足迹保留。升级前请备份旧版足迹 JSON。知识内容和地图可离线，视频、外部来源和搜索需联网。'
