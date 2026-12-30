@@ -12,33 +12,74 @@ let cinema=false,loaded=false,spinning=false
 const screenPoints=[]
 let pickTimer
 const dotList=places.map(()=>dots.appendChild(document.createElement('i')))
-let zoom=1, textureWidth=4096, hdRequested=false, zoomTarget=1, zoomFrame=0
-const lowMemory=navigator.deviceMemory && navigator.deviceMemory<=4
-const canHD=()=>gpu&&gpu.limit>=8192&&!lowMemory&&!navigator.connection?.saveData&&!img.src.startsWith('data:')
+let zoom=1, textureWidth=4096, zoomTarget=1, zoomFrame=0
+const quality=$('quality'),qualityHint=$('qualityHint'),qualityHD=$('qualityHD')
+let qualityRequest=0, qualityPending=false, baseSource
+const canHD=()=>!!gpu&&gpu.limit>=8192
 const pixelRatio=()=>Math.min(devicePixelRatio||1,gpu?2:1.5)
 const diameter=()=>Math.max(1,surface.clientWidth)
 // At the equator a full globe spans textureWidth / PI source pixels.
-const zoomLimit=()=>Math.max(1,Math.min(4,Math.floor(textureWidth*10/(Math.PI*diameter()*Math.min(1.5,pixelRatio())))/10))
+const zoomLimit=()=>Math.max(1,Math.min(textureWidth>=8192?8:4,Math.floor(textureWidth*10/(Math.PI*diameter()*Math.min(1.5,pixelRatio())))/10))
 const bounded=z=>Math.min(zoomLimit(),Math.max(1,z))
-function requestHD(){
- if(hdRequested||!canHD())return
- hdRequested=true
+function qualityMessage(message=''){
+ qualityHint.textContent=message
+ qualityHint.hidden=!message
+}
+function finishQuality(width,message=''){
+ textureWidth=width
+ qualityPending=false
+ quality.value=width===8192?'8':'4'
+ cancelZoom()
+ zoomTarget=zoom=bounded(zoom)
+ qualityMessage(message)
+ draw()
+}
+function chooseQuality(value){
+ if(!loaded)return
+ const ticket=++qualityRequest
+ qualityPending=false
+ if(value==='4'){
+  if(textureWidth===8192){
+   if(!gpu.load(baseSource)){
+    quality.value='8'
+    qualityMessage('切回 4K 失败，已保留 8K')
+    zoomUI()
+    return
+   }
+  }
+  finishQuality(gpu?Math.min(gpu.limit,4096):4096)
+  return
+ }
+ if(textureWidth===8192){finishQuality(8192);return}
+ if(!canHD()){
+  finishQuality(textureWidth,'设备不支持 8K，已保留当前画质')
+  return
+ }
+ qualityPending=true
+ quality.value='8'
+ qualityMessage('正在加载 8K…')
+ zoomUI()
  const hd=new Image()
  hd.onload=()=>{
-  if(hd.naturalWidth===8192&&gpu.load(hd,true)){
-   textureWidth=8192
-   draw()
-  }
+  if(ticket!==qualityRequest)return
+  if(hd.naturalWidth===8192&&hd.naturalHeight===4096&&gpu.load(hd)){
+   finishQuality(8192,'8K 已启用')
+  }else finishQuality(textureWidth,'8K 加载失败，已保留 4K')
  }
- hd.onerror=()=>{hdRequested=false;zoomUI()}
+ hd.onerror=()=>{if(ticket===qualityRequest)finishQuality(textureWidth,'8K 加载失败，已保留 4K')}
  hd.src='earth-8k.jpg'
 }
+quality.onchange=()=>chooseQuality(quality.value)
 function zoomUI(){
  $('zoomValue').textContent=zoom.toFixed(1)+'×'
- $('zoomValue').title='恢复原始大小 · '+textureWidth+' px'
+ $('zoomValue').title='恢复原始大小 · 最高 '+zoomLimit().toFixed(1)+'×'
  $('zoomOut').disabled=zoom<=1
- $('zoomIn').disabled=zoom>=zoomLimit()&&(!canHD()||hdRequested)
- $('quality').textContent=textureWidth/1024+'K'
+ $('zoomIn').disabled=zoom>=zoomLimit()
+ quality.disabled=!loaded
+ qualityHD.disabled=!canHD()
+ qualityHD.textContent=canHD()?'8K':'8K（设备不支持）'
+ quality.value=qualityPending||textureWidth===8192?'8':'4'
+ quality.title=(textureWidth/1024)+'K · 最高 '+zoomLimit().toFixed(1)+'×'
 }
 img.onload=()=>{
  const width=gpu?Math.min(gpu.limit,4096):4096
@@ -50,10 +91,12 @@ img.onload=()=>{
   if(!gpu)data=g.getImageData(0,0,width,width/2).data
   src=c
  }
+ baseSource=src
  if(gpu&&!gpu.load(src))return
  loaded=true;draw()
 }
-img.src='earth.jpg'
+zoomUI()
+ img.src='earth.jpg'
 function draw(moving=false){
  if(!loaded)return
  zoom=bounded(zoom)
@@ -255,7 +298,6 @@ function cancelZoom(){
 }
 function animateZoom(value,point=[0,0]){
  if(!loaded||pointers.size)return
- if(value>1)requestHD()
  stop();cancelZoom()
  zoomTarget=bounded(value)
  const from=zoom,start=performance.now()
@@ -310,7 +352,7 @@ surface.onpointerdown=e=>{
  stop();cancelZoom();surface.setPointerCapture(e.pointerId)
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
  if(pointers.size===2){
-  lastTap=null;pinch={...pair(),zoom};requestHD();return
+  lastTap=null;pinch={...pair(),zoom};return
  }
  drag={x:e.clientX,y:e.clientY,t:e.timeStamp,v:0,w:0,k:130/(diameter()*zoom)}
  draw()
@@ -456,7 +498,7 @@ source.onchange=()=>{
 }
 retry.onclick=check;window.addEventListener('online',check)
 window.addEventListener('offline',()=>{networkHint='网络离线';preferB=true;renderVideos()})
-info.onclick=()=>{content.innerHTML='<h3>地球盲盒 · 收录说明</h3><p>各国首都按联合国 2025 年 F20 表整理，含分设首都职能和政府驻地，按城市归并，非实时政治名录。耶路撒冷及东耶路撒冷沿用一个地图入口，不表示对地位的判断。科特与科伦坡沿用联合统计区域。专题按地点归类，地球极限为代表地点精选。自然区域使用代表坐标。专题共用同一份城市、片单和足迹记录。</p><p>全部地点均可抽取，缺片时提供搜索。只看 B 站时只抽有 B 站直链的地点。自动模式优先中文标题，标题语言不一定等于解说语言。全库共 '+filmCount+' 条视频（含单条收录），均跳转原站。新收录卡片展示原站标题节选。尚未逐条试看、评级或定时更新。</p><p>自动模式检测两站图标能否加载，并参考设备时区。中国大陆常用时区或 YouTube 未连通时优先 B 站。检测不代表每条视频都能播放。可手动覆盖。</p><p>星标只记录你确认去过的城市，保存在当前浏览器。甩动按中心点到候选城市的球面距离选取，可能跨国。伊斯坦布尔按欧洲区归类。</p><p>人口与新增城市坐标来自联合国经社部人口司《世界城镇化展望 2025》F21 表。按人口密度、规模和连片程度划分，人口取 2025 年年中估算，按未取整数据排序。范围可能跨行政区。中文地名含音译，原名见城市库及表格。</p><a target="_blank" rel="noopener" href="https://population.un.org/wup/downloads/?tab=Cities">查看联合国原始数据 ↗</a><p>地球贴图来自 NASA Blue Marble（2004 年 8 月）。滚轮或双指缩放，双击切换放大，点击倍率恢复。。</p>';modal.showModal()}
+info.onclick=()=>{content.innerHTML='<h3>地球盲盒 · 收录说明</h3><p>各国首都按联合国 2025 年 F20 表整理，含分设首都职能和政府驻地，按城市归并，非实时政治名录。耶路撒冷及东耶路撒冷沿用一个地图入口，不表示对地位的判断。科特与科伦坡沿用联合统计区域。专题按地点归类，地球极限为代表地点精选。自然区域使用代表坐标。专题共用同一份城市、片单和足迹记录。</p><p>全部地点均可抽取，缺片时提供搜索。只看 B 站时只抽有 B 站直链的地点。自动模式优先中文标题，标题语言不一定等于解说语言。全库共 '+filmCount+' 条视频（含单条收录），均跳转原站。新收录卡片展示原站标题节选。尚未逐条试看、评级或定时更新。</p><p>自动模式检测两站图标能否加载，并参考设备时区。中国大陆常用时区或 YouTube 未连通时优先 B 站。检测不代表每条视频都能播放。可手动覆盖。</p><p>星标只记录你确认去过的城市，保存在当前浏览器。甩动按中心点到候选城市的球面距离选取，可能跨国。伊斯坦布尔按欧洲区归类。</p><p>人口与新增城市坐标来自联合国经社部人口司《世界城镇化展望 2025》F21 表。按人口密度、规模和连片程度划分，人口取 2025 年年中估算，按未取整数据排序。范围可能跨行政区。中文地名含音译，原名见城市库及表格。</p><a target="_blank" rel="noopener" href="https://population.un.org/wup/downloads/?tab=Cities">查看联合国原始数据 ↗</a><p>地球贴图来自 NASA Blue Marble（2004 年 8 月）。滚轮或双指缩放，双击切换放大，点击倍率恢复；点击 4K/8K 可手动切换画质，8K 最高 8 倍，实际倍数按屏幕自适应。</p>';modal.showModal()}
 refresh()
 if(!pool().length){scope.value='old';refresh()}
 const initial=pool()[0]??0

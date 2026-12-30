@@ -22,20 +22,20 @@ function renderer(canvas){
  gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)
  const attr=gl.getAttribLocation(p,'a');gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(attr)
  const loc=gl.getUniformLocation(p,'cam'),scale=gl.getUniformLocation(p,'magnification')
- const base=gl.createTexture()
- let active=base
- return {limit:gl.getParameter(gl.MAX_TEXTURE_SIZE),load(src,upgrade=false){
- const tex=upgrade?gl.createTexture():base
+ let active=null
+ return {limit:gl.getParameter(gl.MAX_TEXTURE_SIZE),load(src){
+ const tex=gl.createTexture()
+ if(!tex)return false
  gl.bindTexture(gl.TEXTURE_2D,tex)
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src)
  if(gl.getError()!==gl.NO_ERROR){
   gl.bindTexture(gl.TEXTURE_2D,active)
-  if(upgrade)gl.deleteTexture(tex)
+  gl.deleteTexture(tex)
   return false
  }
- if(upgrade)gl.deleteTexture(active)
+ if(active)gl.deleteTexture(active)
  active=tex
  return true
  },draw(l,u,v,zoom){gl.uniform1f(scale,zoom);gl.viewport(0,0,canvas.width,canvas.height);gl.uniform3f(loc,.5+l%360/360,u,v);gl.drawArrays(gl.TRIANGLES,0,3)}}
