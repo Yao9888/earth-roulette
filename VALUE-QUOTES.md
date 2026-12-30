@@ -15,3 +15,12 @@
 ## 文件与验证
 
 country-quotes*.js 为离线数据（记录含 title, year, kind, zh, original, originalLabel, sourceName, context, interpretation, sources）；末尾将各条对应来源去重并作为第八类追加到原 countryProfiles。country-human.js 渲染双语引文及角标，使用已有分页和国家入口。node quote-check.cjs 测试 199/199、每地至少两条、来源索引真实存在、中国22条及字段完整；node country-check.cjs 覆盖全部地点及八个类别。新增内容时以实际原文和日期为准，优先补充可核实的本土历史文献与原语言，避免随机名言网站和刻板印象。留存明确的资料边界，不填造缺失时代。
+
+## V32 · 民间智慧与价值表达
+
+新增 3,987 条、199 国／地区每地至少 20 条，保留原 1,141 条历史名言。该部分包含民间格言、谚语、惯用说法、文化价值概念、公共价值文献。语言跨境传播，所以共享语种的表达不是国家独有的谚语；限于可获得的资料，不断言其在该国的实际流传率。引用为文化学习资料，不表示全体居民的信仰或观点。中文为译意，其中 2,052 条采用编辑整理过的译意（同一条在多个国家出现时分别计数），1,935 条为机器辅助译意，不保证全部达到人工精译水准。
+
+- 维基词典、维基语录的具体词条或固定版本保留可点击来源（CC BY-SA；原语言传统短语按所引资料列出）。Zuban 等语言研究数据及 [WISDOM](https://huggingface.co/datasets/salmane11/WISDOM) 提供原文和释义线索；来源逐条列出，现代注释未原样收录。
+- 公开文化／教育文献与本地传统资料，优先保留当地原语、资料所录罗马字或英文版；不得把英文译载称作当地语言原件。国家／地区官方文献、历史与教育资料直接指向原文。
+- [Constitute Project](https://www.constituteproject.org/content/data?lang=en) 用于补充有价值主题的短句，标示为英文资料版，不冒充当地语言原件或当前法律；含第三方版权标识的资料不采用。语言传统的归属依据各国资料，如 CIA World Factbook 的档案字段，引用额外附在条目。
+- 数据按 country-proverbs*.js 分片，加载后映射到 countryProverbRecords，与历史引文分开。node proverb-check.cjs 检查 199/199、每地至少 20、重复原文、旧引文保留、所有引用索引、五类屏幕完整分页；country-check.cjs 等原有检查同时保留。

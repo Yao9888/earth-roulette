@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict')
 const root=fs.existsSync(__dirname+'/dist/data.js')?__dirname+'/dist/':__dirname+'/'
-const ctx=vm.createContext({});
+const ctx=vm.createContext({matchMedia:()=>({matches:false}),window:{innerWidth:1440,innerHeight:900}});
 const files=['data.js',...fs.readdirSync(root).filter(x=>/^country-data(?:-\d+)?\.js$/.test(x)).sort((a,b)=>a==='country-data.js'?-1:b==='country-data.js'?1:a.localeCompare(b)),'country-quotes.js','country-quotes-2.js','country-quotes-3.js','country-human.js']
 const human=fs.readFileSync(root+'country-human.js','utf8').split(';(function initCountryHuman')[0]
 vm.runInContext(files.slice(0,-1).map(f=>fs.readFileSync(root+f,'utf8')).join('\n')+'\n'+human+'\n;globalThis.snapshot={places,countryProfiles,countryLabelsForPlace,countrySectionPages,countryCategoryNames}',ctx)
