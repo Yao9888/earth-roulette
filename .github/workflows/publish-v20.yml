@@ -1,0 +1,39 @@
+name: Publish EarthBox v20
+on:
+  push:
+    branches: ['release/v20-build']
+    paths: ['.github/workflows/publish-v20.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'Yao9888/earth-roulette'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TARGET: 53890c7daad3a38c8ff0267dc65e5778bcf55575
+    steps:
+      - name: Fetch the verified public main commit
+        run: |
+          git init source
+          git -C source fetch --depth=1 https://github.com/Yao9888/earth-roulette.git "$TARGET"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$TARGET"
+      - name: Test and build portable archive
+        working-directory: source
+        run: |
+          node coverage.cjs
+          node quality.cjs
+          python3 portable.py
+          mv EarthBox.zip EarthBox-v20.zip
+          unzip -t EarthBox-v20.zip
+          python3 -c "from zipfile import ZipFile; s=ZipFile('EarthBox-v20.zip').read('EarthBox.html').decode(); assert s.count('data:image/jpeg;base64,') == 2 and 'id=quality' in s and '8K 已启用' in s; assert '<script src=' not in s"
+          sha256sum EarthBox-v20.zip
+      - name: Publish the versioned release
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v20 EarthBox-v20.zip --repo Yao9888/earth-roulette --target "$TARGET" --title "地球盲盒 V20 · 4K/8K 画质" --latest --notes '下载 EarthBox-v20.zip，解压后双击 EarthBox.html 即可使用。地球浏览可离线运行，播放视频需要联网。默认 4K，点击地球下方画质选择器主动切换 8K；4K/8K 硬上限分别 4×/8×，实际按屏幕自适应。便携包内置双贴图，设备不支持或加载失败时保留 4K。755 个地点和 1498 条视频编号沿用 V19，其他功能不变。'
