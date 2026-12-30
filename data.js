@@ -769,3 +769,17 @@ for(const [cn,en,country,films] of [
  if(!row)throw Error('专题补片地点未找到：'+cn)
  for(const film of films)if(!row.slice(5).some(f=>f[0]===film[0]))row.push(film)
 }
+
+// V19 专题补片。2026-12-30 依据原站标题与地点匹配，保留共用地点。
+for(const [cn,en,country,films] of [
+["奥伊米亚康","Oymyakon","俄罗斯",[["Gvt97YDGAOQ","OYMYAKON: How People Survive in the World’s Coldest Village (−71°C) | 4K Travel Documentary","自然实地"]]],
+["雅库茨克","Yakutsk","俄罗斯",[["BV1g44y1L7ce","2019年夏天的雅库茨克 - 俄罗斯西伯利亚街景｜YAKUTSK SUMMER 2019. RAINY DAY. ЯКУТСК.","自然实地"],["cLXDOa7NR3A","Walking tour in Yakutsk","自然实地"]]],
+["达纳基勒洼地","Danakil Depression","埃塞俄比亚",[["cMTsBN__Hlw","Danakil Depression - Hottest place on earth 🇪🇹","自然实地"],["w3n5lh5IcVE","Life in Hell on Earth! | Danakil Ethiopia","自然实地"]]],
+["特里斯坦-达库尼亚","Tristan da Cunha","英国",[["d8MqEs9wuR4","WORLD's Most REMOTE ISLAND - Visiting Tristan Da Cunha!","自然实地"],["jrAviswDqqY","I Reached the REMOTEST Inhabited Island on Earth 🌍","自然实地"]]],
+["威廉斯港","Puerto Williams","智利",[["wDoWkxXf4EI","THE LAST CITY IN THE WORLD! - Puerto Williams, Chile 🇨🇱","自然实地"]]],
+["死海东岸","Dead Sea Jordan","约旦",[["c-ZxoBiZww8","first time FLOATING on the DEAD SEA | Dead Sea, Jordan vlog🇯🇴","自然实地"],["h6df8rIsGYw","JORDAN Trip 🇯🇴 From the DEAD SEA to JERASH and down to AQABA | What to see in Jordan | Ep. 2","自然实地"]]]
+]){
+ const row=places.find(p=>p[0]===cn&&p[1]===en&&p[2]===country)
+ if(!row)throw Error('专题补片地点未找到：'+cn)
+ for(const film of films)if(!row.slice(5).some(f=>f[0]===film[0]))row.push(film)
+}
