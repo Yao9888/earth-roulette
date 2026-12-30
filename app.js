@@ -442,6 +442,38 @@ async function check(){
  networkHint=!navigator.onLine?'网络离线':!b&&!y?'连通性未知':!y?'YouTube 未连通':!b?'B站未确认':'双平台可连通'
  retry.disabled=false;renderVideos()
 }
+function renderKnowledge(i){
+ const card=knowledgeById.get(places[i][1])
+ $('knowledgeCard').hidden=!card
+ if(!card)return
+ $('knowledgeIntro').textContent=card.intro
+ $('knowledgeHint').textContent='中文概览 · '+card.sources.length+' 项资料来源'
+ if($('knowledgeDialog').open)renderKnowledgeDialog(i)
+}
+function renderKnowledgeDialog(i){
+ const card=knowledgeById.get(places[i][1])
+ if(!card)return
+ $('knowledgeTitle').textContent=places[i][0]+' · 知识卡'
+ $('knowledgeFull').textContent=card.intro
+ $('knowledgeObserve').textContent=card.observation
+ const dl=$('knowledgeFacts')
+ dl.replaceChildren()
+ for(const [k,v] of card.facts){
+  const dt=document.createElement('dt'),dd=document.createElement('dd')
+  dt.textContent=k;dd.textContent=v;dl.append(dt,dd)
+ }
+ const links=$('knowledgeLinks')
+ links.replaceChildren()
+ for(const [index,[name,url]] of card.sources.entries()){
+  if(!url.startsWith('https://'))continue
+  const a=document.createElement('a')
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer'
+  a.textContent=(index+1)+'. '+name
+  a.title=url;links.append(a)
+ }
+ $('knowledgeNote').textContent='资料整理日期：'+card.checked+'。'+card.statNote+' 联合国地理名称及统计分类不代表对主权地位的判断。'
+}
+$('knowledgeOpen').onclick=()=>{renderKnowledgeDialog(id);$('knowledgeDialog').showModal()}
 function renderVideos(){
  const mode=source.value,bFirst=mode==='b'||mode==='only'||(mode==='auto'&&preferB)
  net.textContent=networkHint+' · '+(mode==='only'?'仅 B站':(bFirst?'B站':'YouTube')+' 优先')
@@ -481,7 +513,7 @@ function show(i,move=true){
  coord.textContent=Math.abs(y).toFixed(2)+'° '+(y<0?'S':'N')+'　 '+Math.abs(x).toFixed(2)+'° '+(x<0?'W':'E')
  pin.classList.toggle("done",has(id));visit.textContent=has(i)?'★ 已去过':'☆ 标为去过';visit.classList.toggle('on',has(i));visit.setAttribute('aria-pressed',has(i))
  label.textContent=(has(i)?'★ ':'')+city
- renderVideos();if(move)fly()
+ renderKnowledge(i);renderVideos();if(move)fly()
 }
 source.value=read('source','auto');countries()
 source.onchange=()=>{

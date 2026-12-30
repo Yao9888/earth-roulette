@@ -4,7 +4,7 @@ if (d/'dist'/'index.html').exists(): d=d/'dist'
 def image(p):
  return 'data:image/jpeg;base64,'+base64.b64encode(p.read_bytes()).decode()
 s=(d/'index.html').read_text()
-for file in ['data.js','globe.js','app.js']:
+for file in ['data.js','globe.js','knowledge.js','app.js']:
  js=(d/file).read_text()
  if file=='app.js':
   for texture in ["earth.jpg","earth-8k.jpg"]:
