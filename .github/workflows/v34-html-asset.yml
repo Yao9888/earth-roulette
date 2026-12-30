@@ -1,0 +1,27 @@
+name: Add standalone HTML to EarthBox v34
+on:
+  push:
+    branches: ['release/v34-html-asset']
+    paths: ['.github/workflows/v34-html-asset.yml']
+permissions:
+  contents: read
+jobs:
+  add-html:
+    if: github.repository == 'Yao9888/earth-roulette'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Extract exact existing release and verify
+        run: |
+          gh release download v34 --repo Yao9888/earth-roulette --pattern EarthBox-v34.zip
+          unzip -t EarthBox-v34.zip
+          unzip -p EarthBox-v34.zip EarthBox.html > EarthBox-v34.html
+          echo '03062c72299d9db20e317b004e43300f81e0eac2eb2fcaae8bce5575024edf7d  EarthBox-v34.html' | sha256sum -c -
+          gh release upload v34 EarthBox-v34.html --repo Yao9888/earth-roulette
+          mkdir verification
+          gh release download v34 --repo Yao9888/earth-roulette --pattern EarthBox-v34.html --dir verification
+          cmp EarthBox-v34.html verification/EarthBox-v34.html
