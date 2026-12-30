@@ -1,0 +1,43 @@
+name: Publish EarthBox v27
+on:
+  push:
+    branches: ['release/v27-build']
+    paths: ['.github/workflows/publish-v27.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'Yao9888/earth-roulette'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TARGET: d91de49c17159c18c7885f1e1cadd6592dd82a7b
+    steps:
+      - name: Fetch the verified public main commit
+        run: |
+          git init source
+          git -C source fetch --depth=1 https://github.com/Yao9888/earth-roulette.git "$TARGET"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$TARGET"
+      - name: Test and build portable archive
+        working-directory: source
+        run: |
+          node coverage.cjs
+          node quality.cjs
+          node catalog-check.cjs
+          node knowledge-check.cjs
+          node smart-search-check.cjs
+          node encyclopedia-check.cjs
+          python3 portable.py
+          mv EarthBox.zip EarthBox-v27.zip
+          unzip -t EarthBox-v27.zip
+          python3 -c "from zipfile import ZipFile; import hashlib; b=ZipFile('EarthBox-v27.zip').read('EarthBox.html'); s=b.decode(); assert hashlib.sha256(b).hexdigest()=='92c01bf3c63a17d6c514f7e205a6497356e6011993f97713f9b98e7b8bc376b4'; assert s.count('data:image/jpeg;base64,')==2 and 'const encyclopediaRows=' in s and 'const knowledgeRows=' in s and 'function smartSearchOptions(' in s and 'id=knowledgeScroll' in s and 'id=videoPane' in s; assert '<script src=' not in s"
+          sha256sum EarthBox-v27.zip
+      - name: Publish the versioned release
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v27 EarthBox-v27.zip --repo Yao9888/earth-roulette --target "$TARGET" --title "地球盲盒 V27 · 百科知识卡与一屏布局" --latest --notes '下载 EarthBox-v27.zip，解压后双击 EarthBox.html。977地点全部中文百科卡：972个匹配简明百科或含所选地点的区域词条，5个使用其他权威资料，200个中文改写、772个中文百科主题整理；原联合国统计保留。桌面三列一屏：地球、地点筛选与抽取、Vlog及智能搜索；知识卡滚动时关闭按钮始终可见。保留4K/8K和旧版足迹功能。升级前先备份旧版足迹JSON，再导入新版。地图与知识卡可离线，视频和外部搜索须联网。'
