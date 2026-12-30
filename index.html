@@ -3,10 +3,10 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 28% 48%,#102846,#060e1c 51%,#050b15);color:#f2f7ff;font:15px "Segoe UI","Microsoft Yahei",sans-serif;min-height:100vh;--m:#72efd6;--l:#ffffff20}#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1}header,footer,.row,a,nav{display:flex;align-items:center;justify-content:space-between}header,footer{margin:0 4vw;height:78px;border-bottom:1px solid var(--l)}strong{font-size:20px;letter-spacing:2px}svg{vertical-align:middle;margin-right:10px}small,.mono{font:12px Consolas,monospace;letter-spacing:1.5px;color:#90a6c1}strong small{margin-left:13px}button,select{font:inherit;color:inherit;background:#0d1b2c;border:1px solid #314358;border-radius:30px;padding:9px 16px;cursor:pointer}nav{gap:12px}button:hover,select:hover{border-color:var(--m)}main{display:grid;grid-template-columns:57% 39%;gap:3%;max-width:1430px;width:94%;margin:auto;align-items:center;min-height:calc(100vh - 138px);padding:30px 0}
 section{text-align:center}#space{width:min(45vw,64vh,660px);aspect-ratio:1;margin:auto;position:relative;border-radius:50%;box-shadow:0 0 18px #3498ff70,0 0 80px #136efa40;background:#112643}#space:before{content:'';position:absolute;inset:-5%;border-radius:50%;border:1px dashed #82bdff40;pointer-events:none}#earth{width:100%;height:100%;border-radius:50%;touch-action:none;cursor:grab}#earth:active{cursor:grabbing}#pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:white;border:3px solid var(--m);width:15px;height:15px;box-shadow:0 0 0 7px #59ffdb52,0 0 0 14px #59ffdb29,0 0 19px #00ffdc;pointer-events:none}#pin b{position:absolute;bottom:31px;left:50%;transform:translateX(-50%);background:#071629e8;border:1px solid #74efd694;padding:6px 14px;white-space:nowrap;border-radius:20px;font-size:14px}#hint{margin-top:6vh;color:#90a6c1;font-size:13px}#hint button{font-size:13px;padding:5px 13px;margin-left:12px}
 article{max-width:465px;padding-right:1vw}em{font:13px Consolas,monospace;letter-spacing:2px;color:var(--m)}h1{font-size:clamp(40px,4.4vw,70px);margin:10px 0 6px;line-height:1.25;letter-spacing:2px}h1 span{font:300 26px "Segoe UI",sans-serif;color:#93a9c4;letter-spacing:0;margin-left:15px}#go{width:100%;margin:24px 0 26px;background:var(--m);color:#062521;font-weight:bold;letter-spacing:2px;font-size:17px;border-radius:13px;padding:15px;border:none}#go:hover{background:#adffed}a{border-top:1px solid var(--l);padding:14px 0;text-decoration:none;color:inherit;gap:15px}a:hover{color:var(--m)}.thumb{width:116px;aspect-ratio:16/9;flex-shrink:0;border-radius:9px;background:#24314a center/cover;display:grid;place-items:center;color:#ff8eba;font:bold 19px cursive}.thumb i{background:#020815aa;color:white;border-radius:50%;font:13px/29px sans-serif;text-align:center;width:29px;padding-left:2px}a div:nth-child(2){flex:1;font-weight:600}a p{margin:6px 0 0;color:#9eb1c9;font-size:12px;font-weight:400}a span{color:#8aa1b9}h3{margin:0 0 13px;font-size:16px}footer{height:60px;border-top:1px solid var(--l);border-bottom:none;color:#8ca2bb;font-size:12px}dialog{background:#101f34;color:white;border:1px solid #38526a;border-radius:16px;max-width:min(90%,430px);padding:26px;line-height:1.8}dialog::backdrop{background:#000a}dialog button{margin:4px}#mode{color:var(--m);font-size:13px}
-@media(max-width:850px){main{display:block;padding:36px 0}article{margin:28px auto 0;padding:0 12px}#space{width:min(66vw,350px)}strong small,#mode{display:none}header{height:66px}nav{gap:6px}nav>*{font-size:13px;padding:8px}strong{font-size:17px}#hint{margin-top:30px}footer{font-size:11px}.thumb{width:96px}a{font-size:14px;gap:10px}}
+@media(max-width:767px),(max-width:999px) and (max-height:599px) and (hover:none){main{display:block;padding:36px 0}article{margin:28px auto 0;padding:0 12px}#space{width:min(66vw,350px)}strong small,#mode{display:none}header{height:66px}nav{gap:6px}nav>*{font-size:13px;padding:8px}strong{font-size:17px}#hint{margin-top:30px}footer{font-size:11px}.thumb{width:96px}a{font-size:14px;gap:10px}}
 
 #go{margin:17px 0 19px}#visit.on,.gold,#libraryBtn{color:#ffda80}#visit.on{border-color:#987633;background:#352b1d}#visit{font-size:14px}#coord{min-height:18px}#hint{margin-top:4vh}#hint select,#source,#retry{font-size:13px;padding:6px 10px}h3{margin:0}#network{color:#93aac5;font-size:12px;margin:6px 0}#retry{border:none;background:none;color:var(--m)}#status{margin:11px 0;min-height:19px;color:#bccde1}#aim{pointer-events:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;border:1px solid white;box-shadow:0 0 0 4px #0a172a55,inset 0 0 0 12px #0a172a44;background:radial-gradient(circle,white 2px,transparent 3px);border-radius:50%}#dots i{position:absolute;width:7px;height:7px;border-radius:50%;background:#8bffed;box-shadow:0 0 0 2px #093c56;transform:translate(-50%,-50%)}#dots i.done{background:#ffca56}#dots,#pin{pointer-events:none}#library{width:540px;max-width:95vw;padding:22px}#library input{background:#091526;border:1px solid #374a61;color:white;padding:11px 15px;border-radius:24px;min-width:0;flex:1;font:inherit}#library .row{gap:6px}#results{margin-top:17px;max-height:51vh;overflow:auto}#results .row{border-top:1px solid var(--l);padding:5px 0}#results button:first-child{border:0;background:none;text-align:left;flex:1;padding:7px}#results button:first-child:hover{color:var(--m)}#results small{display:block;letter-spacing:0;margin-top:5px}#results button{font-size:14px}#stats{color:var(--m)}#saveState{font-size:12px;color:#afbed4}#go:disabled{background:#344a58;color:white}a{padding:10px 0}.thumb{width:104px}.bthumb{background:linear-gradient(130deg,#1a3852,#352439);font:600 15px "Segoe UI";text-align:center;color:#ffb4d2}#namebox{font-size:clamp(30px,3.45vw,56px)}#namebox span{font-size:21px;display:inline-block}
-@media(max-width:850px){header{flex-wrap:wrap;height:auto;gap:12px;padding:15px 0;justify-content:center}nav{flex-wrap:wrap;justify-content:center}#hint{margin-top:32px}article{margin-top:15px}#status{font-size:12px}}
+@media(max-width:767px),(max-width:999px) and (max-height:599px) and (hover:none){header{flex-wrap:wrap;height:auto;gap:12px;padding:15px 0;justify-content:center}nav{flex-wrap:wrap;justify-content:center}#hint{margin-top:32px}article{margin-top:15px}#status{font-size:12px}}
 #glow{margin:0 6px 0 0!important}#glow[aria-pressed=true]{background:#372916;border-color:#ffce6c;color:#ffdb80}
 #dots i.done{background:#8bffed}#space.lit #dots i.done,#space.lit #pin.done{background:#fff6bc;border-color:#ffdb76;box-shadow:0 0 5px 2px #ffe585,0 0 16px 6px #ffad2280;z-index:2}
 #pin{z-index:4!important}#space.lit #pin.done b{color:#ffdf84;border-color:#ffcb57}
@@ -25,7 +25,7 @@ nav{flex-wrap:wrap}#nations{max-width:156px}#videos a div{overflow-wrap:anywhere
 @media(max-width:440px){.cinema #cinemaBar>*{padding:9px;font-size:12px}}
 #poolrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}#collection,#collectionList{font-size:13px;padding:7px 11px}#population,#coverage{color:#9fbad1;font-size:12px;line-height:1.7}#population{margin-top:6px}#coverage{text-align:right}#collectionList{margin-top:9px}#stats{margin:7px 0}#results{max-height:40vh}#results .row{content-visibility:auto;contain-intrinsic-size:auto 70px}#pin b{max-width:175px;overflow:hidden;text-overflow:ellipsis}#namebox span{overflow-wrap:anywhere}#namebox{font-size:clamp(28px,3.2vw,48px)}#videos .explain{font-size:13px;color:#abcdde}#videos .find{font-weight:500;color:var(--m)}#space #dots i[hidden]{display:none}
 #discover{margin-top:13px;border-top:1px solid #ffffff1c;padding-top:10px}#discover b{font-size:14px;letter-spacing:1px}#themes{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}#themes button{font-size:13px;padding:7px 10px;border-radius:10px}#themes button[aria-pressed=true]{background:#72efd61c;color:#80ffe6;border-color:#68ebcd}#seeAll{border:0;color:var(--m);padding:4px;background:none;font-size:12px}#tip{font-size:12px;line-height:1.6;color:#afc4dc;margin-top:9px}#poolrow{margin-top:9px}#go{margin:12px 0 18px}#collection{max-width:59%}#library{max-height:91vh}#infoLink{font-size:13px}#themeLine{color:#6eead3;font-size:12px;padding-top:4px}
-@media(min-width:851px) and (max-height:840px){article{padding-top:0}main{padding:17px 0;align-items:start}main>section{align-self:center}#namebox{font-size:34px}#discover{margin-top:7px;padding-top:5px}#videos a{padding:6px 0}#videos .thumb{width:90px}#go{padding:11px}header{height:64px}}
+@media(min-width:768px) and (min-height:600px) and (max-height:840px),(min-width:768px) and (hover:hover) and (max-height:840px),(min-width:1000px) and (max-height:840px){article{padding-top:0}main{padding:17px 0;align-items:start}main>section{align-self:center}#namebox{font-size:34px}#discover{margin-top:7px;padding-top:5px}#videos a{padding:6px 0}#videos .thumb{width:90px}#go{padding:11px}header{height:64px}}
 #themes{display:grid;gap:6px}#themes .shelf{display:flex;gap:5px;flex-wrap:wrap}#themes button{padding:6px 9px;font-size:13px;border-radius:7px}#themes .shelf:nth-child(2) button{padding:6px 7px}#themeLine{line-height:1.6}#themes .shelf:nth-child(3) button{font-size:12px}#videos a p{line-height:1.4}
 @media(max-width:1050px){#themes button{font-size:12px;padding:5px 7px}}
 #planBtn,#planBox td button{padding:0;margin:0;background:none;border:none;color:var(--m);font-size:13px}#planBox{width:500px;max-height:90vh;font-size:13px}#planBox table{width:100%;border-collapse:collapse;text-align:right}#planBox td,#planBox th{padding:5px 2px;border-bottom:1px solid #ffffff19}#planBox :is(td,th):first-child{text-align:left}#planBox p{color:#adc0d9}#themes .shelf:first-child button{font-size:12px;padding:6px 8px}#zoomBar{display:flex;align-items:center;width:max-content;margin:24px auto 0;background:#081b30e0;border:1px solid #709bc644;border-radius:24px;padding:0 9px 0 1px}
@@ -35,8 +35,8 @@ nav{flex-wrap:wrap}#nations{max-width:156px}#videos a div{overflow-wrap:anywhere
 #zoomBar #quality{padding:5px 9px;border-radius:8px;background:#0d2638;color:var(--m);font:600 14px monospace;border:1px solid #4c8386;min-height:32px;cursor:pointer}#qualityHint{font-size:12px;color:#93aac5;margin:6px auto 0;max-width:95%}#qualityHint[hidden]{display:none}.cinema #qualityHint{display:none}@media(pointer:coarse){#zoomBar #quality{min-height:44px}}
 #hint{margin-top:10px}.cinema #zoomBar{display:none}
 @media(pointer:coarse){#zoomBar button{min-width:44px;height:44px}}
-@media(min-width:851px){body:not(.cinema) main>section{align-self:start;padding-top:clamp(14px,3vh,42px)}body:not(.cinema) #space{width:min(45vw,61vh,660px)}}
-@media(min-width:600px) and (max-width:850px){body:not(.cinema) #space{width:min(68vw,48vh,490px)}}
+@media(min-width:768px) and (min-height:600px),(min-width:768px) and (hover:hover),(min-width:1000px){body:not(.cinema) main>section{align-self:start;padding-top:clamp(14px,3vh,42px)}body:not(.cinema) #space{width:min(45vw,61vh,660px)}}
+@media(max-width:767px) and (min-width:600px),(max-width:999px) and (max-height:599px) and (hover:none) and (min-width:600px){body:not(.cinema) #space{width:min(68vw,48vh,490px)}}
 #label{pointer-events:none}
 #themes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 #themes button{padding:10px;font-size:14px;text-align:left}
@@ -91,7 +91,7 @@ nav{flex-wrap:wrap}#nations{max-width:156px}#videos a div{overflow-wrap:anywhere
 #knowledgeScroll:focus-visible{outline:2px solid #72efd6;outline-offset:-2px}
 #knowledgeDialog[open] #knowledgeFull{margin-top:0}
 .dashboardPane{min-width:0}
-@media(min-width:851px){
+@media(min-width:768px) and (min-height:600px),(min-width:768px) and (hover:hover),(min-width:1000px){
  body:not(.cinema){height:100dvh;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
  body:not(.cinema) header,body:not(.cinema) footer{margin:0 2.4vw;height:auto;min-height:54px;padding:7px 0;gap:8px}
  body:not(.cinema) footer{min-height:42px;flex-wrap:nowrap;white-space:nowrap}
@@ -133,7 +133,7 @@ nav{flex-wrap:wrap}#nations{max-width:156px}#videos a div{overflow-wrap:anywhere
  #videos a p{font-size:11px;margin:4px 0 0}
  #videos a:nth-child(1){border-top:0}
 }
-@media(min-width:851px) and (max-height:660px){
+@media(min-width:768px) and (min-height:600px) and (max-height:660px),(min-width:768px) and (hover:hover) and (max-height:660px),(min-width:1000px) and (max-height:660px){
  body:not(.cinema) header{min-height:46px}
  body:not(.cinema) footer{min-height:36px;padding:4px 0}
  body:not(.cinema) main{padding:6px 0}
@@ -142,7 +142,7 @@ nav{flex-wrap:wrap}#nations{max-width:156px}#videos a div{overflow-wrap:anywhere
  #controlBottom{margin-top:4px;padding-top:5px}
  body:not(.cinema) #space{width:min(91%,calc(100dvh - 210px),680px)}
 }
-@media(max-width:850px){
+@media(max-width:767px),(max-width:999px) and (max-height:599px) and (hover:none){
  #knowledgeDialog[open]{max-height:92dvh}
  #videoPane{margin-top:16px}
  #knowledgeDialog .knowledgeHeader{padding:11px 14px}
@@ -156,7 +156,7 @@ nav{flex-wrap:wrap}#nations{max-width:156px}#videos a div{overflow-wrap:anywhere
 #layoutVisibility button[aria-pressed=true]{color:var(--m);border-color:var(--m);background:#163448}
 body:not(.cinema).layoutHideControl #controlPane,body:not(.cinema).layoutHideVideo #videoPane{display:none}
 body.cinema #layoutVisibility{display:none}
-@media(min-width:851px){
+@media(min-width:768px) and (min-height:600px),(min-width:768px) and (hover:hover),(min-width:1000px){
  body:not(.cinema) header nav{justify-content:flex-end;min-width:0}
  body:not(.cinema) header strong{white-space:nowrap;flex:none}
  body:not(.cinema) main{--layout-gap1:clamp(9px,1.15vw,20px);--layout-gap2:clamp(8px,1.0vw,18px);grid-template-columns:clamp(220px,calc((100% - var(--layout-gap1) - var(--layout-gap2)) * .382445),calc(100% - var(--layout-gap1) - var(--layout-gap2) - 455px)) var(--layout-gap1) minmax(220px,var(--layout-b,.95fr)) var(--layout-gap2) minmax(235px,var(--layout-c,1.02fr));gap:0}
@@ -187,7 +187,7 @@ body.cinema #layoutVisibility{display:none}
  body:not(.cinema).layoutHideControl #space,body:not(.cinema).layoutHideVideo #space{width:min(90%,var(--globe-fit,calc(100dvh - 260px)),1000px)}
  @supports(width:1cqw){body:not(.cinema).layoutHideControl #space,body:not(.cinema).layoutHideVideo #space{width:min(89cqw,89cqh,1000px)}}
 }
-@media(max-width:850px){
+@media(max-width:767px),(max-width:999px) and (max-height:599px) and (hover:none){
  #layoutVisibility{margin-left:auto;justify-content:flex-end}
  body:not(.cinema).layoutHideControl.layoutHideVideo article{display:none}
 }
@@ -226,10 +226,32 @@ body.cinema #layoutVisibility{display:none}
 #countryDisclaimer{display:block;font-size:11px;color:#91afc7;line-height:1.5;letter-spacing:0;margin:10px 0 0}
 @media(max-width:620px){#countryDialog[open]{width:96vw;max-height:92dvh}#countryDialog .country-header,#countrySelectRow,#countryCategories,#countryScroll,#countryPagination{padding-left:10px;padding-right:10px}#countryCategories{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}#countryCategories button{min-height:36px;font-size:12px;padding:6px}#countryDialog .country-header{gap:5px}#countryMeta{font-size:11px}.country-block{padding:9px 10px}.country-block p{font-size:14px}}
 
+
+/* Mobile: primary draw action and full globe share the first viewport. */
+#mobileDraw{display:none}
+@media(max-width:767px),(max-width:999px) and (max-height:599px) and (hover:none){
+ body:not(.cinema) header{gap:6px;padding:7px 0}
+ body:not(.cinema) header nav{width:100%;gap:5px}
+ body:not(.cinema) header nav>*{font-size:12px;padding:6px 8px}
+ body:not(.cinema) #layoutVisibility{margin:0;padding:0;justify-content:center}
+ body:not(.cinema) main{padding:8px 0 20px}
+ body:not(.cinema) #mobileDraw{display:block;width:min(100%,465px);margin:0 auto 12px}
+ body:not(.cinema) #mobileDraw #go{display:block;width:100%;margin:0;min-height:46px;padding:10px 8px;font-size:16px;letter-spacing:1px;line-height:1.35}
+ body:not(.cinema) #globeStage{width:100%;display:grid;place-items:center;padding:8px 0}
+ body:not(.cinema) #space{width:min(78vw,430px,max(128px,calc(100dvh - var(--mobile-headroom,180px) - 98px)));margin:0 auto}
+ body:not(.cinema) #earth{display:block}
+ body:not(.cinema) #hint{margin-top:10px}
+ body:not(.cinema) #status{margin:8px 0;min-height:18px}
+ body:not(.cinema) article{margin-top:12px}
+}
+@media(max-width:767px) and (max-height:400px),(max-width:999px) and (max-height:599px) and (hover:none) and (max-height:400px){
+ body:not(.cinema) #space{width:min(52vw,230px,max(105px,calc(100dvh - var(--mobile-headroom,140px) - 80px)))}
+}
+
 </style>
 <canvas id=stars></canvas>
 <header><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#72efd6" stroke-width="1.7"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="6" ry="12" transform="rotate(32 16 16)"/><ellipse cx="16" cy="16" rx="16" ry="5" transform="rotate(-29 16 16)"/></svg>地球盲盒<small>EARTH ROULETTE</small></strong><nav><select id=area aria-label="区域"><option value="">全球</option></select><select id=nations aria-label="国家或地区"><option value="">所有国家和地区</option></select><select id=scope aria-label="足迹筛选"><option value="new">没去过</option><option value="old">去过的</option><option value="">全部城市</option></select><button id=libraryBtn>★ 足迹与城市库</button><div id=layoutVisibility role=group aria-label="栏位显示设置"><button id=toggleControl type=button aria-controls=controlPane aria-pressed=false>隐藏地点栏</button><button id=toggleVideo type=button aria-controls=videoPane aria-pressed=false>隐藏视频栏</button><button id=layoutReset type=button title="恢复地点栏与视频栏默认宽度">重置栏宽</button></div></nav></header>
-<main><section id=globePane><div id=globeStage><div id=space><canvas id=earth></canvas><div id=dots></div><div id=aim hidden></div><div id=pin><b id=label></b></div></div></div><div id=cinemaBar><button id=rotateBtn>暂停自转</button><select id=pace aria-label="自转速度"><option value="0.65">舒缓</option><option selected value="1.5">慢速</option><option value="3">轻快</option></select><button id=exitBtn>退出全屏　Esc</button></div><div id=zoomBar role=group aria-label="地球缩放"><button id=zoomOut aria-label="缩小地球">−</button><button id=zoomValue aria-label="恢复原始大小">1.0×</button><button id=zoomIn aria-label="放大地球">+</button><select id=quality aria-label="地球贴图画质" disabled><option value=4 selected>4K</option><option id=qualityHD value=8>8K</option></select></div><div id=qualityHint role=status aria-live=polite hidden></div><div id=hint><button id=movie>⛶　全屏</button><button id=glow aria-pressed=false>✦ 点亮足迹</button> <select id=spinMode aria-label="转动方式"><option value="pick">甩动选城</option><option value="free">自由旋转</option></select><button id=reset>◎　回到目的地</button><div id=status aria-live=polite>拖动后松手，停稳自动选取中心最近的城市</div></div></section>
+<main><section id=globePane><div id=mobileDraw></div><div id=globeStage><div id=space><canvas id=earth></canvas><div id=dots></div><div id=aim hidden></div><div id=pin><b id=label></b></div></div></div><div id=cinemaBar><button id=rotateBtn>暂停自转</button><select id=pace aria-label="自转速度"><option value="0.65">舒缓</option><option selected value="1.5">慢速</option><option value="3">轻快</option></select><button id=exitBtn>退出全屏　Esc</button></div><div id=zoomBar role=group aria-label="地球缩放"><button id=zoomOut aria-label="缩小地球">−</button><button id=zoomValue aria-label="恢复原始大小">1.0×</button><button id=zoomIn aria-label="放大地球">+</button><select id=quality aria-label="地球贴图画质" disabled><option value=4 selected>4K</option><option id=qualityHD value=8>8K</option></select></div><div id=qualityHint role=status aria-live=polite hidden></div><div id=hint><button id=movie>⛶　全屏</button><button id=glow aria-pressed=false>✦ 点亮足迹</button> <select id=spinMode aria-label="转动方式"><option value="pick">甩动选城</option><option value="free">自由旋转</option></select><button id=reset>◎　回到目的地</button><div id=status aria-live=polite>拖动后松手，停稳自动选取中心最近的城市</div></div></section>
 <article><div id=controlPane class=dashboardPane><div id=controlScroll><div class=row><div id=country></div><button id=visit></button></div><h1 id=namebox></h1><div id=coord class=mono></div>
 <div id=population></div><div id=themeLine></div><div id=knowledgeCard aria-labelledby=knowledgeLabel><div class=row><b id=knowledgeLabel>地点知识卡</b><button id=knowledgeOpen>详情 · 来源</button></div><p id=knowledgeIntro></p><small id=knowledgeHint></small></div><div id=discover><div class=row><b>探索专题</b><button id=planBtn>34 项进度</button><button id=seeAll>查看名录 ↗</button></div><div id=themes></div><div id=quick><button id=everywhere>全球随机</button><button id=linked>仅有直链</button></div><div id=tip></div></div></div><div id=controlBottom><div id=poolrow><span id=currentTheme></span><select hidden id=collection aria-label="抽取范围"><option value="all">全部地点</option><option value="videos">仅有直链</option><option value="million">百万级城市</option><option value="atlas">百万城市 · 仅有直链</option></select><span id=coverage></span></div><button id=go><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3q3 0 5-4m4-6q2-2 4-2h4m-4-4 4 4-4 4"/></svg>随机下一站</button></div></div>
 <div id=layoutSplit2 class=layout-splitter role=separator aria-label="调节筛选和视频栏宽度" aria-orientation=vertical aria-controls="controlPane videoPane" tabindex=0 title="拖动调节栏宽，双击重置；方向键也可调节"></div>

@@ -25,6 +25,12 @@ V20 默认加载 4K（4096×2048），不会因缩放自动加载 8K。点击倍
 
 两档贴图均由 [NASA Earth Observatory · Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/) 的 [2004 年 8 月地形和海底地貌图](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/august/world.topo.bathy.200408.3x21600x10800.jpg) 缩小、压缩而成。原图 21600 × 10800，非实时影像。仓库不包含视频封面。
 
+## V31 · 手机随机动画与平板布局
+
+- 手机的随机下一站按钮在地球上方，与完整球体保持同屏，点击后不必滚动才能观看抽取动画。
+- 平板横屏、竖屏均使用电脑的三栏布局；手机横屏仍使用紧凑版。
+- 浏览器实测 11 组尺寸，额外触控与设备断点模拟 8 组；原 199 国地区历史名言、地图、地点和片单不变。民间俗语库正在另行扩充。
+
 ## V30 · 地球布局修复与历史名言
 
 - 第八类名称缩短为「历史名言」，全部 1,141 条知识及引用保留。

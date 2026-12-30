@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><title>V31 mobile tablet test</title><pre id="results">RUNNING</pre><iframe id="f" style="border:0;display:block"></iframe><script>
+const f=document.querySelector('iframe'),out=document.querySelector('pre'),r=[];
+function a(x,m){if(!x)throw Error(m)}
+const tick=()=>new Promise(z=>setTimeout(z,180));
+(async()=>{for(const [w,h,m] of [[320,568,true],[360,640,true],[390,844,true],[412,915,true],[430,932,true],[667,375,true],[844,390,true],[768,1024,false],[820,1180,false],[1024,768,false],[1440,900,false]]){
+f.style.width=w+'px';f.style.height=h+'px';await new Promise(z=>{f.onload=z;f.src='index.html?test='+w+'x'+h});await tick();
+const d=f.contentDocument,win=f.contentWindow,box=id=>d.getElementById(id).getBoundingClientRect(),go=box('go'),g=box('earth');const parent=d.getElementById('go').parentElement.id;
+// Cloud iframe lacks touch pointer. Small width automatically selects phone; landscape touch simulated separately in agent harness.
+const expected=m&&w<768;
+r.push({w,h,parent,go:[go.top,go.bottom],earth:[g.left,g.top,g.width,g.height,g.bottom],panes:['globePane','controlPane','videoPane'].map(i=>[box(i).left,box(i).width,box(i).right])});out.textContent=JSON.stringify(r,null,1)
+if(expected){a(parent==='mobileDraw',w+' phone parent');a(go.top>=0&&go.bottom<=h&&g.top>=0&&g.bottom<=h+1,w+' phone clipped');a(Math.abs(g.width-g.height)<1,w+' distorted');a(d.querySelectorAll('#go').length===1,'duplicate')}
+if(!m){a(parent==='controlBottom',w+' tablet parent');a(['globePane','controlPane','videoPane'].every(i=>box(i).width>0&&box(i).right<=w+1),w+' overflow');a(box('globePane').left<box('controlPane').left&&box('controlPane').left<box('videoPane').left,w+' not three columns')}
+if(w===390){const old=d.getElementById('namebox').textContent;d.getElementById('go').click();await new Promise(z=>setTimeout(z,700));a(old!==d.getElementById('namebox').textContent,'draw did not change');a(win.scrollY<=1,'draw auto scrolled away')}
+}out.textContent='PASS '+r.length+'\n'+JSON.stringify(r,null,1)})().catch(e=>out.textContent='FAIL '+e.message+'\n'+JSON.stringify(r,null,1))
+</script>
