@@ -1,0 +1,45 @@
+name: Publish EarthBox v31
+on:
+  push:
+    branches: ['release/v31-build']
+    paths: ['.github/workflows/publish-v31.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'Yao9888/earth-roulette'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TARGET: 94244c4df25d1ef0a20812be96ef4caed54b5550
+    steps:
+      - name: Fetch the verified public main commit
+        run: |
+          git init source
+          git -C source fetch --depth=1 https://github.com/Yao9888/earth-roulette.git "$TARGET"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$TARGET"
+      - name: Test and build portable archive
+        working-directory: source
+        run: |
+          node coverage.cjs
+          node quality.cjs
+          node catalog-check.cjs
+          node knowledge-check.cjs
+          node smart-search-check.cjs
+          node encyclopedia-check.cjs
+          node country-check.cjs
+          node quote-check.cjs
+          python3 portable.py
+          mv EarthBox.zip EarthBox-v31.zip
+          unzip -t EarthBox-v31.zip
+          python3 -c "from zipfile import ZipFile; import hashlib; b=ZipFile('EarthBox-v31.zip').read('EarthBox.html'); s=b.decode(); assert hashlib.sha256(b).hexdigest()=='8723464ee3054132882a975f78c7194ac91d5df0669f4bc483f89cbb34a9b419'; assert s.count('data:image/jpeg;base64,')==2 and 'const encyclopediaRows=' in s and 'const knowledgeRows=' in s and 'function smartSearchOptions(' in s and 'id=knowledgeScroll' in s and 'id=videoPane' in s and '历史名言' in s and 'id=globeStage' in s and 'id=layoutSplit1' not in s and s.count('Object.assign(countryQuoteRecords,')==3; assert '<script src=' not in s"
+          sha256sum EarthBox-v31.zip
+      - name: Publish the versioned release
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v31 EarthBox-v31.zip --repo Yao9888/earth-roulette --target "$TARGET" --title "地球盲盒 V31 · 手机随机动画与平板布局" --latest --notes '下载 EarthBox-v31.zip，解压双击 EarthBox.html。手机随机下一站位于地球上方，按钮和抽取动画同屏；平板横竖屏保持电脑三栏。11组浏览器尺寸和8组设备模型测试通过。历史名言、地点、视频、足迹不变；民间俗语另行扩充。升级前备份足迹JSON。视频及外部搜索需联网。'
