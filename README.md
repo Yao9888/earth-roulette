@@ -31,7 +31,7 @@ Spin an interactive globe, pick a random destination and explore it through trav
 python3 -m http.server 8000
 ```
 
-打开 http://localhost:8000/ 。Windows 也可以使用 `py -m http.server 8000`。如需离线浏览，可解压 [EarthBox-11.zip](EarthBox-11.zip)，双击 EarthBox.html。视频播放需要联网，最新代码以仓库根目录为准。
+打开 http://localhost:8000/ 。Windows 也可以使用 `py -m http.server 8000`。如需离线浏览，运行 `python3 portable.py` 后解压生成的 EarthBox.zip，双击 EarthBox.html。视频播放需要联网，最新代码以仓库根目录为准。
 
 ## 维护指南
 
@@ -41,7 +41,7 @@ python3 -m http.server 8000
 | globe.js、earth.jpg | 地球渲染与表面贴图 |
 | data.js | 地点、坐标、视频编号、主题成员和 ready 函数 |
 | app.js | 抽取、地理筛选、足迹、片单与计划面板 |
-| 其他 JPG | 部分 YouTube 视频的本地缩略图 |
+| portable.py | 便携版打包脚本，仅嵌入地球贴图 |
 
 提交新地点时请附中英文地名、国家或地区、经纬度和来源。修复视频时请附地点、失效链接与替代 Vlog，优先推荐中文实拍。外部视频及相关素材的权利归各自权利人所有。
 

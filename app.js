@@ -244,7 +244,7 @@ function renderVideos(){
  const chinese=f=>/[一-龥]/.test(f[1])
  videos.innerHTML=rows.filter(r=>mode!=='only'||isB(r)).sort((a,b)=>Number(hit(b))-Number(hit(a))||(mode==="auto"?Number(chinese(b))-Number(chinese(a)):0)||(Number(isB(b))-Number(isB(a)))*(bFirst?1:-1)).map(([key,title,tag])=>{
  const bil=key.startsWith('BV')
- return '<a target="_blank" rel="noopener noreferrer" href="'+(bil?'https://www.bilibili.com/video/'+key+'/':'https://www.youtube.com/watch?v='+key)+'">'+(bil?'<div class="thumb bthumb">▶　bilibili</div>':id>=40?'<div class="thumb bthumb" style="color:#ffdbdb">▶ YouTube</div>':'<div class="thumb" style="background-image:url('+key+'.jpg)"><i>▶</i></div>')+'<div>'+title+'<p>直链 · '+(bil?'哔哩哔哩':'YouTube')+'　·　'+(hit([key,title])?'✦ '+topics[collectionEl.value].title:tag)+'</p></div><span>↗</span></a>'
+ return '<a target="_blank" rel="noopener noreferrer" href="'+(bil?'https://www.bilibili.com/video/'+key+'/':'https://www.youtube.com/watch?v='+key)+'">'+(bil?'<div class="thumb bthumb">▶　bilibili</div>':'<div class="thumb bthumb" style="color:#ffdbdb">▶ YouTube</div>')+'<div>'+title+'<p>直链 · '+(bil?'哔哩哔哩':'YouTube')+'　·　'+(hit([key,title])?'✦ '+topics[collectionEl.value].title:tag)+'</p></div><span>↗</span></a>'
  }).join('')
 }
 function show(i,move=true){
@@ -274,7 +274,7 @@ source.onchange=()=>{
 }
 retry.onclick=check;window.addEventListener('online',check)
 window.addEventListener('offline',()=>{networkHint='网络离线';preferB=true;renderVideos()})
-info.onclick=()=>{content.innerHTML='<h3>地球盲盒 · 收录说明</h3><p>各国首都按联合国 2025 年 F20 表整理，含分设首都职能和政府驻地，按城市归并，非实时政治名录。耶路撒冷及东耶路撒冷沿用一个地图入口，不表示对地位的判断。科特与科伦坡沿用联合统计区域。内容专题按片名关键词匹配，✦ 表示标题命中，可能存在误判。地理专题按城市坐标划分。专题共用同一份城市、片单和足迹记录。</p><p>全部地点均可抽取，缺片时提供搜索。只看 B 站时只抽有 B 站直链的地点。自动模式优先中文标题，标题语言不一定等于解说语言。全库共 '+filmCount+' 条视频（含单条收录），均跳转原站。新收录卡片展示原站标题节选。尚未逐条试看、评级或定时更新。</p><p>自动模式检测两站图标能否加载，并参考设备时区。中国大陆常用时区或 YouTube 未连通时优先 B 站。检测不代表每条视频都能播放。可手动覆盖。</p><p>星标只记录你确认去过的城市，保存在当前浏览器。甩动按中心点到候选城市的球面距离选取，可能跨国。伊斯坦布尔按欧洲区归类。</p><p>人口与新增城市坐标来自联合国经社部人口司《世界城镇化展望 2025》F21 表。按人口密度、规模和连片程度划分，人口取 2025 年年中估算，按未取整数据排序。范围可能跨行政区。中文地名含音译，原名见城市库及表格。</p><a target="_blank" rel="noopener" href="https://population.un.org/wup/downloads/?tab=Cities">查看联合国原始数据 ↗</a><p>地球纹理来自 three-globe 示例，封面来自 YouTube。</p>';modal.showModal()}
+info.onclick=()=>{content.innerHTML='<h3>地球盲盒 · 收录说明</h3><p>各国首都按联合国 2025 年 F20 表整理，含分设首都职能和政府驻地，按城市归并，非实时政治名录。耶路撒冷及东耶路撒冷沿用一个地图入口，不表示对地位的判断。科特与科伦坡沿用联合统计区域。内容专题按片名关键词匹配，✦ 表示标题命中，可能存在误判。地理专题按城市坐标划分。专题共用同一份城市、片单和足迹记录。</p><p>全部地点均可抽取，缺片时提供搜索。只看 B 站时只抽有 B 站直链的地点。自动模式优先中文标题，标题语言不一定等于解说语言。全库共 '+filmCount+' 条视频（含单条收录），均跳转原站。新收录卡片展示原站标题节选。尚未逐条试看、评级或定时更新。</p><p>自动模式检测两站图标能否加载，并参考设备时区。中国大陆常用时区或 YouTube 未连通时优先 B 站。检测不代表每条视频都能播放。可手动覆盖。</p><p>星标只记录你确认去过的城市，保存在当前浏览器。甩动按中心点到候选城市的球面距离选取，可能跨国。伊斯坦布尔按欧洲区归类。</p><p>人口与新增城市坐标来自联合国经社部人口司《世界城镇化展望 2025》F21 表。按人口密度、规模和连片程度划分，人口取 2025 年年中估算，按未取整数据排序。范围可能跨行政区。中文地名含音译，原名见城市库及表格。</p><a target="_blank" rel="noopener" href="https://population.un.org/wup/downloads/?tab=Cities">查看联合国原始数据 ↗</a><p>地球纹理来自 three-globe 示例。</p>';modal.showModal()}
 refresh()
 if(!pool().length){scope.value='old';refresh()}
 const initial=pool()[0]??0
