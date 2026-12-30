@@ -454,11 +454,21 @@ function renderKnowledge(i){
 function renderKnowledgeDialog(i){
  const card=knowledgeById.get(places[i][1])
  if(!card)return
- $('knowledgeTitle').textContent=places[i][0]+' · 知识卡'
+ renderPlaceCountryLinks($('knowledgeTitle'),i,'knowledge')
  $('knowledgeFull').textContent=card.intro
  const wiki=encyclopediaById.get(card.id)
  $('encyclopediaSection').hidden=!wiki
- $('encyclopediaHeading').textContent=wiki?.source?'百科速读 · '+(wiki.source.lang==='zh'?'中文维基百科':'维基百科中文整理'):'权威资料速读'
+ const encyclopediaHeading=$('encyclopediaHeading')
+ const encyclopediaLabel=wiki?.source?'百科速读 · '+(wiki.source.lang==='zh'?'中文维基百科':'维基百科中文整理'):'权威资料速读'
+ encyclopediaHeading.textContent=encyclopediaLabel
+ const encyclopediaUrl=wiki?.source?.url
+ if(typeof encyclopediaUrl==='string'&&/^https:\/\/[a-z]+\.wikipedia\.org\/w\/index\.php\?oldid=\d+$/.test(encyclopediaUrl)){
+  const wikiLink=document.createElement('a')
+  wikiLink.href=encyclopediaUrl;wikiLink.target='_blank';wikiLink.rel='noopener noreferrer'
+  wikiLink.textContent=encyclopediaLabel+' ↗';wikiLink.title='打开对应维基百科原文（新标签页）'
+  encyclopediaHeading.replaceChildren(wikiLink)
+ }
+
  $('encyclopediaSummary').textContent=wiki?.summary||''
  $('encyclopediaScope').textContent=wiki?.source?.scope||''
  $('encyclopediaScope').hidden=!wiki?.source?.scope
@@ -554,7 +564,7 @@ function show(i,move=true){
  $('themeLine').textContent=topicsFor(i).join('　·　')
  const d=details[i]
  $('population').textContent=d?'联合国 2025 · 第 '+d.rank+' 名 · 约 '+(d.pop/10).toFixed(1)+' 万人'+(d.note?' · '+d.note:''):''
- country.innerHTML='<em>◉　'+regions[i]+'　/　'+(countryKeys(i).length>1?'耶路撒冷及东耶路撒冷 · 共用入口':nation)+'</em>'
+ renderPlaceCountryLinks(country,i,'main')
  namebox.innerHTML=city+' <span>'+en+'</span>'
  coord.textContent=Math.abs(y).toFixed(2)+'° '+(y<0?'S':'N')+'　 '+Math.abs(x).toFixed(2)+'° '+(x<0?'W':'E')
  pin.classList.toggle("done",has(id));visit.textContent=has(i)?'★ 已去过':'☆ 标为去过';visit.classList.toggle('on',has(i));visit.setAttribute('aria-pressed',has(i))
@@ -706,3 +716,36 @@ $('planBtn').onclick=()=>{
  }
  $('planBox').showModal()
 }
+
+
+ ;(()=>{
+ const main=document.querySelector('main'),panes=['globePane','controlPane','videoPane'].map(id=>document.getElementById(id)),bars=['layoutSplit1','layoutSplit2'].map(id=>document.getElementById(id)),reset=document.getElementById('layoutReset'),toggles=['toggleControl','toggleVideo'].map(id=>document.getElementById(id));
+ if(!main||!reset||panes.some(x=>!x)||bars.some(x=>!x)||toggles.some(x=>!x))return;
+ const key='earth2.layoutColumns',hideKey='earth2.layoutHidden',min=[230,238,255],props=['--layout-a','--layout-b','--layout-c'],media=matchMedia('(min-width:851px)');
+ const classes=['layoutHideControl','layoutHideVideo'],names=['地点栏','视频栏'],defaults=[1.22,.95,1.02];
+ const desktop=()=>media.matches&&!document.body.classList.contains('cinema');
+ const widths=()=>panes.map(x=>x.getBoundingClientRect().width);
+ const normalize=ws=>{const sum=ws.reduce((x,y)=>x+y,0);return ws.map(x=>x/sum)};
+ let ratios=normalize(defaults),hidden=[false,false];
+ const visible=()=>[0,...(!hidden[0]?[1]:[]),...(!hidden[1]?[2]:[])];
+ const pair=i=>{const v=visible();return i+1<v.length?[v[i],v[i+1]]:null};
+ function paintRatios(){const total=visible().reduce((sum,i)=>sum+ratios[i],0);ratios.forEach((r,i)=>main.style.setProperty(props[i],(r/total)+'fr'))}
+ function apply(ws){ratios=normalize(ws);paintRatios()}
+ function remember(){try{localStorage.setItem(key,JSON.stringify(ratios))}catch{}}
+ function sync(){if(!desktop())return;const w=widths();bars.forEach((bar,i)=>{const p=pair(i);if(!p)return;const [a,b]=p,t=w[a]+w[b];if(t<=0)return;const pct=n=>Math.round(n*100/t);bar.setAttribute('aria-controls',panes[a].id+' '+panes[b].id);bar.setAttribute('aria-label','调节'+['地球','地点','视频'][a]+'和'+['地球','地点','视频'][b]+'栏宽度');bar.setAttribute('aria-valuemin',pct(min[a]));bar.setAttribute('aria-valuemax',pct(t-min[b]));bar.setAttribute('aria-valuenow',pct(w[a]));bar.setAttribute('aria-valuetext',Math.round(w[a])+' 像素 / '+Math.round(w[b])+' 像素')})}
+ function resize(i,ws,delta){const p=pair(i);if(!p)return;const [a,b]=p,sum=ws[a]+ws[b];if(sum<min[a]+min[b])return;const wa=Math.max(min[a],Math.min(sum-min[b],ws[a]+delta));const next=[...ratios],weight=ratios[a]+ratios[b];next[a]=weight*wa/sum;next[b]=weight-next[a];apply(next);sync()}
+ function restore(){ratios=normalize(defaults);paintRatios();try{localStorage.removeItem(key)}catch{};sync()}
+ function setHidden(){paintRatios();classes.forEach((c,i)=>document.body.classList.toggle(c,hidden[i]));toggles.forEach((b,i)=>{b.textContent=(hidden[i]?'显示':'隐藏')+names[i];b.setAttribute('aria-pressed',String(hidden[i]))});try{localStorage.setItem(hideKey,JSON.stringify(hidden))}catch{};sync()}
+ try{const v=JSON.parse(localStorage.getItem(key));if(Array.isArray(v)&&v.length===3&&v.every(n=>typeof n==='number'&&Number.isFinite(n)&&n>0)&&Number.isFinite(v.reduce((a,b)=>a+b,0)))apply(v)}catch{}
+ try{const h=JSON.parse(localStorage.getItem(hideKey));if(Array.isArray(h)&&h.length===2&&h.every(v=>typeof v==='boolean'))hidden=h}catch{}
+ toggles.forEach((b,i)=>b.addEventListener('click',()=>{hidden[i]=!hidden[i];setHidden()}));
+ bars.forEach((bar,i)=>{let drag=null,frame=0;function paint(){frame=0;if(drag&&desktop())resize(i,drag.widths,drag.x-drag.start)}
+ bar.addEventListener('pointerdown',e=>{if(!desktop()||!pair(i)||e.button!==0)return;e.preventDefault();bar.focus();drag={id:e.pointerId,start:e.clientX,x:e.clientX,widths:widths()};bar.setPointerCapture(e.pointerId);bar.classList.add('active');document.body.classList.add('layoutDragging')});
+ bar.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;drag.x=e.clientX;if(!frame)frame=requestAnimationFrame(paint)});
+ const finish=e=>{if(!drag||drag.id!==e.pointerId)return;if(e.type==='pointerup')drag.x=e.clientX;if(frame)cancelAnimationFrame(frame);paint();drag=null;bar.classList.remove('active');document.body.classList.remove('layoutDragging');remember()};
+ ['pointerup','pointercancel','lostpointercapture'].forEach(n=>bar.addEventListener(n,finish));bar.addEventListener('dblclick',restore);
+ bar.addEventListener('keydown',e=>{const p=pair(i);if(!desktop()||!p)return;const [a,b]=p,w=widths(),step=e.shiftKey?64:24;let d;if(e.key==='ArrowLeft')d=-step;else if(e.key==='ArrowRight')d=step;else if(e.key==='Home')d=min[a]-w[a];else if(e.key==='End')d=w[b]-min[b];else return;e.preventDefault();resize(i,w,d);remember()});
+ });
+ reset.addEventListener('click',restore);if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(sync);panes.forEach(p=>observer.observe(p))}else window.addEventListener('resize',sync);setHidden();
+})();
+
