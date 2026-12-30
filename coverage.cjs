@@ -14,6 +14,18 @@ const code = [
  const document={createElement:()=>({})},videos={replaceChildren(){this.links=[]},append(a){this.links.push(a)}}
  let id
  assert.equal(new Set([...topics.capitals.rows].flatMap(countryKeys)).size,195)
+ assert.equal([...topics.capitals.rows].filter(ready).length,203)
+ assert.equal(places.length,755)
+ for(const [i,p] of places.entries()){
+  for(const f of p.slice(5))assert.match(f[0],/^(BV[A-Za-z0-9]{10}|[A-Za-z0-9_-]{11})$/)
+  const q=videoSearchQueries(i)
+  assert.ok(q.walk.length>0&&q.travel.length>0&&q.b.includes(p[0]))
+  assert.doesNotMatch(q.walk+' '+q.travel,/中文|English|[一-鿿]/)
+ }
+ const byName=(cn,country)=>places.findIndex(p=>p[0]===cn&&p[2]===country)
+ assert.match(videoSearchQueries(byName('圣约翰','安提瓜和巴布达')).walk,/Antigua/)
+ assert.match(videoSearchQueries(byName('罗索','多米尼克')).walk,/Dominica/)
+ assert.match(videoSearchQueries(byName('大峡谷国家公园','美国')).travel,/Grand Canyon.*travel documentary/)
  for(const key of ['all',...series.flatMap(g=>g[1].map(row=>row[0]))]){
   collectionEl.value=key
   source.value='auto'
@@ -30,7 +42,13 @@ const code = [
    if(ready(id))assert.ok(videos.innerHTML.includes('直链'))
    else{
     assert.equal(videos.links.length,3)
-    for(const link of videos.links)assert.match(decodeURIComponent(link.href),/Vlog|vlog/)
+    const urls=videos.links.map(link=>decodeURIComponent(link.href))
+    assert.match(urls[0],/bilibili/)
+    for(const url of urls.slice(1)){
+     assert.match(url,/youtube/)
+     assert.doesNotMatch(url,/中文|English|[一-鿿]/)
+     assert.match(url,/walking tour|travel vlog|travel documentary/)
+    }
    }
   }
   source.value='only'

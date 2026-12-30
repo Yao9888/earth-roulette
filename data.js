@@ -417,3 +417,101 @@ for(const [,items] of series)for(const [key,title,target,names] of items){
   topics[key]={title,rows,summary:'首批精选 · '+rows.size+' 个地点'}
  }
 }
+
+// V15 首都补片：2026-12-30 按原站索引标题、简介及地点核对；未逐条试看。沿用地点和原片单，不改变索引。
+for(const [cn,en,country,films] of [
+["金沙萨","Kinshasa","刚果（金）",[["4cIKoO58EvI","Le Tour d'une belle cité au coeur de la ville de KINSHASA 🇨🇩 Vlog","城市漫游"],["z1WHXmCob1Y","Kinshasa: A Tour of Binza Pigeon","城市漫游"]]],
+["喀土穆","Al-Kharṭūm (Khartoum)","苏丹",[["Nh2c3hYSg4k","First Impressions of KHARTOUM, SUDAN! Sudan Travel Vlog الخرطوم ، السودان مدونة فيديو","城市漫游"],["aTyIn_RTReg","Things to do in Khartoum (GUIDE) | ‏دليل لقضاء يوم ظريف في الخرطوم ✨","城市漫游"]]],
+["科伦坡","Sri Jayawardenepura Kotte - Colombo","斯里兰卡",[["BV1xS4y1X7SB","漫步在哥伦坡，斯里兰卡的最大城市与商业中心","街巷漫步"],["pcZSni0Q6Uw","[𝟒𝐊] 🇱🇰 𝐃𝐑𝐈𝐕𝐈𝐍𝐆 at Blue Hour in Sri Jayawardenepura Kotte, Colombo | Madiwela to Histo…","城市漫游"]]],
+["雅温得","Yaoundé","喀麦隆",[["mIns8Tgaybg","One Day in Yaounde Cameroon 🇨🇲","城市漫游"],["Y6ggHguCE8k","YAOUNDÉ   CAMEROON 🇨🇲  Africa’s Hidden Capital City!","城市漫游"]]],
+["巴马科","Bamako","马里",[["9mw9NzTi6Yo","Let's explore Bamako, Mali","城市漫游"],["grDd5oKb6SQ","BAMAKO / Tour of the ACI-2000 business district","城市漫游"]]],
+["萨那","Şan'ā' (Sana'a)","也门",[["8EAl4bbzFco","A Magical Tour in the Heart of Old Sana'a | The Beauty of Yemeni Architecture","城市漫游"],["oXUGppD5ivM","\"جولة في صنعاء القديمة - سحر باب اليمن والتاريخ العريق\"","城市漫游"]]],
+["塔那那利佛","Antananarivo","马达加斯加",[["rXeF5bC4jeU","【馬達加斯加1】蒼蠅越多代表越新鮮！？勇闖馬達加斯加首都！強烈的街頭文化衝擊！Street Food in Madagascar's Capital… Would You Try This?","在地体验"],["cZiZAqsOrJE","Antananarivo City Tour | Madagascar’s Hilltop Capital","城市漫游"]]],
+["达喀尔","Dakar","塞内加尔",[["UBQ-AFynkCY","American's FIRST IMPRESSIONS Of Senegal | Walking The Streets Of Downtown Dakar","街巷漫步"],["a1dv9qeS1Ss","DAKAR 4K","城市漫游"]]],
+["布拉柴维尔","Brazzaville","刚果（布）",[["6isRtFfY4YA","48 Hours in Brazzaville, CONGO - West Africa Overland Episode 23","城市漫游"],["-Yv_a5hpDb0","My FIRST TIME in CONGO Brazzaville - TRAVEL VLOG","城市漫游"]]],
+["瓦加杜古","Ouagadougou","布基纳法索",[["BV1SM4y1F7NW","正人君子之国，2021年的布基纳法索首都瓦加杜古(Ouagadougou)","城市漫游"],["lN6dHyVkfjA","Let's explore Ouagadougou, Burkina Faso","城市漫游"]]],
+["马普托","Maputo","莫桑比克",[["UGbEQechRjA","My Favourite City Break in Southern Africa 🇲🇿 Maputo, Mozambique","城市漫游"],["bkKBvJ0Hxkw","This is Where the Rich Hide in Maputo 🇲🇿 vA68-S2","城市漫游"]]],
+["危地马拉城","Ciudad de Guatemala (Guatemala City)","危地马拉",[["i-G7NHGvb0Q","Guatemala City 4k Tour Ciudad De Guatemala Walking Travel","街巷漫步"],["M2--6s9f1ho","One Day in Guatemala City | THEY SAID DON'T GO","城市漫游"]]],
+["加拉加斯","Caracas","委内瑞拉",[["JxAImpSJ15I","🇻🇪 CARACAS, Venezuela – Life in the Capital | 4K Walk [FULL TOUR]","街巷漫步"],["HhZiLy-n-E0","What nobody tells you about CARACAS, Venezuela 🇻🇪 | GLADYS SEARA","城市漫游"]]],
+["科托努","Cotonou","贝宁",[["kunPILX31DM","Cotonou City Tour. Benin","城市漫游"],["8nNj_DHJjJ4","Visit Cotonou","街巷漫步"]]],
+["突尼斯市","Tunis","突尼斯",[["soxA6cdOJ7Q","First Impressions of TUNIS, TUNISIA | Travel Vlog أجنبي في تونس","城市漫游"],["bL3uBwZOuBU","First time in TUNISIA - Solo travelling to Tunis 🇹🇳","城市漫游"]]],
+["哈拉雷","Harare","津巴布韦",[["2n6T9dSOAn8","Harare, Zimbabwe (City Tour ＆ History)","城市漫游"]]],
+["巴库","Bakı (Baku)","阿塞拜疆",[["BV1QzVR63EK8","阿塞拜疆｜巴库·风之城，开始探索高加索地区","城市漫游"],["tSBlndOV3Xk","3 Days in Baku | We Fell in Love with Dear Azerbaijan!","城市漫游"]]],
+["弗里敦","Freetown","塞拉利昂",[["tXDYtxSslMk","FREETOWN, SIERRA LEONE vlog - Visiting Freetown as a tourist","城市漫游"],["mBDA7h6fhI8","FREETOWN CITY WALKABOUT 🇸🇱 SIERRA LEONE - VLog 2024 - Explore With Triple-A","街巷漫步"]]],
+["恩贾梅纳","N'Djaména","乍得",[["LIDaQ6itVA4","A day in N'djamena, Chad","城市漫游"],["2Twvb_-rdRg","Petite toure dans la ville de N'Djamena/ A little tour in N'Djamena City","城市漫游"]]],
+["蒙罗维亚","Monrovia","利比里亚",[["VjhD0X8B4SQ","24 hours of vlogging in monrovia, liberia","城市漫游"],["J6RPVO0XU84","The other side of Monrovia the capital city of Liberia","城市漫游"]]],
+["比勒陀利亚","Pretoria","南非",[["BV1Ys411s7Lf","南非蓝花楹之城-比勒陀利亚 The Jacaranda City...Pretoria","城市漫游"],["JwKaDB5WqjI","I Walked Through This Part of Pretoria… I Wasn’t Ready 😳🇿🇦","街巷漫步"]]],
+["贝鲁特","Bayrūt (Beirut)","黎巴嫩",[["bvWnc_j6dT0","Daily life in Beirut’s streets as you’ve never seen it before / Tour of Beirut","街巷漫步"],["t4QHNA9XDXE","Beirut, Lebanon Travel Vlog  - Our FIRST Impressions!","城市漫游"]]],
+["圣萨尔瓦多","San Salvador","萨尔瓦多",[["Yq0hcXpiGTs","San Salvador, El Salvador || Exploring the Historic Center (Part 1/2)","城市漫游"],["uGmiD3wbREA","San Salvador, El Salvador: A City of New Beginnings - My First Time Visiting","城市漫游"]]],
+["特古西加尔巴","Tegucigalpa","洪都拉斯",[["pRlHASxkcoo","The Best of Tegucigalpa, The Capital of Honduras | Joel Seoane 🇭🇳","城市漫游"],["wfyojdklX28","Touring Tegucigalpa from this perspective","城市漫游"]]],
+["努瓦克肖特","Nouakchott","毛里塔尼亚",[["Y8SkJJVDII0","First Impression of Mauritania: 24 Hours in Nouakchott","城市漫游"],["EZ5WxfCZdz4","MAURITANIA: Life in Africa's WEIRDEST capital - Nouakchott! A city trip full of surprises?","城市漫游"]]],
+["麦纳麦","Al-Manāmah (Manama)","巴林",[["YtR_5Zywvzk","Bahrain Manama City Tour","城市漫游"],["UKer4JbFlCM","Manama Bahrain – Places to See in Manama","城市漫游"]]],
+["巴拿马城","Ciudad de Panamá (Panama City)","巴拿马",[["BV1Fx411o7Qc","加勒比海贼王的家：巴拿马老城区 Panama Viejo Vlog: Home of Pirate King","城市漫游"],["XTeJ048XYwg","ULTIMATE Panama City TRAVEL Guide! (COMPLETE OVERVIEW)","城市漫游"]]],
+["巴西利亚","Brasília","巴西",[["BV1MAiGBiEtW","Trip shoot #12 巴西大冒险 | 里约-亚马逊丛林-巴西利亚-伊瓜苏瀑布","城市漫游"],["tB2DmlGysbM","A fun stroll along Brasília's Monumental Axis","城市漫游"]]],
+["杜尚别","Dushanbe","塔吉克斯坦",[["rGY-9k8mF9Y","Live: A walk in downtown Dushanbe 探秘杜尚别","街巷漫步"],["pPcghbpE7zk","Dushanbe City Tour | Tajikistan Capital to Mountains","城市漫游"]]],
+["尼亚美","Niamey","尼日尔",[["pkwPPKMbJvU","Niamey (Niger) Vlog.","城市漫游"],["xriqSFqmia0","Niamey, Niger Driving Tour: Exploring the Vibrant City","城市漫游"]]],
+["阿布贾","Abuja","尼日利亚",[["1X7ls_CybXg","ABUJA CITY Walking Tour [4k] - The Capital of Nigeria","街巷漫步"],["cow5AZ4k5cE","Abuja From Above | Abuja Nigeria City Tour","城市漫游"]]],
+["马那瓜","Managua","尼加拉瓜",[["BV1R4411H7wP","〖尼加拉瓜2〗中美洲最气派的教堂在这里？ 这些生命之树竟然跟风水有关？！ Nicaragua Vlog 2: Leon ＆ Managua","城市漫游"],["SYCkBVrcCCI","THIS IS WHAT MANAGUA LOOKS LIKE: A tour through the heart of Nicaragua 🇳🇮","城市漫游"]]],
+["蒙得维的亚","Montevideo","乌拉圭",[["BV1UC4y187pR","38.第4集烏拉圭首都蒙得維的亞蒙市 2020年真实的街景Montevideo Uruguay 中国人生活在乌拉圭 移民移居海外华侨华人","街巷漫步"],["BWO0JGt0tAQ","48 Hours in Montevideo, Uruguay - Everything to Eat, See, ＆ Do 🇺🇾","城市漫游"]]],
+["的黎波里","Ţarābulus (Tripoli)","利比亚",[["u6XuHDGsW2s","An Enjoyable Tour Through the Streets of Tripoli, Libya","街巷漫步"],["kDeU0gwEsEY","A Beautiful Tour of the Streets of Tripoli, Libya Today","街巷漫步"]]],
+["班吉","Bangui","中非共和国",[["na-0qcZnzsg","VLOG travel in Central Africa Republic - Tourism in Bangui - Boali waterfalls","城市漫游"],["2OgYlc-lFgQ","WEEKLY VLOG: LIFE IS TRULY GOOD IN BANGUI!","城市漫游"]]],
+["安道尔城","Andorra la Vella","安道尔",[["uTahTZuqVVM","Walking in Andorra la Vella - Mountainous Principality. 4k City Walk","街巷漫步"],["Ri0rvRtrKkY","Walking Around Andorra La Vella | The Capital Of Andorra","街巷漫步"]]],
+["圣约翰","Saint John's","安提瓜和巴布达",[["q6nyPw0jArA","Antigua ＆ Barbuda’s Best Market Food Tour In St. John’s!!","在地体验"],["lSTT6g7T5vA","ST. JOHN'S, ANTIGUA Highlights Tour + Nelson's Dockyard ＆ Cruise Port","城市漫游"]]],
+["布里奇敦","Bridgetown","巴巴多斯",[["_srrbTwykb4","Exploring the ENTIRE Bridgetown Barbados | Bus Ride and 4K Walking Tour","街巷漫步"],["8tA22k_rdGQ","The Real Bridgetown Barbados 🇧🇧 Part 1 | History, Shopping ＆ Hidden Surprises","城市漫游"]]],
+["贝尔莫潘","Belmopan","伯利兹",[["Eu2vJ7NfFuI","The capital city of Belize, Belmopan - Not what I expected to see","城市漫游"],["9uwn2390YNQ","City Tour Part 2:  Belmopan City","城市漫游"]]],
+["波多诺伏","Porto-Novo","贝宁",[["Y6J-1HVHw6M","Inside BENIN CAPITAL CITY Porto Novo - West Africa Travel tour Episode 13","城市漫游"],["CiGCBlZlLy4","Expedition to Porto-Novo: A Visual Reveal of Benin's Capital ❤️🇧🇯💯","城市漫游"]]],
+["哈博罗内","Gaborone","博茨瓦纳",[["4wqWacy3XjQ","🇧🇼 Exploring Gaborone, Botswana 🐘","城市漫游"],["UxExeaIZdJw","Botswana capital city gaborone tour","城市漫游"]]],
+["普拉亚","Praia","佛得角",[["Z7gngJMsFSI","EXCLUSIVE Tour Of PRAIA CITY, CAPE VERDE 2024","城市漫游"],["dawwhCgRaqk","Praia, Cape Verde: Africa's Most Surprising Island Capital 🇨🇻","城市漫游"]]],
+["莫罗尼","Moroni","科摩罗",[["w2DFaMXAueo","A Tourists Guide to Moroni, Comoros!","城市漫游"]]],
+["亚穆苏克罗","Yamoussoukro","科特迪瓦",[["9aBvw7bl4j8","Yamoussoukro: Ivory Coast's Strange Empty Capital 🇨🇮","城市漫游"],["_O7hP9lsndY","Exploring Côte d’Ivoire Abandoned Capital “Yamoussoukro”","城市漫游"]]],
+["吉布提市","Djibouti","吉布提",[["hIr6_y05z34","Djibouti City – Exploring Everyday Life Around Rimbaud Square ＆ Central Streets 🇩🇯 Djibouti Oct…","街巷漫步"],["HlGG_hj6kl8","DJIBOUTI Secret city walk","街巷漫步"]]],
+["罗索","Roseau","多米尼克",[["8JzXHzJxkUM","Exploring Roseau, Dominica on Foot | Gardens, Cathedral ＆ Jack’s Walk","街巷漫步"],["xALpQh96H7w","So This is Roseau, Dominica ! Raw Unfiltered Inside Dominica’s Capital","城市漫游"]]],
+["马拉博","Malabo","赤道几内亚",[["BL6jQoUo280","FIRST TIME  in MALABO, EQUATORIAL GUINEA ✨ | city life, best pastries, hotel living, ＆ more!","城市漫游"],["DYQBxz_pTds","TOP THINGS TO DO IN MALABO, 2025! 🏝️🎀 EQG DIARIES: beach day, beautiful parks, days in the city.","城市漫游"]]],
+["洛班巴","Lobamba","斯威士兰",[["L06Altn1R_U","ESWATINI: The KING has absolute power and NEPOTISM is the norm! A trip to Lobamba - the old capit...","城市漫游"],["J6-zjp3tb9o","Exploring Ezulwini Valley, Eswatini – Cultural Villages and Lobamba","在地体验"]]],
+["姆巴巴内","Mbabane","斯威士兰",[["ESj5MURwjWQ","Mbabane, Eswatini City Tour with NoLu Tours","城市漫游"],["5IqLSuZNjCg","SEASON 2 EPISODE 12  We Explore Mbabane City The Capital Of Eswatini | Road Trip To Manzini City","城市漫游"]]],
+["利伯维尔","Libreville","加蓬",[["qIg0LPlYz64","LIBREVILLE CITY TOUR","城市漫游"],["7jg-017lx98","Is This The Real-Life Wakanda? Inside Libreville","城市漫游"]]],
+["圣乔治","Saint George's","格林纳达",[["9G0r8uLJle8","Exploring St. George’s Grenada 🇬🇩 | Walking Through the Heart of the City","街巷漫步"],["_MgM4f5yFHM","Walking Through St. George’s Grenada 🇬🇩 | From Bus Terminal to Our Destination","街巷漫步"]]],
+["科纳克里","Conakry","几内亚",[["gVA7VrxXEX8","Conakry, Guinea, City walking tour","街巷漫步"],["eIHO1o60itI","I Spent 72 Hours in Conakry, Guinea 🇬🇳","城市漫游"]]],
+["比绍","Bissau","几内亚比绍",[["F8agwtRAakU","Treasure on the Geba River: Guinea's capital Bissau","城市漫游"],["csP13vVh03k","A beautiful tour of Bissau City","城市漫游"]]],
+["乔治敦","Georgetown","圭亚那",[["7z7TZWvW6Zo","GEORGETOWN VLOG | Walking the streets of Georgetown, Guyana 4K","街巷漫步"],["GBmAwfUKWfo","GEORGETOWN GUYANA CITY TOUR","城市漫游"]]],
+["南塔拉瓦","South Tarawa","基里巴斯",[["affBHUcDmjw","Kiribati Trip 2024 - South Tarawa Tour","城市漫游"]]],
+["马塞卢","Maseru","莱索托",[["hRY7DgIP8sM","MASERU LESOTHO 🇱🇸 2023 REAL STREETS|| Raw Unfiltered Video!!","街巷漫步"],["dTg6DZe9FPc","MASERU LESOTHO 🇱🇸 2023 is NOT What You THINK!!","城市漫游"]]],
+["卢森堡市","Luxembourg-Ville","卢森堡",[["BV16W41147ZC","【大公国卢森堡】卢森堡城Grund河区漫步 + 维安登城堡探访","街巷漫步"],["vOCa8XkrXTw","[盧森堡vlog🇱🇺] 境內交通免費!!🚋 歐洲最有錢的國家? 兩日行程公開~ 一定要試的巧克力杓子🍫🥄✿ Luxembourg Travel ✿ 歐遊2023","城市漫游"]]],
+["利隆圭","Lilongwe","马拉维",[["i_j8YDNJ640","Lilongwe, Malawi (City Tour ＆ History)","城市漫游"],["nZonBQHWHvg","Lilongwe City Tour | Malawi | Uma Telugu Traveller","城市漫游"]]],
+["马朱罗","Mājro (Majuro)","马绍尔群岛",[["1_El3l9XaQY","CITY WALKS: Exploring Majuro, Marshall Islands 🇲🇭","街巷漫步"],["XVpInyB7Ph8","Majuro, Marshall Islands: From Rita to Laura (Full Trip, Main Road Only)","城市漫游"]]],
+["路易港","Port Louis","毛里求斯",[["9CGUcLW6HgI","PORT LOUIS, Mauritius: CENTRAL MARKET, CHINA TOWN, CAUDAN WATERFRONT ＆ STREET FOOD Tour","在地体验"],["3woOKou59eg","This is  PORT LOUIS , the capital of Mauritius!Watch before you go!","城市漫游"]]],
+["帕利基尔","Palikir","密克罗尼西亚",[["5Jt3RuMuBI0","Drive by FSM capital complex in Palikir","街巷漫步"]]],
+["温得和克","Windhoek","纳米比亚",[["rHc3oScTIiw","Exploring The Streets of Windhoek, Namibia","街巷漫步"],["tabxd4QqlRY","WINDHOEK CITY TOUR / NAMIBIA","城市漫游"]]],
+["亚伦","Yaren","瑙鲁",[["-0e1DcqkVYA","Minibus from Yaren Airport to Menen Hotel   Nauru   August 2019","城市漫游"]]],
+["马斯喀特","Masqąt (Muscat)","阿曼",[["DeJorLOYIYs","🇴🇲 馬斯喀特是一座怎樣的城市？鄭和下西洋4次都來過這裡 My 1st Time In Muscat, How is the City of Muscat? | Muscat Travel …","城市漫游"],["h-CChYzbHJs","Capital city between tradition ＆ modernity - MUSCAT | Oman Vlog 1","城市漫游"]]],
+["恩吉鲁穆德","Ngerulmud","帕劳",[["odEXVNqkR9w","Trip to Ngardmau Waterfall and Ngerulmud PALAU Capitol Building - #2023 | ガードマウ滝とゲルルムド パラオ国会議事堂への旅","城市漫游"]]],
+["莫尔兹比港","Port Moresby","巴布亚新几内亚",[["hnJ-pw24Bf8","The Streets of Papua New Guinea - Port Moresby","街巷漫步"],["_cp7IM0JIvk","24 Hours in Port Moresby 🇵🇬 - First Impressions of Papua New Guinea","城市漫游"]]],
+["巴斯特尔","Basseterre","圣基茨和尼维斯",[["PLxnN55Hc5g","Exploring the REAL Basseterre Beyond the Cruise Ships","城市漫游"]]],
+["卡斯特里","Castries","圣卢西亚",[["pXDNAHQ7V_Q","ST. LUCIA FIRST IMPRESSIONS | Castries City Walking Tour (Vlog)","街巷漫步"]]],
+["金斯敦","Kingstown","圣文森特和格林纳丁斯",[["NcG3ccG0q4U","LIVE: Walking Through Kingstown, St. Vincent 🇻🇨 | From the Bequia Ferry Into the City","街巷漫步"],["jAASw6IK4tw","St Vincent ＆ The Grenadines Travel Vlog 🇻🇨| Kingstown, Dark View Falls, Beaches ＆ more!","城市漫游"]]],
+["阿皮亚","Apia","萨摩亚",[["Ziojtqicb0A","A Tourist's Guide to Apia, Samoa","城市漫游"]]],
+["圣多美","São Tomé","圣多美和普林西比",[["Ij1MbZrzg5A","Unfiltered tour of the CENTER of São Tomé 🇸🇹 \"CAPITAL CITY\"!","城市漫游"],["iJD_NJRcAfk","SAO-TOMÉ Centre ville - Cinematic vlog","城市漫游"]]],
+["维多利亚","Victoria","塞舌尔",[["2rfPosEPN8g","City Walk in Victoria, Seychelles","街巷漫步"],["TSIoXTBXtek","Victoria Seychelles | Road to Beau Vallon | 4K video HDR 💖 The best Places 👀 Car trip | City ri…","城市漫游"]]],
+["霍尼亚拉","Honiara","所罗门群岛",[["4O3bamS9zpM","Honiara, Solomon Islands: a 3.5 Minute Video","城市漫游"],["1vnXZbmJTQo","take a drive with us | Honiara, Solomon Islands","街巷漫步"]]],
+["布隆方丹","Bloemfontein","南非",[["PwPUyGUeyY0","The City In South Africa That No One Talks About BLOEMFONTEIN / Full Tour In 4K","城市漫游"],["Mivpu8dMMhI","Bloemfontein, Free State! Ep 458","城市漫游"]]],
+["帕拉马里博","Paramaribo","苏里南",[["epWMvjVX9pQ","Paramaribo Suriname City Center Tour: What It’s REALLY Like in 2026! (Part 1)","城市漫游"],["pEtRv9CZgLo","City trip Paramaribo | Discover the culture of Suriname","城市漫游"]]],
+["努库阿洛法","Nukuʻalofa","汤加",[["cZaNk8-mSAM","Walking in Nuku'alofa • City Walk in the Capital of Tonga","街巷漫步"],["4rhxqyb7xfE","Walk Around Nuku'alofa - Tonga's Capital City","街巷漫步"]]],
+["西班牙港","Port of Spain","特立尼达和多巴哥",[["BeXMDirnLXU","🇹🇹 TRINIDAD Surprised Us! Port of Spain City Tour","城市漫游"],["2lU1gh9INwc","Best Places To Visit In Port Of Spain Trinidad- My Epic Tour Of Trinidad 6 Stops","城市漫游"]]],
+["富纳富提","Funafuti","图瓦卢",[["EGYdghlYXDE","Tuvalu Trip December 2024 - 4 Nights Stay In Funafuti","城市漫游"]]],
+["多多马","Dodoma","坦桑尼亚",[["vnhaNH5lInE","What Is Dodoma? Inside Tanzania’s Unknown Capital","城市漫游"],["ycnLXJtnodY","Dodoma, Tanzania (City Tour ＆ History)","城市漫游"]]],
+["维拉港","Port Vila","瓦努阿图",[["KqFmTGh5rR8","Port Vila, Vanuatu City Tour","城市漫游"],["Q_GC81n9QuE","Things to do in Vanuatu | Port vila vanuatu vlog","城市漫游"]]]
+]){
+ const row=places.find(p=>p[0]===cn&&p[1]===en&&p[2]===country)
+ if(!row)throw Error('首都补片地点未找到：'+cn)
+ for(const film of films)if(!row.slice(5).some(f=>f[0]===film[0]))row.push(film)
+}
+// 搜索使用地点原名和所属国家/地区，避免同名城市混淆。
+const videoSearchCountries={"不丹":"Bhutan","东帝汶":"Timor-Leste","中国":"China","中非共和国":"Central African Republic","丹麦":"Denmark","乌克兰":"Ukraine","乌兹别克斯坦":"Uzbekistan","乌干达":"Uganda","乌拉圭":"Uruguay","乍得":"Chad","也门":"Yemen","亚美尼亚":"Armenia","以色列":"Israel","伊拉克":"Iraq","伊朗":"Iran","伯利兹":"Belize","佛得角":"Cape Verde","俄罗斯":"Russia","保加利亚":"Bulgaria","克罗地亚":"Croatia","冈比亚":"Gambia","冰岛":"Iceland","几内亚":"Guinea","几内亚比绍":"Guinea-Bissau","列支敦士登":"Liechtenstein","刚果（布）":"Republic of the Congo","刚果（金）":"Democratic Republic of the Congo","利比亚":"Libya","利比里亚":"Liberia","加拿大":"Canada","加拿大／美国":"Canada USA","加纳":"Ghana","加蓬":"Gabon","匈牙利":"Hungary","北马其顿":"North Macedonia","南苏丹":"South Sudan","南非":"South Africa","博茨瓦纳":"Botswana","卡塔尔":"Qatar","卢旺达":"Rwanda","卢森堡":"Luxembourg","印度":"India","印度尼西亚":"Indonesia","危地马拉":"Guatemala","厄瓜多尔":"Ecuador","厄立特里亚":"Eritrea","叙利亚":"Syria","古巴":"Cuba","吉尔吉斯斯坦":"Kyrgyzstan","吉布提":"Djibouti","哈萨克斯坦":"Kazakhstan","哥伦比亚":"Colombia","哥斯达黎加":"Costa Rica","喀麦隆":"Cameroon","图瓦卢":"Tuvalu","土库曼斯坦":"Turkmenistan","土耳其":"Türkiye","圣卢西亚":"St. Lucia","圣基茨和尼维斯":"St. Kitts & Nevis","圣多美和普林西比":"São Tomé & Príncipe","圣文森特和格林纳丁斯":"St. Vincent & Grenadines","圣马力诺":"San Marino","圭亚那":"Guyana","坦桑尼亚":"Tanzania","埃及":"Egypt","埃塞俄比亚":"Ethiopia","基里巴斯":"Kiribati","塔吉克斯坦":"Tajikistan","塞内加尔":"Senegal","塞尔维亚":"Serbia","塞拉利昂":"Sierra Leone","塞浦路斯":"Cyprus","塞舌尔":"Seychelles","墨西哥":"Mexico","多哥":"Togo","多米尼克":"Dominica","多米尼加共和国":"Dominican Republic","奥地利":"Austria","委内瑞拉":"Venezuela","孟加拉国":"Bangladesh","安哥拉":"Angola","安提瓜和巴布达":"Antigua & Barbuda","安道尔":"Andorra","密克罗尼西亚":"Micronesia","尼加拉瓜":"Nicaragua","尼日利亚":"Nigeria","尼日尔":"Niger","尼泊尔":"Nepal","巴勒斯坦":"Palestine","巴哈马":"Bahamas","巴基斯坦":"Pakistan","巴巴多斯":"Barbados","巴布亚新几内亚":"Papua New Guinea","巴拉圭":"Paraguay","巴拿马":"Panama","巴林":"Bahrain","巴西":"Brazil","布基纳法索":"Burkina Faso","布隆迪":"Burundi","希腊":"Greece","帕劳":"Palau","德国":"Germany","意大利":"Italy","所罗门群岛":"Solomon Islands","拉脱维亚":"Latvia","挪威":"Norway","捷克":"Czechia","摩尔多瓦":"Moldova","摩洛哥":"Morocco","摩纳哥":"Monaco","文莱":"Brunei","斐济":"Fiji","斯威士兰":"Eswatini","斯洛伐克":"Slovakia","斯洛文尼亚":"Slovenia","斯里兰卡":"Sri Lanka","新加坡":"Singapore","新西兰":"New Zealand","日本":"Japan","智利":"Chile","朝鲜":"North Korea","柬埔寨":"Cambodia","格林纳达":"Grenada","格鲁吉亚":"Georgia","梵蒂冈":"Vatican City","比利时":"Belgium","毛里塔尼亚":"Mauritania","毛里求斯":"Mauritius","汤加":"Tonga","沙特阿拉伯":"Saudi Arabia","法国":"France","波兰":"Poland","波多黎各":"Puerto Rico","波斯尼亚和黑塞哥维那":"Bosnia & Herzegovina","泰国":"Thailand","津巴布韦":"Zimbabwe","洪都拉斯":"Honduras","海地":"Haiti","澳大利亚":"Australia","爱尔兰":"Ireland","爱沙尼亚":"Estonia","牙买加":"Jamaica","特立尼达和多巴哥":"Trinidad & Tobago","玻利维亚":"Bolivia","瑙鲁":"Nauru","瑞典":"Sweden","瑞士":"Switzerland","瓦努阿图":"Vanuatu","白俄罗斯":"Belarus","科威特":"Kuwait","科摩罗":"Comoros","科特迪瓦":"Côte d’Ivoire","秘鲁":"Peru","突尼斯":"Tunisia","立陶宛":"Lithuania","索马里":"Somalia","约旦":"Jordan","纳米比亚":"Namibia","缅甸":"Myanmar (Burma)","罗马尼亚":"Romania","美国":"United States","老挝":"Laos","肯尼亚":"Kenya","芬兰":"Finland","苏丹":"Sudan","苏里南":"Suriname","英国":"United Kingdom","荷兰":"Netherlands","莫桑比克":"Mozambique","莱索托":"Lesotho","菲律宾":"Philippines","萨尔瓦多":"El Salvador","萨摩亚":"Samoa","葡萄牙":"Portugal","蒙古国":"Mongolia","西班牙":"Spain","贝宁":"Benin","赞比亚":"Zambia","赤道几内亚":"Equatorial Guinea","越南":"Vietnam","阿塞拜疆":"Azerbaijan","阿富汗":"Afghanistan","阿尔及利亚":"Algeria","阿尔巴尼亚":"Albania","阿曼":"Oman","阿根廷":"Argentina","阿根廷／巴西":"Argentina Brazil","阿联酋":"United Arab Emirates","韩国":"South Korea","香港":"Hong Kong","马尔代夫":"Maldives","马拉维":"Malawi","马来西亚":"Malaysia","马绍尔群岛":"Marshall Islands","马耳他":"Malta","马达加斯加":"Madagascar","马里":"Mali","黎巴嫩":"Lebanon","黑山":"Montenegro"}
+function videoSearchQueries(i){
+ const [cn,en,country]=places[i]
+ const landmark=landmarks.some(row=>row[0]===cn&&row[1]===en)
+ const nature=landmark&&['high','wonders','desert','polar','lakes','falls','volcano','rainforest','parks'].some(k=>topics[k]?.rows.has(i))&&!topics.capitals.rows.has(i)
+ const name=en.normalize('NFKD').replace(/[\u0300-\u036f\u4e00-\u9fff]/g,'').replace(/[()]/g,' ').replace(/\s+/g,' ').trim()
+ const base=[name,countryKeys(i).length>1?'':videoSearchCountries[country]].filter(Boolean).join(' ')
+ return {b:[countryKeys(i).length>1?'':country,cn,nature?'实地旅行 徒步':'街头漫步 旅行 Vlog'].filter(Boolean).join(' '),walk:base+(nature?' hiking walking tour':' walking tour street life'),travel:base+(nature?' travel documentary':' travel vlog local life'),nature}
+}
