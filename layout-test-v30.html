@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8><title>V30 多尺寸回归测试</title>
+<h1>V30 layout geometry regression</h1><pre id=results>RUNNING</pre><iframe id=f style="border:0;display:block"></iframe>
+<script>
+const out=document.getElementById('results'),f=document.getElementById('f'),results=[];
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+function assert(cond,msg){if(!cond)throw new Error(msg)}
+const rect=(doc,id)=>doc.getElementById(id).getBoundingClientRect();
+const cases=[[1920,1080],[1366,768],[1024,600],[851,520],[390,844]]
+async function run(){
+ for(const [w,h] of cases){
+  f.style.width=w+'px';f.style.height=h+'px';
+  await new Promise(r=>{f.onload=r;f.src='index.html?layouttest='+w+'x'+h});
+  const doc=f.contentDocument,win=f.contentWindow;
+  // Bring the current layout to all shown and reset right column ratio.
+  const c=doc.getElementById('toggleControl'),v=doc.getElementById('toggleVideo');
+  if(c.getAttribute('aria-pressed')==='true')c.click();if(v.getAttribute('aria-pressed')==='true')v.click();
+  if(w>=851)doc.getElementById('layoutReset').click();
+  await tick();
+  function check(label){
+   const globe=rect(doc,'earth'),stage=rect(doc,'globeStage'),pane=rect(doc,'globePane'),zoom=rect(doc,'zoomBar'),header=doc.querySelector('header').getBoundingClientRect(),toggle=rect(doc,'layoutVisibility');
+   assert(globe.width>=40,label+' globe too small '+globe.width);
+   assert(Math.abs(globe.width-globe.height)<1.1,label+' circle distorted '+globe.width+'x'+globe.height);
+   assert(globe.left>=pane.left-1&&globe.right<=pane.right+1,label+' globe overflows pane width');
+   if(w>=851){
+     assert(globe.top>=stage.top-1&&globe.bottom<=stage.bottom+1,label+' globe clips stage');
+     assert(zoom.bottom<=pane.bottom+1&&globe.top>=header.bottom-1,label+' controls or globe clip');
+   }
+   assert(toggle.top>=header.top-1&&toggle.bottom<=header.bottom+1,label+' buttons outside header');
+   assert(!doc.getElementById('layoutSplit1'),label+' left drag bar remains');
+   results.push([w,h,label,Math.round(globe.width),Math.round(globe.height),Math.round(stage.height)]);
+  }
+  check('all shown');
+  if(w>=851){
+   const divider=doc.getElementById('layoutSplit2');let gw=rect(doc,'globePane').width;
+   divider.dispatchEvent(new win.KeyboardEvent('keydown',{key:'End',bubbles:true}));await tick();check('location max');assert(Math.abs(rect(doc,'globePane').width-gw)<2,'left pane changed on right resize');
+   divider.dispatchEvent(new win.KeyboardEvent('keydown',{key:'Home',bubbles:true}));await tick();check('video max');assert(Math.abs(rect(doc,'globePane').width-gw)<2,'left pane changed on right resize');
+   doc.getElementById('layoutReset').click();await tick();
+  }
+  c.click();await tick();assert(rect(doc,'controlPane').width===0,'control failed hide');check('location hidden');
+  v.click();await tick();assert(rect(doc,'videoPane').width===0,'video failed hide');check('both hidden');
+  c.click();await tick();check('video hidden');v.click();await tick();check('restored');
+  const nation=doc.querySelector('#country .country-link');nation.click();doc.getElementById('countryTab7').click();
+  assert(doc.getElementById('countrySectionTitle').innerText==='8. 历史名言','quote name not updated');
+  assert(doc.querySelector('#countryBlocks blockquote'),'missing quote block');doc.getElementById('countryDialog').close();
+ }
+ out.textContent='PASS '+results.length+' cases\n'+JSON.stringify(results,null,2);
+}
+run().catch(e=>out.textContent='FAIL '+e.message+'\n'+JSON.stringify(results,null,2));
+</script>
