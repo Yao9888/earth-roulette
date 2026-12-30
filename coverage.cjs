@@ -16,6 +16,8 @@ const code = [
  assert.equal(new Set([...topics.capitals.rows].flatMap(countryKeys)).size,195)
  assert.equal([...topics.capitals.rows].filter(ready).length,203)
  assert.equal(places.length,755)
+ assert.equal(members.filter(ready).length,510)
+ assert.match(videoSearchQueries(places.findIndex(p=>p[1]==='Otite')).walk,/Otite Okene Kogi State Nigeria/)
  for(const [i,p] of places.entries()){
   for(const f of p.slice(5))assert.match(f[0],/^(BV[A-Za-z0-9]{10}|[A-Za-z0-9_-]{11})$/)
   const q=videoSearchQueries(i)
