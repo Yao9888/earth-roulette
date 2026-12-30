@@ -26,12 +26,13 @@ for(const [w,h,mobile] of [[320,568,true],[390,844,true],[844,390,true],[768,102
    assert.ok(q.search.startsWith(p.en+' '),name+' country search');
    for(const k of ['when','origin','custom','meaning']){assert.match(q[k],/[\u3400-\u9fff]/,name+' '+k);assert.ok(!/⁇|<unk>|\[UNK\]|▁/.test(q[k]),name+' '+k);}
    assert.ok(refs.length&&refs.every(ref=>p.sources[ref]?.[1]?.startsWith('https://')),name+' refs');
+   for(const [k,fieldRefs] of Object.entries(q.fieldRefs)){assert.ok(['when','origin','custom','meaning'].includes(k));assert.ok(fieldRefs.length&&fieldRefs.every(ref=>Number.isInteger(ref)&&refs.includes(ref)&&p.sources[ref]?.[1]?.startsWith('https://')),name+' '+k+' citation');}
    assert.ok(line.includes(q.original)&&line.includes(q.when)&&line.includes(q.meaning),name);
    let incomplete=false;for(const k of ['when','origin','custom','meaning'])if(/^现有资料未/.test(q[k])){missing[k]=(missing[k]||0)+1;incomplete=true;}
    if(incomplete)partial++;total++;
   }
   const pages=countrySectionPages(rows);assert.equal(pages.flat().length,rows.length,name);assert.ok(pages.flat().every((b,i)=>b===rows[i]),name);
  }
- assert.equal(total,934);
+ assert.equal(total,897);assert.equal(partial,0);assert.deepEqual(missing,{});
  console.log(w+'x'+h,{countries:199,total,partial,missing});
 }

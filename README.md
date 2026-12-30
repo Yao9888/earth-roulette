@@ -25,11 +25,10 @@ V20 默认加载 4K（4096×2048），不会因缩放自动加载 8K。点击倍
 
 两档贴图均由 [NASA Earth Observatory · Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/) 的 [2004 年 8 月地形和海底地貌图](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/august/world.topo.bathy.200408.3x21600x10800.jpg) 缩小、压缩而成。原图 21600 × 10800，非实时影像。仓库不包含视频封面。
 
-## V33 · 特色节庆文化库
-
-- 国家人文知识系统第6类新增「特色节庆」，199 国／地区共 934 条；提供节日名称、时间、源起、习俗、寓意、资料角标，以及按国家加节庆原名构建的 YouTube 搜索链接。
-- 逐国检索，区分本地庆祝方式与跨国共同传统；个别资料字段尚不详尽时明确标注，不假装穷尽所有地方节庆。旧文化概览保留。
-- 详细来源、边界和验证方法见 [FESTIVALS.md](FESTIVALS.md)。
+## V34 · 特色节庆资料补充
+- 国家人文知识系统第6类覆盖 199 个国家／地区、897 张节庆卡，补充上一版缺失资料并清理明显错录及重复；原先四项缺失占位已处理。
+- 新补内容的时间、源起、习俗、寓意各段落可点击来源角标查看出处；保留 YouTube 精准搜索和移动端拖动翻页。
+- 数据仍是可持续扩充的节庆专题库，不是全球节日的穷尽清单。详细来源、质量边界和验证方法见 [FESTIVALS.md](FESTIVALS.md)。
 
 ## V32 · 民间智慧与价值表达、拖动翻页
 
