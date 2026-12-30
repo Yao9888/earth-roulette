@@ -509,7 +509,7 @@ for(const [cn,en,country,films] of [
 const videoSearchCountries={"不丹":"Bhutan","东帝汶":"Timor-Leste","中国":"China","中非共和国":"Central African Republic","丹麦":"Denmark","乌克兰":"Ukraine","乌兹别克斯坦":"Uzbekistan","乌干达":"Uganda","乌拉圭":"Uruguay","乍得":"Chad","也门":"Yemen","亚美尼亚":"Armenia","以色列":"Israel","伊拉克":"Iraq","伊朗":"Iran","伯利兹":"Belize","佛得角":"Cape Verde","俄罗斯":"Russia","保加利亚":"Bulgaria","克罗地亚":"Croatia","冈比亚":"Gambia","冰岛":"Iceland","几内亚":"Guinea","几内亚比绍":"Guinea-Bissau","列支敦士登":"Liechtenstein","刚果（布）":"Republic of the Congo","刚果（金）":"Democratic Republic of the Congo","利比亚":"Libya","利比里亚":"Liberia","加拿大":"Canada","加拿大／美国":"Canada USA","加纳":"Ghana","加蓬":"Gabon","匈牙利":"Hungary","北马其顿":"North Macedonia","南苏丹":"South Sudan","南非":"South Africa","博茨瓦纳":"Botswana","卡塔尔":"Qatar","卢旺达":"Rwanda","卢森堡":"Luxembourg","印度":"India","印度尼西亚":"Indonesia","危地马拉":"Guatemala","厄瓜多尔":"Ecuador","厄立特里亚":"Eritrea","叙利亚":"Syria","古巴":"Cuba","吉尔吉斯斯坦":"Kyrgyzstan","吉布提":"Djibouti","哈萨克斯坦":"Kazakhstan","哥伦比亚":"Colombia","哥斯达黎加":"Costa Rica","喀麦隆":"Cameroon","图瓦卢":"Tuvalu","土库曼斯坦":"Turkmenistan","土耳其":"Türkiye","圣卢西亚":"St. Lucia","圣基茨和尼维斯":"St. Kitts & Nevis","圣多美和普林西比":"São Tomé & Príncipe","圣文森特和格林纳丁斯":"St. Vincent & Grenadines","圣马力诺":"San Marino","圭亚那":"Guyana","坦桑尼亚":"Tanzania","埃及":"Egypt","埃塞俄比亚":"Ethiopia","基里巴斯":"Kiribati","塔吉克斯坦":"Tajikistan","塞内加尔":"Senegal","塞尔维亚":"Serbia","塞拉利昂":"Sierra Leone","塞浦路斯":"Cyprus","塞舌尔":"Seychelles","墨西哥":"Mexico","多哥":"Togo","多米尼克":"Dominica","多米尼加共和国":"Dominican Republic","奥地利":"Austria","委内瑞拉":"Venezuela","孟加拉国":"Bangladesh","安哥拉":"Angola","安提瓜和巴布达":"Antigua & Barbuda","安道尔":"Andorra","密克罗尼西亚":"Micronesia","尼加拉瓜":"Nicaragua","尼日利亚":"Nigeria","尼日尔":"Niger","尼泊尔":"Nepal","巴勒斯坦":"Palestine","巴哈马":"Bahamas","巴基斯坦":"Pakistan","巴巴多斯":"Barbados","巴布亚新几内亚":"Papua New Guinea","巴拉圭":"Paraguay","巴拿马":"Panama","巴林":"Bahrain","巴西":"Brazil","布基纳法索":"Burkina Faso","布隆迪":"Burundi","希腊":"Greece","帕劳":"Palau","德国":"Germany","意大利":"Italy","所罗门群岛":"Solomon Islands","拉脱维亚":"Latvia","挪威":"Norway","捷克":"Czechia","摩尔多瓦":"Moldova","摩洛哥":"Morocco","摩纳哥":"Monaco","文莱":"Brunei","斐济":"Fiji","斯威士兰":"Eswatini","斯洛伐克":"Slovakia","斯洛文尼亚":"Slovenia","斯里兰卡":"Sri Lanka","新加坡":"Singapore","新西兰":"New Zealand","日本":"Japan","智利":"Chile","朝鲜":"North Korea","柬埔寨":"Cambodia","格林纳达":"Grenada","格鲁吉亚":"Georgia","梵蒂冈":"Vatican City","比利时":"Belgium","毛里塔尼亚":"Mauritania","毛里求斯":"Mauritius","汤加":"Tonga","沙特阿拉伯":"Saudi Arabia","法国":"France","波兰":"Poland","波多黎各":"Puerto Rico","波斯尼亚和黑塞哥维那":"Bosnia & Herzegovina","泰国":"Thailand","津巴布韦":"Zimbabwe","洪都拉斯":"Honduras","海地":"Haiti","澳大利亚":"Australia","爱尔兰":"Ireland","爱沙尼亚":"Estonia","牙买加":"Jamaica","特立尼达和多巴哥":"Trinidad & Tobago","玻利维亚":"Bolivia","瑙鲁":"Nauru","瑞典":"Sweden","瑞士":"Switzerland","瓦努阿图":"Vanuatu","白俄罗斯":"Belarus","科威特":"Kuwait","科摩罗":"Comoros","科特迪瓦":"Côte d’Ivoire","秘鲁":"Peru","突尼斯":"Tunisia","立陶宛":"Lithuania","索马里":"Somalia","约旦":"Jordan","纳米比亚":"Namibia","缅甸":"Myanmar (Burma)","罗马尼亚":"Romania","美国":"United States","老挝":"Laos","肯尼亚":"Kenya","芬兰":"Finland","苏丹":"Sudan","苏里南":"Suriname","英国":"United Kingdom","荷兰":"Netherlands","莫桑比克":"Mozambique","莱索托":"Lesotho","菲律宾":"Philippines","萨尔瓦多":"El Salvador","萨摩亚":"Samoa","葡萄牙":"Portugal","蒙古国":"Mongolia","西班牙":"Spain","贝宁":"Benin","赞比亚":"Zambia","赤道几内亚":"Equatorial Guinea","越南":"Vietnam","阿塞拜疆":"Azerbaijan","阿富汗":"Afghanistan","阿尔及利亚":"Algeria","阿尔巴尼亚":"Albania","阿曼":"Oman","阿根廷":"Argentina","阿根廷／巴西":"Argentina Brazil","阿联酋":"United Arab Emirates","韩国":"South Korea","香港":"Hong Kong","马尔代夫":"Maldives","马拉维":"Malawi","马来西亚":"Malaysia","马绍尔群岛":"Marshall Islands","马耳他":"Malta","马达加斯加":"Madagascar","马里":"Mali","黎巴嫩":"Lebanon","黑山":"Montenegro"}
 function videoSearchQueries(i){
  const [cn,en,country]=places[i]
- const landmark=landmarks.some(row=>row[0]===cn&&row[1]===en)
+ const landmark=i>=755||landmarks.some(row=>row[0]===cn&&row[1]===en)
  const nature=landmark&&['high','wonders','desert','polar','lakes','falls','volcano','rainforest','parks'].some(k=>topics[k]?.rows.has(i))&&!topics.capitals.rows.has(i)
  const name=en.normalize('NFKD').replace(/[\u0300-\u036f\u4e00-\u9fff]/g,'').replace(/[()]/g,' ').replace(/\s+/g,' ').trim()
  const aliases={'Otite':'Otite Okene Kogi State','Kasaï-Oriental':'Mbuji-Mayi Kasai Oriental','Aboh':'Aboh Mbaise Imo State','Tianjia‘an':'Tianjiaan Huainan','Honghuagang':'Honghuagang Zunyi'}
@@ -783,3 +783,84 @@ for(const [cn,en,country,films] of [
  if(!row)throw Error('专题补片地点未找到：'+cn)
  for(const film of films)if(!row.slice(5).some(f=>f[0]===film[0]))row.push(film)
 }
+
+// V21+ 主题名录扩充：保留旧地点索引、坐标和片单，引用来源见 catalog-sources.json。
+function appendCatalogBatch(rows){
+ for(const [cn,en,c,y,x,region,keys,films] of rows){
+  let i=places.findIndex(p=>p[1]===en&&p[2]===c)
+  if(i<0){i=places.length;places.push([cn,en,c,y,x]);regions.push(region)}
+  const p=places[i]
+  for(const f of films)if(!p.slice(5).some(v=>v[0]===f[0]))p.push(f)
+  for(const key of keys){
+   if(!topics[key])throw Error('未知专题 '+key)
+   topics[key].rows.add(i)
+   topics[key].summary='精选地点 · '+topics[key].rows.size+' 个地点'
+  }
+ }
+}
+
+// V21 human：2026-12-30，权威/公开地理来源与原站视频索引交叉核对。
+appendCatalogBatch([
+["奥比杜什","Óbidos","葡萄牙",39.362,-9.1572,"欧洲",["towns"],[["dXOurNKVpJk","Óbidos, Portugal 🤴A Medieval Town Inside the Walls of a Castle! North of Lisbon [4K]","小镇漫游"]]],
+["科尔马","Colmar","法国",48.0778,7.358,"欧洲",["towns"],[["bROC8AMlNGs","Colmar France 13 September 2022 Walking Tour | 4K UHD 60FPS | France Travel Vlog","小镇漫游"],["BV1LR4y1C7wD","〖超清〗12月夜间漫步游法国科尔马(Colmar)圣诞集市 拍摄日期：2022.12","小镇漫游"]]],
+["罗滕堡","Rothenburg ob der Tauber","德国",49.3773,10.179,"欧洲",["towns"],[["H6ebo9UKPbQ","Rothenburg ob der Tauber, Germany: Magical Weekend in This Must Visit Romantic Medieval Town","小镇漫游"],["BV1Eh411b7Mt","德国八天自驾游 Day 3 童话小镇&amp;泰迪故乡〖罗滕堡Rothenburg ob der Tauber〗：德国保存中世纪风貌最完整的小镇","小镇漫游"]]],
+["布莱德","Bled","斯洛文尼亚",46.3684,14.1101,"欧洲",["towns"],[["yzDPjzyl-ek","Walking around LAKE BLED / Slovenia 🇸🇮 - 4K 60fps (UHD)","小镇漫游"]]],
+["克鲁姆洛夫","Český Krumlov","捷克",48.8107,14.3151,"欧洲",["towns"],[["yz8cQqSwdMc","Walk With Me in Český Krumlov｜Solo Travel Vlog","小镇漫游"],["BV1nz4y1Q7pj","旅行VLOG ｜ 捷克最美小镇——克鲁姆洛夫","小镇漫游"]]],
+["阿尔贝罗贝洛","Alberobello","意大利",40.7841,17.2377,"欧洲",["towns"],[["xqGIgebjBgs","Alberobello, Italy Walking Tour - 4K - with Captions - Prowalk Tours","小镇漫游"],["BV1YS4y1o7c7","意大利蘑菇小镇阿尔贝罗贝洛","小镇漫游"]]],
+["龙达","Ronda","西班牙",36.7421,-5.1666,"欧洲",["towns"],[["d9f1yatzTbo","24 Hours in Ronda, Spain | Top Things to Do in Ronda, Spain","小镇漫游"],["BV1bv421i7zi","冬游西班牙 之 蜜月之城 龙达 Ronda","小镇漫游"]]],
+["劳特布龙嫩","Lauterbrunnen","瑞士",46.5939,7.9078,"欧洲",["villages"],[["yxe23yy_H9g","Lauterbrunnen 4K - The Most Beautiful Fairy Tale Village In Switzerland - Walking Tour, Travel Vlog","乡村漫游"],["BV1J34y1m7CU","〖车眼看世界〗瑞士🇨🇭｜劳特布伦嫩-格林德尔瓦尔德｜少女峰脚下小镇的秋日","乡村漫游"]]],
+["羊角村","Giethoorn","荷兰",52.7411,6.0774,"欧洲",["villages"],[["ND2eCtADDI4","Stepping Into a Dream 🇳🇱 | Giethoorn, Netherlands 4K Walking Tour","乡村漫游"],["BV1HS4y1n7Fs","〖8K看地球〗这里是荷兰的威尼斯！带你实景畅游童话深处——羊角村","乡村漫游"]]],
+["舍夫沙万","Chefchaouen","摩洛哥",35.1688,-5.2683,"非洲",["towns"],[["DKoe1Wi5pPs","CHEFCHAOUEN | BLUE CITY MOROCCO VLOG | Homesickness, Bad Airbnb, Sunrise, Blue Streets, &amp; Medina","小镇漫游"]]],
+["萨伦托","Salento","哥伦比亚",4.6373,-75.5698,"南美洲",["towns"],[["2hTRqUYTaxw","🇨🇴 Salento, Colombia Walking Tour | Most Beautiful Colonial Town | 4K HDR 60fps","小镇漫游"]]],
+["巴里查拉","Barichara","哥伦比亚",6.63572,-73.22282,"南美洲",["towns"],[["hCunHNpxeho","TRAVELING THROUGH THE INTERIOR OF COLOMBIA | Barichara","小镇漫游"]]],
+["圣佩德罗德阿塔卡马","San Pedro de Atacama","智利",-22.9108,-68.2001,"南美洲",["towns"],[["DL31s8yfAXg","San Pedro de Atacama Town Guide 🏜️🌋 Main Street, Volcanoes, Tours &amp; Carnival Vibes in Chile 🇨🇱🚶‍♂️🎉","小镇漫游"]]],
+["箭镇","Arrowtown","新西兰",-44.94,168.84,"大洋洲",["towns"],[["JsI-DdqiK7o","Arrowtown and Lake Hayes Walk Tour March 2024 4K | Otago South Island New Zealand Walking Tour 4K","小镇漫游"],["BV1Tvsez9E12","新西兰12天南岛自由行VLOG｜Day3 巴雷特后坐力警告｜瓦纳卡+箭镇+皇后镇+炫饭VLOG","小镇漫游"]]],
+["汉多夫","Hahndorf","澳大利亚",-35.0288,138.8097,"大洋洲",["towns"],[["2dsyG6W6QaQ","Are We In Germany? Exploring Hahndorf - Australia’s German Village","小镇漫游"]]],
+["拜县","Pai","泰国",19.36168,98.43973,"亚洲",["towns"],[["2UP4VW8bXOc","First Time in Pai Thailand Travel Vlog - Bamboo Bridge, Pai Canyon, Two Huts, White Buddha, Tubing","小镇漫游"]]],
+["琅勃拉邦","Luang Prabang","老挝",19.89,102.14,"亚洲",["towns"],[["JKhogq0hkTQ","Luang Prabang Walking | A Japanese Vlog","小镇漫游"],["BV15NLazPEAj","环球旅行vlog-38｜老挝琅勃拉邦清晨布施，卖蝙蝠的早市！","小镇漫游"]]],
+["圣米格尔德阿连德","San Miguel de Allende","墨西哥",20.91528,-100.74389,"北美洲",["towns"],[["QJVEeughQdY","San Miguel de Allende Walking Tour.","小镇漫游"]]],
+["西迪布赛义德","Sidi Bou Said","突尼斯",36.8711,10.3491,"非洲",["villages"],[["WQejqp33FWI","You Won't Believe This Is TUNISIA (Sidi Bou Said) Travel Vlog سيدي بو سعيد ، تونس","乡村漫游"]]],
+["科托尔","Kotor","黑山",42.4249,18.7713,"欧洲",["towns"],[["47pLcB0hfJ4","Kotor, Montenegro Travel Vlogumentary | Full Walking Tour of spectacular Kotor 🇲🇪","小镇漫游"]]],
+["野泽温泉村","Nozawa Onsen","日本",36.9315,138.4553,"亚洲",["villages"],[["I15xzdcVIsQ","Snowy Rural Japan | Winter Train Trip to an Onsen Village in Nagano |Nozawa Onsen| JAPAN TRAVEL VLOG","乡村漫游"]]],
+["白川乡荻町","Shirakawa-go Ogimachi","日本",36.262,136.90688,"亚洲",["villages"],[["NBzO2v4cGxE","【Nostalgic Japanese Summer】Summer in Shirakawa-go with its beautiful greenery!","乡村漫游"],["BV15S4y1p7mU","雛見沢巡礼上篇：白川乡古老合掌民宿体验｜寒蝉鸣泣之时圣地〖白川郷高岡 Part 2〗","乡村漫游"]]],
+["安东河回村","Hahoe Folk Village","韩国",36.53917,128.51667,"亚洲",["villages"],[["1sHmc_ksjiM","Exploring Korea's Historic Countryside | Andong Hahoe Folk Village &amp; Cherry Blossoms","乡村漫游"]]],
+["良洞村","Yangdong Folk Village","韩国",36.00194,129.25333,"亚洲",["villages"],[["luZ0iyjP9QU","YANGDONG FOLK VILLAGE TOUR IN GYEONGJU, SOUTH KOREA","乡村漫游"]]],
+["塔罗村","Taro Village","印度尼西亚",-8.3759,115.2853,"亚洲",["villages"],[["5Z78HML7Wlw","DESA TARO, the oldest village in Bali! A tourism village in Tegallalang rich in history, culture ...","乡村漫游"]]],
+["彭利普兰村","Penglipuran","印度尼西亚",-8.42216,115.35892,"亚洲",["villages"],[["6njhE4N1uGI","First Time Visiting Penglipuran Village‼️Wearing a Traditional Balinese Kebaya‼️","乡村漫游"]]],
+["霍洛克村","Hollókő","匈牙利",47.9975,19.5916,"欧洲",["villages"],[["-pXKdeuZwug","Walking Tour in Hollókő, Hungary – Explore the Charming UNESCO Village","乡村漫游"]]],
+["弗尔科利内茨","Vlkolínec","斯洛伐克",49.03917,19.27833,"欧洲",["villages"],[["9opRKoS_CMI","One of the Most Beautiful Villages in Europe – Vlkolínec, Slovakia | UNESCO Heritage | 4K","乡村漫游"]]],
+["霍拉绍维采","Holašovice","捷克",48.96964,14.27261,"欧洲",["villages"],[["VhiUVaRPJHg","Holašovice Historical Village Reservation (UNESCO/NHK)","乡村漫游"]]],
+["蒙桑托","Monsanto","葡萄牙",40.0392,-7.1148,"欧洲",["villages"],[["gur7uCyaTaY","We Spent 2 Nights in Portugal's Most Unique Village | Monsanto","乡村漫游"]]],
+["龙脊大寨","Dazhai Longji","中国",25.8056,110.16266,"亚洲",["villages"],[["2CAOeR9coIg","Strolling around the Longji Rice Terraces and Dazhai Village in Longsheng, Guilin.","乡村漫游"],["BV1Nxa269Eio","〖旅行日记〗2026中秋国庆自驾游-DAY5-桂林龙脊梯田-金坑大寨","乡村漫游"]]],
+["黄岗侗寨","Huanggang Dong Village","中国",25.91933,108.97238,"亚洲",["villages"],[["8XNkAVCwkIQ","Join us as we stroll the streets of Huanggang Village in Guizhou!","乡村漫游"],["BV1pk4y1U7vd","贵州黔东南黎平县黄岗侗寨，视频最后有世界级非遗—侗族大歌","乡村漫游"]]],
+["婺源篁岭","Huangling Wuyuan","中国",29.32344,118.11285,"亚洲",["villages"],[["Vxj_XLhH_lo","Huangling Village: A Dreamlike Paradise You Never Wanna Miss - China Walking Tour","乡村漫游"],["BV15Qg6eoESy","婺源vlog｜篁岭/上坦村/察关村/卧龙谷","乡村漫游"]]],
+["特基拉","Tequila","墨西哥",20.88205,-103.83599,"北美洲",["towns"],[["kyZQ0FssDHg","What to do in Tequila, Mexico (besides the OBVIOUS)","小镇漫游"]]],
+["瓦莱尼村","Văleni","摩尔多瓦",45.632,28.17605,"欧洲",["villages"],[["2tCOrtvk9NI","Country from the Country | EP. 4 | Văleni with Chef Alexandru Comerzan","乡村漫游"]]],
+["普拉特利艾","Plateliai","立陶宛",56.04657,21.81615,"欧洲",["villages"],[["Hj1txsiqGvw","One Day in Plateliai, Lithuania","乡村漫游"]]],
+["莫尔科特","Morcote","瑞士",45.92268,8.91505,"欧洲",["villages"],[["J3IoQgYr62w","Morcote, Switzerland 4K - One Of The Most Beautiful Villages In The World, Travel Vlog, Walking Tour","乡村漫游"]]],
+["乌树故里","Ushguli","格鲁吉亚",42.9152,43.0115,"亚洲",["villages"],[["986_e1KLiU4","COOLEST Village in Georgia (The Country) | Two Days in Ushguli","乡村漫游"],["BV1ptNC6rEkP","〖我的徒步探索第343集〗休闲徒步格鲁吉亚乌树故里村至什哈拉冰川（Shkhara Glacier）","乡村漫游"]]],
+["甘杜克","Ghandruk","尼泊尔",28.3769,83.8078,"亚洲",["villages"],[["aZHhYJQl5vk","A day in Ghandruk | Mountain view 😍 Gurung village Trek","乡村漫游"]]]
+])
+
+// V21 human-extra：2026-12-30，权威/公开地理来源与原站视频索引交叉核对。
+appendCatalogBatch([
+["潮州","Chaozhou","中国",23.653,116.3201,"亚洲",["gourmet"],[["eX2E3Uc4S9k","Chinese Street Food: Chaozhou Tour! Braised Goose, Fish Rice, Pork Knuckle [Teochew Food]","美食探访"]]],
+["海得拉巴","Hyderabad","印度",17.4139,78.4757,"亚洲",["gourmet"],[["Zsu8cnz2tNY","DROOL WORTHY Indian STREET FOOD Tour + Attractions on Necklace Road | Hyderabad, India","美食探访"]]],
+["加济安泰普","Gaziantep","土耳其",37.0525,37.3806,"亚洲",["gourmet"],[["8GznhNvkBDs","Is the STREET FOOD in GAZIANTEP TURKEY Really that good? [S6-E178]","美食探访"]]],
+["贝洛奥里藏特","Belo Horizonte","巴西",-19.9006,-43.9917,"南美洲",["gourmet"],[["Aobt3uHQw24","Inside Belo Horizonte’s Food Scene | Anthony Bourdain Parts Unknown","美食探访"]]],
+["圣安东尼奥","San Antonio","美国",29.4548,-98.5452,"北美洲",["gourmet"],[["hgKNncwu52w","The BEST Food in San Antonio, Texas | Our self made food tour did not disappoint!","美食探访"]]],
+["普吉市","Phuket Town","泰国",7.88,98.39,"亚洲",["gourmet"],[["_AHeErbBdeI","Phuket Walking Street Night Market. Street Food &amp; Shopping Every Sunday in Phuket Town, Thailand","美食探访"]]],
+["卑尔根","Bergen","挪威",60.39,5.32,"欧洲",["gourmet"],[["_nFn0ic89ws","Bergen Food Tour | Norway Summer 2022","美食探访"]]],
+["利马","Lima","秘鲁",-12.05,-77.04,"南美洲",["gourmet"],[["Il3NjMlQ_dk","Street Food in Peru - ULTIMATE 14-HOUR PERUVIAN FOOD + Market Tour in Lima!","美食探访"]]],
+["鹿特丹","Rotterdam","荷兰",51.9069,4.4381,"欧洲",["ports"],[["JLXH_ofC68g","Rotterdam Waterfront 4K Walking Tour | Hotel New York to Maashavenkade via Rijnhavenbrug","港湾漫游"]]],
+["汉堡","Hamburg","德国",53.55,9.99,"欧洲",["ports"],[["3aLGqADi1vc","Hamburg Walking Tour 🇩🇪 From Elbphilharmonie to Fischmarkt | One of the Best Waterfront Walks 👀","港湾漫游"]]],
+["马赛","Marseille","法国",43.3,5.37,"欧洲",["ports"],[["xcFucZmah0I","Old Port of Marseille (Vieux-Port) - 🇫🇷 France [4K HDR] Walking Tour","港湾漫游"]]],
+["温哥华","Vancouver","加拿大",49.28,-123.12,"北美洲",["ports"],[["wQAGZUYZOS0","Vancouver’s Best Waterfront Views | Canada Place to Coal Harbour 4K Walking Tour 🇨🇦🌊","港湾漫游"]]],
+["德班","Durban","南非",-29.6452,30.7348,"非洲",["ports"],[["_zHQc4kcxG0","A day at Durban Harbor","港湾漫游"]]],
+["蒙巴萨","Mombasa","肯尼亚",-4.0358,39.6606,"非洲",["ports"],[["v_5rlHdbmZo","Inside MAMA NGINA WATERFRONT walk tour in 2025 | Mombasa,Kenya🇰🇪","港湾漫游"]]],
+["瓦尔帕莱索","Valparaíso","智利",-33.0408,-71.5026,"南美洲",["ports"],[["TOrEgwYzv0E","Chile Prat Pier in Valparaíso, February 2026 #ValparaísoChile","港湾漫游"]]],
+["大连","Dalian","中国",38.91,121.61,"亚洲",["ports"],[["-hcCYDnivnU","4K HDR China travel 2025 | Walk in  Dalian Donggang (大连东港)  China | Relaxing Natural City ambience","港湾漫游"]]],
+["吉达","Jeddah","沙特阿拉伯",21.54,39.17,"亚洲",["ports"],[["tTY2Dd3oln0","جولة في واجهة جدة البحرية الجديدة (مارس ٢٠٢١) Walking Tour in the new Jeddah Waterfront (March 2020)","港湾漫游"]]],
+["亚历山大","Alexandria","埃及",31.1934,29.9518,"非洲",["ports"],[["XC8Dj0Xvnh8","🇪🇬 Alexandria, Egypt Walking Tour | Strolling Egypts Corniche Waterfront [4K HD /60fps]","港湾漫游"]]],
+["孟买","Mumbai","印度",19.08,72.88,"亚洲",["ports"],[["62reVy0PrwE","Sassoon Dock at Sunrise: Inside Mumbai's Oldest Fishing Harbor | India Walking Tour 4K","港湾漫游"]]]
+])
