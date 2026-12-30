@@ -14,9 +14,14 @@ Spin an interactive globe, pick a random destination and explore it through trav
 
 ## 当前数据
 
-站点第 10 版共收录 **722 个地点、1,075 个不同的视频编号**。其中 370 个地点符合常规随机抽取条件。专题可能重叠，视频是否仍可播放取决于原平台。
+第 11 版收录 **722 个地点、1,075 个不同的视频编号**。选择「全部地点」可抽取全部 722 个地点，其中 439 个有视频直链。仅有搜索入口的地点不计入直链数。专题间有重叠。
 
-例如，百万级城市图鉴里能找到 511 个城市，常规随机池里有 236 个。当前每个地点至少需要两条视频，其中至少一条来自 B 站。我们计划让所有首都和百万级城市都能抽到，并标明哪些地点暂时只有搜索入口。
+| 主题 | 可抽 | 有直链 | 仅搜索 | 只看 B 站 |
+|---|---:|---:|---:|---:|
+| 百万级城市 | 511 | 282 | 229 | 270 |
+| 各国首都及政府驻地 | 203 | 123 | 80 | 112 |
+
+自动模式优先匹配专题和中文标题，标题语言未必等于解说语言。缺片时提供 B 站、YouTube 中文及英文 Vlog 搜索。只看 B 站会过滤没有 B 站直链的地点。原平台决定视频可用性。
 
 ## 本地运行
 
@@ -26,7 +31,7 @@ Spin an interactive globe, pick a random destination and explore it through trav
 python3 -m http.server 8000
 ```
 
-打开 http://localhost:8000/ 。Windows 也可以使用 `py -m http.server 8000`。如需离线浏览，可解压 [EarthBox-9.zip](EarthBox-9.zip)，双击 EarthBox.html。视频播放需要联网，最新代码以仓库根目录为准。
+打开 http://localhost:8000/ 。Windows 也可以使用 `py -m http.server 8000`。如需离线浏览，可解压 [EarthBox-11.zip](EarthBox-11.zip)，双击 EarthBox.html。视频播放需要联网，最新代码以仓库根目录为准。
 
 ## 维护指南
 
@@ -40,4 +45,4 @@ python3 -m http.server 8000
 
 提交新地点时请附中英文地名、国家或地区、经纬度和来源。修复视频时请附地点、失效链接与替代 Vlog，优先推荐中文实拍。外部视频及相关素材的权利归各自权利人所有。
 
-修改数据后运行 `node coverage.cjs` 核对统计，并在页面测试随机抽取、切换主题、空结果和足迹导出。
+运行 `python3 portable.py` 可重新生成单文件离线包。修改数据后运行 `node coverage.cjs` 核对统计，并在页面测试随机抽取、切换主题、空结果和足迹导出。

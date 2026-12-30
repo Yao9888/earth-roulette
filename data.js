@@ -26,7 +26,7 @@ for(const [j,[city,en,n,y,x,pop,code,match,region,films]] of unCities.entries())
  members.push(i)
  details[i]={pop,code,name:en,rank:j+1,note:({228:'澳门－珠海连片区',346:'秀英区统计范围'})[j]||''}
 }
-const ready=i=>places[i].length>=7&&places[i].slice(5).some(v=>v[0].startsWith('BV'))
+const ready=i=>places[i].length>5
 const topics={}
 const originalKeys=new Map(places.map((p,i)=>[p[1],i]))
 function registerTopic(key,title,summary,existing,newRows){
@@ -71,3 +71,12 @@ for(const row of islandData){
  row[6]=row[6].filter(f=>!/全球最美十个小镇|女演员/.test(f[1])).map(f=>savedFilms.get(f[0])||f)
 }
 registerTopic('islands','世界知名海岛','按岛屿或群岛收录。岛上的城市另有自己的到访记录。',[],islandData)
+
+const millionIds=new Set(members)
+const countryKeys=i=>places[i][1]==='Al-Quds (East Jerusalem)'?['巴勒斯坦','以色列']:[places[i][2]]
+function inPool(i,key,onlyB=false){
+ const topic=topics[key]
+ if(topic ? !topic.rows.has(i) : (key==='million'||key==='atlas')&&!millionIds.has(i))return false
+ if(onlyB)return places[i].slice(5).some(f=>f[0].startsWith('BV')&&(!topic?.match||topic.match(f)))
+ return key==='million'||key==='capitals'||key==='all'||ready(i)
+}

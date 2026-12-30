@@ -21,7 +21,7 @@ function draw(moving=false){
  else cpu(n)
  places.forEach((p,i)=>{
  if(cinema&&!has(i))return
- if(!ready(i)&&i!==id&&!has(i)){if(!dotList[i].hidden)dotList[i].hidden=true;return}
+ if(!eligible(i)&&i!==id&&!has(i)){if(!dotList[i].hidden)dotList[i].hidden=true;return}
  if(moving&&i!==id&&!has(i)){if(!dotList[i].hidden)dotList[i].hidden=true;return}
  const el=i===id&&!spinning&&!cinema?pin:dotList[i],t=p[3]*rad,l=(p[4]-lon)*rad
  if(el===pin)dotList[i].hidden=true
@@ -49,11 +49,11 @@ function save(k,v){try{localStorage.setItem('earth2.'+k,JSON.stringify(v))}catch
 const visited=new Set(read('stars',[])),has=i=>visited.has(places[i][1])
 for(const r of new Set(regions))areas.add(new Option(r,r))
 const matches=(i,f)=>!f||has(i)===(f==='old')
-const collectionEl=$('collection'),millionCount=members.filter(i=>ready(i)).length
+const collectionEl=$('collection')
 const topicKeys=Object.keys(topics)
 const topicsFor=i=>topicKeys.filter(k=>topics[k].rows.has(i)).map(k=>topics[k].title)
 const topicButtons={}
-const groups=[['目的地',['videos','million','capitals','heritage','beaches','islands','coast']],['看什么',['food','walk','local','night','ride','solo']],['地理与人口',['north','equator','south','giants']]]
+const groups=[['目的地',['all','videos','million','capitals','heritage','beaches','islands','coast']],['看什么',['food','walk','local','night','ride','solo']],['地理与人口',['north','equator','south','giants']]]
 const shelves=groups.map(([name,keys])=>{
  const el=document.createElement('div')
  el.className='shelf';el.setAttribute('aria-label',name);$('themes').append(el);return el
@@ -62,37 +62,33 @@ function applyGroup(){
  const key=collectionEl.value,t=topics[key]
  for(const [k,button] of Object.entries(topicButtons))button.setAttribute('aria-pressed',String(k===(key==='atlas'?'million':key)))
  $('tip').textContent=t?t.summary:''
- $('coverage').textContent=t?[...t.rows].filter(eligible).length+' / '+t.rows.size+' 可抽':'百万城 '+millionCount+' / 511 可抽'
+ const list=ids.filter(eligible)
+ $('coverage').textContent=list.length+' 可抽 · '+list.filter(ready).length+' 有直链'
 }
 function useGroup(k){
  collectionEl.value=k
  collectionEl.dispatchEvent(new Event('change'))
  if(pool().length&&pool().includes(id))show(id)
 }
-for(const key of ['videos','million',...topicKeys]){
- const t=topics[key],title=t?t.title:key==='million'?'百万城市':'全部'
+for(const key of ['all','videos','million',...topicKeys]){
+ const t=topics[key],title=t?t.title:key==='million'?'百万城市':key==='all'?'全部':'有直链'
  if(t){
- collectionEl.add(new Option(title+' · 有片',key))
+ collectionEl.add(new Option(title,key))
  $('collectionList').add(new Option(title+' · '+t.rows.size+' 个地点',key))
  }
  const btn=document.createElement('button');btn.textContent=title;btn.onclick=()=>{useGroup(key);if(location.protocol!=='file:')history.replaceState(null,'','#'+key)}
  topicButtons[key]=btn;shelves[groups.findIndex(g=>g[1].includes(key))].append(btn)
 }
-function eligible(i){
- const topic=topics[collectionEl.value]
- if(topic)return ready(i)&&topic.rows.has(i)&&(!topic.match||source.value!=='only'||places[i].slice(5).some(f=>f[0].startsWith('BV')&&topic.match(f)))
- return collectionEl.value==='atlas'?!!details[i]:ready(i)&&(collectionEl.value!=='million'||!!details[i])
-}
+function eligible(i){return inPool(i,collectionEl.value,source.value==='only')}
 $('totals').textContent=ids.length+' 地点 · '+filmCount+' 条视频'
-$('coverage').textContent='百万城 '+millionCount+' / 511 可抽'
 function countries(){
  const el=$('nations')
  el.replaceChildren(new Option('所有国家和地区',''))
- const list=ids.filter(i=>eligible(i)&&(!areas.value||regions[i]===areas.value)).map(i=>places[i][2])
+ const list=ids.filter(i=>eligible(i)&&(!areas.value||regions[i]===areas.value)).flatMap(countryKeys)
  for(const c of [...new Set(list)].sort((a,b)=>a.localeCompare(b,'zh-CN')))el.add(new Option(c+' · '+list.filter(x=>x===c).length,c))
 }
 countries()
-const pool=()=>ids.filter(i=>eligible(i)&&(!$('nations').value||places[i][2]===$('nations').value)&&(!areas.value||regions[i]===areas.value)&&matches(i,scope.value))
+const pool=()=>ids.filter(i=>eligible(i)&&(!$('nations').value||countryKeys(i).includes($('nations').value))&&(!areas.value||regions[i]===areas.value)&&matches(i,scope.value))
 const hint=()=>spinMode.value==='pick'?'拖动后松手，停稳自动选取中心最近的城市':'自由旋转 · 不会更换当前城市'
 function refresh(){
  applyGroup();const n=pool().length
@@ -125,7 +121,7 @@ function manage(){
  const key=query.value.trim().toLowerCase()
  results.replaceChildren()
  const tab=$('collectionList').value
- const rows=(topics[tab]?[...topics[tab].rows]:tab==='un'?members:ids).filter(i=>(tab==='pending'?!ready(i):tab==='ready'?ready(i):true)&&matches(i,group.value)&&[...places[i].slice(0,3),regions[i],aliases[i],...topicsFor(i)].join(' ').toLowerCase().includes(key))
+ const rows=(topics[tab]?[...topics[tab].rows]:tab==='un'?members:ids).filter(i=>(tab==='pending'?!ready(i):tab==='ready'?ready(i):true)&&matches(i,group.value)&&[...places[i].slice(0,3),...countryKeys(i),regions[i],aliases[i],...topicsFor(i)].join(' ').toLowerCase().includes(key))
  stats.textContent='去过 '+count.textContent+' / '+ids.length+' 城　·　匹配 '+rows.length+' 城'
  saveState.textContent=persistent?'星标仅保存在此浏览器。抽到城市不会自动标星。':'当前浏览器未能保存足迹'
  for(const i of (tab==="un"?rows:rows.sort((a,b)=>Number(has(b))-Number(has(a))))){
@@ -226,20 +222,29 @@ async function check(){
 function renderVideos(){
  const mode=source.value,bFirst=mode==='b'||mode==='only'||(mode==='auto'&&preferB)
  net.textContent=networkHint+' · '+(mode==='only'?'仅 B站':(bFirst?'B站':'YouTube')+' 优先')
- if(!ready(id)){
- const [c,en,n]=places[id],word=encodeURIComponent(n+' '+c+' 旅行'),english=encodeURIComponent(n+' '+en+' walking tour')
- videos.innerHTML='<p class="explain">这座城市还在补片，可前往平台搜索。默认随机池只包含有片城市。</p><a class="find" target="_blank" rel="noopener noreferrer" href="https://search.bilibili.com/all?keyword='+word+'">去 B 站搜索 '+c+' ↗</a>'+(mode==='only'?'':'<a class="find" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query='+english+'">去 YouTube 搜索实景漫步 ↗</a>')
- if(places[id].length===6){
- const [key,title]=places[id][5],bil=key.startsWith('BV')
- if(bil||mode!=='only')videos.insertAdjacentHTML('afterbegin','<a target="_blank" rel="noopener noreferrer" href="'+(bil?'https://www.bilibili.com/video/'+key+'/':'https://www.youtube.com/watch?v='+key)+'"><div>'+title+'<p>'+(bil?'B站':'YouTube')+' · 单条收录</p></div>↗</a>')
- }
- return
+ const [c,en,n]=places[id]
+ const rows=places[id].slice(5),isB=r=>r[0].startsWith('BV')
+ if(!rows.length||(mode==='only'&&!rows.some(isB))){
+  const link=(url,query,label)=>{
+   const a=document.createElement('a')
+   a.target='_blank';a.rel='noopener noreferrer';a.className='find'
+   a.href=url+encodeURIComponent(query);a.textContent=label+' ↗';videos.append(a)
+  }
+  const note=document.createElement('p');note.className='explain'
+  note.textContent='暂无'+(mode==='only'?' B 站':'')+'直链 · 以下为搜索入口'
+  videos.replaceChildren(note)
+  link('https://search.bilibili.com/all?keyword=',countryKeys(id).length>1?c+' 旅行 Vlog':n+' '+c+' 旅行 Vlog','B 站搜索 · '+c+' 旅行 Vlog')
+  if(mode!=='only'){
+   link('https://www.youtube.com/results?search_query=',countryKeys(id).length>1?c+' 中文旅行 Vlog':n+' '+c+' 中文旅行 Vlog','YouTube 搜索 · 中文 Vlog')
+   link('https://www.youtube.com/results?search_query=',en+' travel vlog English','YouTube 搜索 · '+en+' 英文 Vlog')
+  }
+  return
  }
  const match=topics[collectionEl.value]?.match,hit=f=>!!match?.(f)
- const rows=places[id].slice(5),isB=r=>r[0].startsWith('BV')
- videos.innerHTML=rows.filter(r=>mode!=='only'||isB(r)).sort((a,b)=>Number(hit(b))-Number(hit(a))||(Number(isB(b))-Number(isB(a)))*(bFirst?1:-1)).map(([key,title,tag])=>{
+ const chinese=f=>/[一-龥]/.test(f[1])
+ videos.innerHTML=rows.filter(r=>mode!=='only'||isB(r)).sort((a,b)=>Number(hit(b))-Number(hit(a))||(mode==="auto"?Number(chinese(b))-Number(chinese(a)):0)||(Number(isB(b))-Number(isB(a)))*(bFirst?1:-1)).map(([key,title,tag])=>{
  const bil=key.startsWith('BV')
- return '<a target="_blank" rel="noopener noreferrer" href="'+(bil?'https://www.bilibili.com/video/'+key+'/':'https://www.youtube.com/watch?v='+key)+'">'+(bil?'<div class="thumb bthumb">▶　bilibili</div>':id>=40?'<div class="thumb bthumb" style="color:#ffdbdb">▶ YouTube</div>':'<div class="thumb" style="background-image:url('+key+'.jpg)"><i>▶</i></div>')+'<div>'+title+'<p>'+(bil?'哔哩哔哩':'YouTube')+'　·　'+(hit([key,title])?'✦ '+topics[collectionEl.value].title:tag)+'</p></div><span>↗</span></a>'
+ return '<a target="_blank" rel="noopener noreferrer" href="'+(bil?'https://www.bilibili.com/video/'+key+'/':'https://www.youtube.com/watch?v='+key)+'">'+(bil?'<div class="thumb bthumb">▶　bilibili</div>':id>=40?'<div class="thumb bthumb" style="color:#ffdbdb">▶ YouTube</div>':'<div class="thumb" style="background-image:url('+key+'.jpg)"><i>▶</i></div>')+'<div>'+title+'<p>直链 · '+(bil?'哔哩哔哩':'YouTube')+'　·　'+(hit([key,title])?'✦ '+topics[collectionEl.value].title:tag)+'</p></div><span>↗</span></a>'
  }).join('')
 }
 function show(i,move=true){
@@ -247,17 +252,18 @@ function show(i,move=true){
  $('themeLine').textContent=topicsFor(i).join('　·　')
  const d=details[i]
  $('population').textContent=d?'联合国 2025 · 第 '+d.rank+' 名 · 约 '+(d.pop/10).toFixed(1)+' 万人'+(d.note?' · '+d.note:''):''
- country.innerHTML='<em>◉　'+regions[i]+'　/　'+nation+'</em>'
+ country.innerHTML='<em>◉　'+regions[i]+'　/　'+(countryKeys(i).length>1?'耶路撒冷及东耶路撒冷 · 共用入口':nation)+'</em>'
  namebox.innerHTML=city+' <span>'+en+'</span>'
  coord.textContent=Math.abs(y).toFixed(2)+'° '+(y<0?'S':'N')+'　 '+Math.abs(x).toFixed(2)+'° '+(x<0?'W':'E')
  pin.classList.toggle("done",has(id));visit.textContent=has(i)?'★ 已去过':'☆ 标为去过';visit.classList.toggle('on',has(i));visit.setAttribute('aria-pressed',has(i))
  label.textContent=(has(i)?'★ ':'')+city
  renderVideos();if(move)fly()
 }
-source.value=read('source','auto')
+source.value=read('source','auto');countries()
 source.onchange=()=>{
  save('source',source.value)
- if(topics[collectionEl.value]?.match){
+ {
+  stop()
   const nation=$('nations').value
   countries()
   if([...$('nations').options].some(o=>o.value===nation))$('nations').value=nation
@@ -268,7 +274,7 @@ source.onchange=()=>{
 }
 retry.onclick=check;window.addEventListener('online',check)
 window.addEventListener('offline',()=>{networkHint='网络离线';preferB=true;renderVideos()})
-info.onclick=()=>{content.innerHTML='<h3>地球盲盒 · 收录说明</h3><p>各国首都按联合国 2025 年 F20 表整理，含分设首都职能和政府驻地，按城市归并，非实时政治名录。耶路撒冷及东耶路撒冷沿用一个地图入口，不表示对地位的判断。科特与科伦坡沿用联合统计区域。内容专题按片名关键词匹配，✦ 表示标题命中，可能存在误判。地理专题按城市坐标划分。专题共用同一份城市、片单和足迹记录。</p><p>默认随机池 '+ids.filter(ready).length+' 城，每城至少两条视频并含 B 站资源。全库共 '+filmCount+' 条视频（含单条收录），均跳转原站。新收录卡片展示原站标题节选。尚未逐条试看、评级或定时更新。</p><p>自动模式检测两站图标能否加载，并参考设备时区。中国大陆常用时区或 YouTube 未连通时优先 B 站。检测不代表每条视频都能播放。可手动覆盖。</p><p>星标只记录你确认去过的城市，保存在当前浏览器。甩动按中心点到候选城市的球面距离选取，可能跨国。伊斯坦布尔按欧洲区归类。</p><p>人口与新增城市坐标来自联合国经社部人口司《世界城镇化展望 2025》F21 表。按人口密度、规模和连片程度划分，人口取 2025 年年中估算，按未取整数据排序。范围可能跨行政区。中文地名含音译，原名见城市库及表格。</p><a target="_blank" rel="noopener" href="https://population.un.org/wup/downloads/?tab=Cities">查看联合国原始数据 ↗</a><p>地球纹理来自 three-globe 示例，封面来自 YouTube。</p>';modal.showModal()}
+info.onclick=()=>{content.innerHTML='<h3>地球盲盒 · 收录说明</h3><p>各国首都按联合国 2025 年 F20 表整理，含分设首都职能和政府驻地，按城市归并，非实时政治名录。耶路撒冷及东耶路撒冷沿用一个地图入口，不表示对地位的判断。科特与科伦坡沿用联合统计区域。内容专题按片名关键词匹配，✦ 表示标题命中，可能存在误判。地理专题按城市坐标划分。专题共用同一份城市、片单和足迹记录。</p><p>全部地点均可抽取，缺片时提供搜索。只看 B 站时只抽有 B 站直链的地点。自动模式优先中文标题，标题语言不一定等于解说语言。全库共 '+filmCount+' 条视频（含单条收录），均跳转原站。新收录卡片展示原站标题节选。尚未逐条试看、评级或定时更新。</p><p>自动模式检测两站图标能否加载，并参考设备时区。中国大陆常用时区或 YouTube 未连通时优先 B 站。检测不代表每条视频都能播放。可手动覆盖。</p><p>星标只记录你确认去过的城市，保存在当前浏览器。甩动按中心点到候选城市的球面距离选取，可能跨国。伊斯坦布尔按欧洲区归类。</p><p>人口与新增城市坐标来自联合国经社部人口司《世界城镇化展望 2025》F21 表。按人口密度、规模和连片程度划分，人口取 2025 年年中估算，按未取整数据排序。范围可能跨行政区。中文地名含音译，原名见城市库及表格。</p><a target="_blank" rel="noopener" href="https://population.un.org/wup/downloads/?tab=Cities">查看联合国原始数据 ↗</a><p>地球纹理来自 three-globe 示例，封面来自 YouTube。</p>';modal.showModal()}
 refresh()
 if(!pool().length){scope.value='old';refresh()}
 const initial=pool()[0]??0
@@ -389,7 +395,7 @@ $('planBtn').onclick=()=>{
  for(const [key,title,target] of roadmap){
  const list=key==='million'?members:key?[...topics[key].rows]:[]
  const tr=document.createElement('tr')
- tr.innerHTML='<td>'+title+'</td><td>'+(key==='capitals'?'约':'')+target+(target===500?'+':'')+'</td><td>'+list.length+'</td><td>'+list.filter(ready).length+'</td>'
+ tr.innerHTML='<td>'+title+'</td><td>'+(key==='capitals'?'约':'')+target+(target===500?'+':'')+'</td><td>'+list.length+'</td><td>'+list.filter(i=>inPool(i,key)).length+'</td><td>'+list.filter(ready).length+'</td>'
  if(key){
  const b=document.createElement('button');b.textContent=title
  b.onclick=()=>{$('planBox').close();topicButtons[key].click()}
