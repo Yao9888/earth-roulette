@@ -9,6 +9,8 @@ stars.width=1600;stars.height=960
 for(let i=0;i<1100;i++){s.fillStyle='rgba(187,223,255,'+Math.random()*.65+')';let d=.5+Math.random()*1.6;s.fillRect(Math.random()*1600,Math.random()*960,d,d)}
 let data,lon=120,lat=27,id=0,frame,drag,bag=[]
 let cinema=false,loaded=false,spinning=false
+const screenPoints=[]
+let pickTimer
 const dotList=places.map(()=>dots.appendChild(document.createElement('i')))
 let zoom=1, textureWidth=4096, hdRequested=false, zoomTarget=1, zoomFrame=0
 const lowMemory=navigator.deviceMemory && navigator.deviceMemory<=4
@@ -62,14 +64,18 @@ function draw(moving=false){
  const u=sin(lat*rad),v=cos(lat*rad)
  if(gpu)gpu.draw(lon,u,v,zoom)
  else cpu(n)
+ screenPoints.length=0
+ const free=!cinema&&spinMode.value==='free'
+ const allowed=free?new Set(pool()):null
  places.forEach((p,i)=>{
  if(cinema&&!has(i))return
- if(!eligible(i)&&i!==id&&!has(i)){if(!dotList[i].hidden)dotList[i].hidden=true;return}
- if(moving&&i!==id&&!has(i)){if(!dotList[i].hidden)dotList[i].hidden=true;return}
+ if((free?!allowed.has(i):!eligible(i))&&i!==id&&!has(i)){if(!dotList[i].hidden)dotList[i].hidden=true;return}
+ if(moving&&!free&&i!==id&&!has(i)){if(!dotList[i].hidden)dotList[i].hidden=true;return}
  const el=i===id&&!spinning&&!cinema?pin:dotList[i],t=p[3]*rad,l=(p[4]-lon)*rad
  if(el===pin)dotList[i].hidden=true
  const px=zoom*cos(t)*sin(l),py=zoom*(sin(t)*v-cos(t)*cos(l)*u)
  el.hidden=sin(t)*u+cos(t)*cos(l)*v<.1||px*px+py*py>1
+ if(!el.hidden&&free)screenPoints.push([i,px,py])
  if(!el.hidden){el.style.left=50+50*px+'%';el.style.top=50-50*py+'%'}
  })
  pin.hidden=spinning||pin.hidden;aim.hidden=!spinning||spinMode.value!=='pick'
@@ -98,33 +104,49 @@ const matches=(i,f)=>!f||has(i)===(f==='old')
 const collectionEl=$('collection')
 const topicKeys=Object.keys(topics)
 const topicsFor=i=>topicKeys.filter(k=>topics[k].rows.has(i)).map(k=>topics[k].title)
-const topicButtons={}
-const groups=[['目的地',['all','videos','million','capitals','heritage','beaches','islands','coast']],['看什么',['food','walk','local','night','ride','solo']],['地理与人口',['north','equator','south','giants']]]
-const shelves=groups.map(([name,keys])=>{
- const el=document.createElement('div')
- el.className='shelf';el.setAttribute('aria-label',name);$('themes').append(el);return el
-})
+const topicButtons={},seriesButtons=[]
+const chooser=$('subtopics')
 function applyGroup(){
- const key=collectionEl.value,t=topics[key]
- for(const [k,button] of Object.entries(topicButtons))button.setAttribute('aria-pressed',String(k===(key==='atlas'?'million':key)))
- $('tip').textContent=t?t.summary:''
+ const key=collectionEl.value
+ seriesButtons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(series[j][1].some(([k])=>k===key))))
+ $('tip').textContent=topics[key]?.summary||''
+ $('currentTheme').textContent=collectionEl.selectedOptions[0].textContent
  const list=ids.filter(eligible)
  $('coverage').textContent=list.length+' 可抽 · '+list.filter(ready).length+' 有直链'
 }
 function useGroup(k){
  collectionEl.value=k
  collectionEl.dispatchEvent(new Event('change'))
- if(pool().length&&pool().includes(id))show(id)
+ if(pool().includes(id))show(id)
 }
-for(const key of ['all','videos','million',...topicKeys]){
- const t=topics[key],title=t?t.title:key==='million'?'百万城市':key==='all'?'全部':'有直链'
- if(t){
- collectionEl.add(new Option(title,key))
- $('collectionList').add(new Option(title+' · '+t.rows.size+' 个地点',key))
+function choose(k){
+ chooser.close();useGroup(k)
+ if(location.protocol!=='file:')history.replaceState(null,'','#'+k)
+}
+for(const [name,items] of series){
+ const btn=document.createElement('button')
+ btn.textContent=name+' ›';btn.setAttribute('aria-haspopup','dialog')
+ $('themes').append(btn);seriesButtons.push(btn)
+ const children=[]
+ for(const [key,title] of items){
+  const count=key==='million'?members.length:topics[key].rows.size
+  if(key!=='million'){
+   collectionEl.add(new Option(title,key))
+   $('collectionList').add(new Option(title+' · '+count,key))
+  }
+  const child=document.createElement('button')
+  child.textContent=title+' · '+count
+  child.onclick=()=>choose(key);topicButtons[key]=child;children.push(child)
  }
- const btn=document.createElement('button');btn.textContent=title;btn.onclick=()=>{useGroup(key);if(location.protocol!=='file:')history.replaceState(null,'','#'+key)}
- topicButtons[key]=btn;shelves[groups.findIndex(g=>g[1].includes(key))].append(btn)
+ btn.onclick=()=>{
+  $('seriesTitle').textContent=name
+  $('sublist').replaceChildren(...children)
+  children.forEach(el=>el.setAttribute('aria-pressed',String(el===topicButtons[collectionEl.value])))
+  chooser.showModal()
+ }
 }
+$('everywhere').onclick=()=>choose('all')
+$('linked').onclick=()=>choose('videos')
 function eligible(i){return inPool(i,collectionEl.value,source.value==='only')}
 $('totals').textContent=ids.length+' 地点 · '+filmCount+' 条视频'
 function countries(){
@@ -135,8 +157,9 @@ function countries(){
 }
 countries()
 const pool=()=>ids.filter(i=>eligible(i)&&(!$('nations').value||countryKeys(i).includes($('nations').value))&&(!areas.value||regions[i]===areas.value)&&matches(i,scope.value))
-const hint=()=> (matchMedia('(pointer:coarse)').matches?'双指缩放':'滚轮缩放')+' · 双击切换 · '+(spinMode.value==='pick'?'拖动停稳后就近选城':'自由旋转')
+const hint=()=> (matchMedia('(pointer:coarse)').matches?'双指缩放':'滚轮缩放')+' · 双击切换 · '+(spinMode.value==='pick'?'拖动停稳后就近选城':'点选城市 · 密集处可选列表')
 function refresh(){
+ surface.classList.toggle('free',spinMode.value==='free')
  applyGroup();const n=pool().length
  bag=[];go.disabled=!n;go.lastChild.textContent=n?'随机下一站 · '+n+' 个可选':'暂无匹配城市'
  count.textContent=ids.filter(has).length
@@ -184,7 +207,7 @@ libraryBtn.onclick=()=>{$('collectionList').value=topics[collectionEl.value]?col
 closeLib.onclick=()=>library.close()
 $('collectionList').onchange=group.onchange=query.oninput=manage
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
-function stop(){cancelAnimationFrame(frame);frame=0;drag=null;spinning=false}
+function stop(){clearTimeout(pickTimer);cancelAnimationFrame(frame);frame=0;drag=null;spinning=false}
 function fly(){
  stop();cancelZoom()
  const a=lon,b=lat,dx=((places[id][4]-a)%360+540)%360-180,dy=places[id][3]-b,start=performance.now()
@@ -260,7 +283,29 @@ function pair(){
  const [a,b]=pointers.values()
  return {distance:Math.max(2,Math.hypot(a.x-b.x,a.y-b.y)),point:focusPoint((a.x+b.x)/2,(a.y+b.y)/2)}
 }
+function pickCity(x,y,touch){
+ if(cinema||spinMode.value!=='free'||pointers.size||spinning)return
+ const box=surface.getBoundingClientRect(),r=box.width/2
+ const hits=screenPoints.map(([i,u,v])=>[i,Math.hypot(x-box.left-r*(1+u),y-box.top-r*(1-v))])
+  .filter(([,d])=>d<=(touch?20:10)).sort((a,b)=>a[1]-b[1])
+ if(!hits.length)return
+ const select=i=>{
+  $('nearby').close();bag=[];show(i)
+  statusText.textContent='已选中 '+places[i][0]+' · 可查看当地视频'
+ }
+ if(hits.length===1){select(hits[0][0]);return}
+ $('nearTitle').textContent='选择地点 · '+hits.length
+ $('nearList').replaceChildren(...hits.map(([i])=>{
+  const [cn,en,country]=places[i],button=document.createElement('button')
+  button.textContent=cn+' · '+country
+  const line=document.createElement('small')
+  line.textContent=en+'　'+(ready(i)?(places[i].length-5)+' 条视频':'搜索 Vlog')
+  button.append(line);button.onclick=()=>select(i);return button
+ }))
+ $('nearby').showModal()
+}
 surface.onpointerdown=e=>{
+ clearTimeout(pickTimer)
  if(e.button!==0||pointers.size>=2)return
  stop();cancelZoom();surface.setPointerCapture(e.pointerId)
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
@@ -283,7 +328,8 @@ surface.onpointermove=e=>{
  }
  if(!drag)return
  let d=drag,dx=(d.x-e.clientX)*d.k,dy=(e.clientY-d.y)*d.k,dt=Math.max(5,e.timeStamp-d.t)
- if(!spinning&&Math.hypot(dx,dy)<.65)return
+ if(!spinning&&(spinMode.value==='free'?Math.hypot(d.x-e.clientX,d.y-e.clientY)<(e.pointerType==='touch'?7:3):Math.hypot(dx,dy)<.65))return
+ lastTap=null
  spinning=true;lon+=dx;lat=clamp(lat+dy)
  d.x=e.clientX;d.y=e.clientY;d.t=e.timeStamp;d.v=.45*d.v+.55*dx/dt;d.w=.45*d.w+.55*dy/dt
  if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw(true)})
@@ -302,7 +348,14 @@ surface.onpointerup=e=>{
   lastTap={t:e.timeStamp,x:e.clientX,y:e.clientY}
  }
  const d=drag;drag=null;cancelAnimationFrame(frame);frame=0
- if(!spinning){draw();return}
+ if(!spinning){
+  draw()
+  if(!cinema&&spinMode.value==='free'){
+   const {clientX:x,clientY:y,pointerType}=e
+   pickTimer=setTimeout(()=>pickCity(x,y,pointerType==='touch'),330)
+  }
+  return
+ }
  if(reduced()||e.timeStamp-d.t>105){settle();return}
  const scale=Math.max(1,Math.hypot(d.v,d.w)/.95),vx=d.v/scale,vy=d.w/scale,start=performance.now(),a=lon,b=lat
  function coast(now){
@@ -402,7 +455,7 @@ source.onchange=()=>{
 }
 retry.onclick=check;window.addEventListener('online',check)
 window.addEventListener('offline',()=>{networkHint='网络离线';preferB=true;renderVideos()})
-info.onclick=()=>{content.innerHTML='<h3>地球盲盒 · 收录说明</h3><p>各国首都按联合国 2025 年 F20 表整理，含分设首都职能和政府驻地，按城市归并，非实时政治名录。耶路撒冷及东耶路撒冷沿用一个地图入口，不表示对地位的判断。科特与科伦坡沿用联合统计区域。内容专题按片名关键词匹配，✦ 表示标题命中，可能存在误判。地理专题按城市坐标划分。专题共用同一份城市、片单和足迹记录。</p><p>全部地点均可抽取，缺片时提供搜索。只看 B 站时只抽有 B 站直链的地点。自动模式优先中文标题，标题语言不一定等于解说语言。全库共 '+filmCount+' 条视频（含单条收录），均跳转原站。新收录卡片展示原站标题节选。尚未逐条试看、评级或定时更新。</p><p>自动模式检测两站图标能否加载，并参考设备时区。中国大陆常用时区或 YouTube 未连通时优先 B 站。检测不代表每条视频都能播放。可手动覆盖。</p><p>星标只记录你确认去过的城市，保存在当前浏览器。甩动按中心点到候选城市的球面距离选取，可能跨国。伊斯坦布尔按欧洲区归类。</p><p>人口与新增城市坐标来自联合国经社部人口司《世界城镇化展望 2025》F21 表。按人口密度、规模和连片程度划分，人口取 2025 年年中估算，按未取整数据排序。范围可能跨行政区。中文地名含音译，原名见城市库及表格。</p><a target="_blank" rel="noopener" href="https://population.un.org/wup/downloads/?tab=Cities">查看联合国原始数据 ↗</a><p>地球贴图来自 NASA Blue Marble（2004 年 8 月）。滚轮或双指缩放，双击切换放大，点击倍率恢复。。</p>';modal.showModal()}
+info.onclick=()=>{content.innerHTML='<h3>地球盲盒 · 收录说明</h3><p>各国首都按联合国 2025 年 F20 表整理，含分设首都职能和政府驻地，按城市归并，非实时政治名录。耶路撒冷及东耶路撒冷沿用一个地图入口，不表示对地位的判断。科特与科伦坡沿用联合统计区域。专题按地点归类，地球极限为代表地点精选。自然区域使用代表坐标。专题共用同一份城市、片单和足迹记录。</p><p>全部地点均可抽取，缺片时提供搜索。只看 B 站时只抽有 B 站直链的地点。自动模式优先中文标题，标题语言不一定等于解说语言。全库共 '+filmCount+' 条视频（含单条收录），均跳转原站。新收录卡片展示原站标题节选。尚未逐条试看、评级或定时更新。</p><p>自动模式检测两站图标能否加载，并参考设备时区。中国大陆常用时区或 YouTube 未连通时优先 B 站。检测不代表每条视频都能播放。可手动覆盖。</p><p>星标只记录你确认去过的城市，保存在当前浏览器。甩动按中心点到候选城市的球面距离选取，可能跨国。伊斯坦布尔按欧洲区归类。</p><p>人口与新增城市坐标来自联合国经社部人口司《世界城镇化展望 2025》F21 表。按人口密度、规模和连片程度划分，人口取 2025 年年中估算，按未取整数据排序。范围可能跨行政区。中文地名含音译，原名见城市库及表格。</p><a target="_blank" rel="noopener" href="https://population.un.org/wup/downloads/?tab=Cities">查看联合国原始数据 ↗</a><p>地球贴图来自 NASA Blue Marble（2004 年 8 月）。滚轮或双指缩放，双击切换放大，点击倍率恢复。。</p>';modal.showModal()}
 refresh()
 if(!pool().length){scope.value='old';refresh()}
 const initial=pool()[0]??0
@@ -509,27 +562,26 @@ document.addEventListener('keydown',e=>{
 
 function routeTopic(){
  const key=location.hash.slice(1)
- if(Object.hasOwn(topicButtons,key))useGroup(key)
+ if(['all','videos','atlas'].includes(key)||Object.hasOwn(topicButtons,key))useGroup(key)
 }
 window.addEventListener('hashchange',routeTopic)
 routeTopic()
 
-const roadmap=[
- ['million','百万级城市',511],['capitals','各国首都及政府驻地',200],['heritage','世界历史名城',300],['beaches','海滨度假城市',200],['islands','世界知名海岛',200],
- [null,'高山与高原',150],[null,'世界特色小镇',300],[null,'自然奇观',200],[null,'沙漠与荒野',100],[null,'极地与冰雪',80],[null,'世界美食之都',200],[null,'宗教与文明',150],[null,'世界国家公园',200],[null,'世界文化遗产',500]
-]
 $('planBtn').onclick=()=>{
  const body=$('planBody');body.replaceChildren()
- for(const [key,title,target] of roadmap){
+ for(const [name,items] of series){
+ const head=body.insertRow().insertCell();head.colSpan=5;head.textContent=name;head.className='groupTitle'
+ for(const [key,title,target] of items){
  const list=key==='million'?members:key?[...topics[key].rows]:[]
  const tr=document.createElement('tr')
- tr.innerHTML='<td>'+title+'</td><td>'+(key==='capitals'?'约':'')+target+(target===500?'+':'')+'</td><td>'+list.length+'</td><td>'+list.filter(i=>inPool(i,key)).length+'</td><td>'+list.filter(ready).length+'</td>'
+ tr.innerHTML='<td>'+title+'</td><td>'+target+'</td><td>'+list.length+'</td><td>'+list.filter(i=>inPool(i,key)).length+'</td><td>'+list.filter(ready).length+'</td>'
  if(key){
  const b=document.createElement('button');b.textContent=title
  b.onclick=()=>{$('planBox').close();topicButtons[key].click()}
  tr.firstChild.replaceChildren(b)
  }
  body.append(tr)
+ }
  }
  $('planBox').showModal()
 }

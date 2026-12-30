@@ -14,7 +14,7 @@ const code = [
  const document={createElement:()=>({})},videos={replaceChildren(){this.links=[]},append(a){this.links.push(a)}}
  let id
  assert.equal(new Set([...topics.capitals.rows].flatMap(countryKeys)).size,195)
- for(const key of ['all','million','capitals','heritage','beaches','islands']){
+ for(const key of ['all',...series.flatMap(g=>g[1].map(row=>row[0]))]){
   collectionEl.value=key
   source.value='auto'
   const a=pool()
