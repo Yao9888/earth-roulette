@@ -1,0 +1,42 @@
+name: Publish EarthBox v26
+on:
+  push:
+    branches: ['release/v26-build']
+    paths: ['.github/workflows/publish-v26.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'Yao9888/earth-roulette'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TARGET: f5f8c39e63462edaddbef2577b1aae6da6e4fc1f
+    steps:
+      - name: Fetch the verified public main commit
+        run: |
+          git init source
+          git -C source fetch --depth=1 https://github.com/Yao9888/earth-roulette.git "$TARGET"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$TARGET"
+      - name: Test and build portable archive
+        working-directory: source
+        run: |
+          node coverage.cjs
+          node quality.cjs
+          node catalog-check.cjs
+          node knowledge-check.cjs
+          node smart-search-check.cjs
+          python3 portable.py
+          mv EarthBox.zip EarthBox-v26.zip
+          unzip -t EarthBox-v26.zip
+          python3 -c "from zipfile import ZipFile; s=ZipFile('EarthBox-v26.zip').read('EarthBox.html').decode(); assert s.count('data:image/jpeg;base64,') == 2 and 'const knowledgeRows=' in s and 'function smartSearchOptions(' in s; assert '<script src=' not in s"
+          sha256sum EarthBox-v26.zip
+      - name: Publish the versioned release
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v26 EarthBox-v26.zip --repo Yao9888/earth-roulette --target "$TARGET" --title "地球盲盒 V26 · 内容扩充、知识卡与智能搜索" --latest --notes '下载 EarthBox-v26.zip，解压后双击 EarthBox.html。升级前建议在旧版本导出足迹 JSON，打开新版后导入。四大板块扩充至977个地点，1892个不同视频编号（976个地点有直链）。全地点中文知识卡，哔哩哔哩与 YouTube 双平台智能搜索，每地点5–6个搜索关键词、主动点击才联网。保留4K/8K画质、旧地点和足迹功能。地图和知识卡可离线查看；视频与搜索需要联网。V21–V26 六次独立提交均保留。'
