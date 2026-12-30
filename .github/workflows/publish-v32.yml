@@ -1,0 +1,46 @@
+name: Publish EarthBox v32
+on:
+  push:
+    branches: ['release/v32-build']
+    paths: ['.github/workflows/publish-v32.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'Yao9888/earth-roulette'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TARGET: 8febd9464e43dd6f3494c14d27c3287749e6d6c5
+    steps:
+      - name: Fetch the verified public main commit
+        run: |
+          git init source
+          git -C source fetch --depth=1 https://github.com/Yao9888/earth-roulette.git "$TARGET"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$TARGET"
+      - name: Test and build portable archive
+        working-directory: source
+        run: |
+          node coverage.cjs
+          node quality.cjs
+          node catalog-check.cjs
+          node knowledge-check.cjs
+          node smart-search-check.cjs
+          node encyclopedia-check.cjs
+          node country-check.cjs
+          node quote-check.cjs
+          node proverb-check.cjs
+          python3 portable.py
+          mv EarthBox.zip EarthBox-v32.zip
+          unzip -t EarthBox-v32.zip
+          python3 -c "from zipfile import ZipFile; import hashlib; b=ZipFile('EarthBox-v32.zip').read('EarthBox.html'); s=b.decode(); assert hashlib.sha256(b).hexdigest()=='ea88a8eedebdaf495e3d7c6af0911630dbb4116cf44fa7cec3192e7cc646ab5e'; assert s.count('data:image/jpeg;base64,')==2 and 'const encyclopediaRows=' in s and 'const knowledgeRows=' in s and 'function smartSearchOptions(' in s and 'id=knowledgeScroll' in s and 'id=videoPane' in s and '历史名言' in s and 'id=globeStage' in s and 'id=layoutSplit1' not in s and s.count('Object.assign(countryQuoteRecords,')==3 and s.count('Object.assign(countryProverbData,')==10 and 'id=countryPageJump' in s; assert '<script src=' not in s"
+          sha256sum EarthBox-v32.zip
+      - name: Publish the versioned release
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v32 EarthBox-v32.zip --repo Yao9888/earth-roulette --target "$TARGET" --title "地球盲盒 V32 · 国家民间智慧与拖动翻页" --latest --notes '下载 EarthBox-v32.zip，解压双击 EarthBox.html。国家人文知识库第8类新增3987条民间智慧与价值表达（每地至少20条），保留1141条历史名言，原文、中文译意和可点击出处。含共享语言传统与公共价值文献，不冒充各国独有；部分译意为机器辅助。固定分页滑块，五种屏幕尺寸全量分页测试通过。升级前备份足迹JSON；视频及外部搜索需联网。'
