@@ -723,7 +723,7 @@ $('planBtn').onclick=()=>{
  if(!main||!stage||!bar||!reset||panes.some(x=>!x)||toggles.some(x=>!x))return;
  // New layout storage: old V28 user-defined globe widths are intentionally not migrated.
  // Only the location/video width split is adjustable, the globe independently fits its stage.
- const key='earth2.layoutRightColumns.v30',hideKey='earth2.layoutHidden',min=[220,220,235],props=['--layout-a','--layout-b','--layout-c'],media=matchMedia('(min-width:851px)');
+ const key='earth2.layoutRightColumns.v30',hideKey='earth2.layoutHidden',min=[220,220,235],props=['--layout-a','--layout-b','--layout-c'],media=matchMedia('(min-width:768px) and (min-height:600px),(min-width:768px) and (hover:hover),(min-width:1000px)');
  const classes=['layoutHideControl','layoutHideVideo'],names=['地点栏','视频栏'],defaults=[1.22,.95,1.02];
  const desktop=()=>media.matches&&!document.body.classList.contains('cinema');
  const widths=()=>panes.map(x=>x.getBoundingClientRect().width);
@@ -750,3 +750,29 @@ $('planBtn').onclick=()=>{
  reset.addEventListener('click',restore);if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(sync);[...panes,stage].forEach(p=>observer.observe(p))}else window.addEventListener('resize',sync);setHidden();
 })();
 
+
+
+// Reuse the actual random button, so its state, filtering and event handler
+// stay identical on both layouts. Desktop placement remains unchanged.
+;(()=>{
+ const media=matchMedia('(max-width:767px),(max-width:999px) and (max-height:599px) and (hover:none)'), mobile=$('mobileDraw'), bottom=$('controlBottom'), header=document.querySelector('header'), stage=$('globeStage');
+ if(!mobile||!bottom||!header||!stage)return;
+ function fit(){
+  if(media.matches)document.body.style.setProperty('--mobile-headroom',Math.ceil(header.getBoundingClientRect().height)+'px');
+ }
+ function place(){
+  const parent=media.matches?mobile:bottom;
+  if(go.parentElement!==parent)parent.append(go);
+  fit();
+ }
+ if(media.addEventListener)media.addEventListener('change',place);else media.addListener(place);
+ if(typeof ResizeObserver==='function')new ResizeObserver(fit).observe(header);else window.addEventListener('resize',fit);
+ go.addEventListener('click',()=>{
+  if(!media.matches||document.body.classList.contains('cinema'))return;
+  // If the user scrolled while exploring, reveal the whole draw stage
+  // synchronously before the existing click handler begins the rotation.
+  const r=stage.getBoundingClientRect(), b=mobile.getBoundingClientRect();
+  if(b.top<0||r.bottom>window.innerHeight)mobile.scrollIntoView({block:'start',behavior:'instant'});
+ },true);
+ place();
+})();
