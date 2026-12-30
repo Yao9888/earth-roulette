@@ -446,8 +446,9 @@ function renderKnowledge(i){
  const card=knowledgeById.get(places[i][1])
  $('knowledgeCard').hidden=!card
  if(!card)return
- $('knowledgeIntro').textContent=card.intro
- $('knowledgeHint').textContent='中文概览 · '+card.sources.length+' 项资料来源'
+ const wiki=encyclopediaById.get(card.id)
+ $('knowledgeIntro').textContent=wiki?.summary||card.intro
+ $('knowledgeHint').textContent=(wiki?.source?'百科速读':'权威资料速读')+' · '+(new Set([...card.sources.map(s=>s[1]),...(wiki?.sources||[]).map(s=>s[1]),...(wiki?.source?[wiki.source.url]:[])]).size)+' 项资料来源'
  if($('knowledgeDialog').open)renderKnowledgeDialog(i)
 }
 function renderKnowledgeDialog(i){
@@ -455,6 +456,14 @@ function renderKnowledgeDialog(i){
  if(!card)return
  $('knowledgeTitle').textContent=places[i][0]+' · 知识卡'
  $('knowledgeFull').textContent=card.intro
+ const wiki=encyclopediaById.get(card.id)
+ $('encyclopediaSection').hidden=!wiki
+ $('encyclopediaHeading').textContent=wiki?.source?'百科速读 · '+(wiki.source.lang==='zh'?'中文维基百科':'维基百科中文整理'):'权威资料速读'
+ $('encyclopediaSummary').textContent=wiki?.summary||''
+ $('encyclopediaScope').textContent=wiki?.source?.scope||''
+ $('encyclopediaScope').hidden=!wiki?.source?.scope
+ $('encyclopediaFacts').replaceChildren()
+ for(const [label,line] of wiki?.facts||[]){const h=document.createElement('h5'),p=document.createElement('p');h.textContent=label;p.textContent=line;$('encyclopediaFacts').append(h,p)}
  $('knowledgeObserve').textContent=card.observation
  const dl=$('knowledgeFacts')
  dl.replaceChildren()
@@ -464,14 +473,15 @@ function renderKnowledgeDialog(i){
  }
  const links=$('knowledgeLinks')
  links.replaceChildren()
- for(const [index,[name,url]] of card.sources.entries()){
+ const sources=[...(wiki?.source?[["维基百科 · "+wiki.source.title+"（核对版本）",wiki.source.url],["维基百科内容许可 · CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"]]:[]),...(wiki?.sources||[]),...card.sources]
+ for(const [index,[name,url]] of Array.from(new Map(sources.map(s=>[s[1],s])).values()).entries()){
   if(!url.startsWith('https://'))continue
   const a=document.createElement('a')
   a.href=url;a.target='_blank';a.rel='noopener noreferrer'
   a.textContent=(index+1)+'. '+name
   a.title=url;links.append(a)
  }
- $('knowledgeNote').textContent='资料整理日期：'+card.checked+'。'+card.statNote+' 联合国地理名称及统计分类不代表对主权地位的判断。'
+ $('knowledgeNote').textContent='资料整理日期：'+card.checked+'。'+card.statNote+' '+(wiki?.source?'百科内容为'+wiki.method+'，依据页面指定版本，CC BY-SA 4.0；统计以独立官方来源为准。':'未确认独立维基百科词条，采用其他可核实来源。')+' 联合国地理名称及统计分类不代表对主权地位的判断。'
 }
 $('knowledgeOpen').onclick=()=>{renderKnowledgeDialog(id);$('knowledgeDialog').showModal();$('knowledgeScroll').scrollTop=0}
 // Smart search is entirely client-side: no background fetch, retries, scraping, or platform API.

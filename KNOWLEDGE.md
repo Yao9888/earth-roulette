@@ -6,3 +6,5 @@
 - 地名补充参考 GeoNames cities15000 数据及一级行政区表（CC BY；见 https://www.geonames.org/export/），采用名称/别名及距离交叉匹配；不确定行政区不填写。距离按地图代表点大圆距离计算，不是交通路线。纬度带不是实际气候分类。
 - 自然地理、历史文化和村镇特色优先核对 UNESCO、官方政府/博物馆/旅游局；其他地图来源仅作为坐标参考。各条中文概览为事实改写，不以视频标题当作地理事实。
 - 维护新增地点：同步添加知识卡与至少一个可信来源，保留统计日期、口径及地区显示，使用 `node knowledge-check.cjs`、`node coverage.cjs`、`node catalog-check.cjs`、`node quality.cjs`。便携包 `python3 portable.py` 包含知识卡和双分辨率贴图。
+
+V27 的百科层独立保存于 `encyclopedia.js`，保持原 `knowledge.js` 的权威统计和智能搜索使用的数据不变。新增地点必须同时增加对应百科记录；具体编辑规范、引用许可和覆盖统计见 [ENCYCLOPEDIA.md](ENCYCLOPEDIA.md)。
