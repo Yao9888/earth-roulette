@@ -723,3 +723,32 @@ for(const [cn,en,country,films] of [
  if(!row)throw Error('城市补片地点未找到：'+cn)
  for(const film of films)if(!row.slice(5).some(f=>f[0]===film[0]))row.push(film)
 }
+
+// V17 专题补片。2026-12-30 依据原站标题与地点匹配，保留共用地点。
+for(const [cn,en,country,films] of [
+["槟城岛","Penang Island","马来西亚",[["BV1Muufz9EXf","一个人独旅一场南洋旧梦✨ 马来西亚槟城VLOG 是东南亚美食天堂，也是娘惹之乡，是中国以外保留最多中华文化的地方之一，也有殖民时期留下的历史痕迹✨","海岛旅行"],["EXKxYYUgKN0","必游！槟城怀旧旅行路线 ! Pulau Tikus 老鼠岛／古朴雅致曼谷巷／百年瑞江老茶室／道地街边美食／缅甸泰国佛寺／Penang Hidden Germ Pulau Tikus","海岛旅行"]]],
+["冲绳本岛","Okinawa Island","日本",[["BV1e4hCzkEBA","Okinawa vlog/冲绳6天6晚/吃喝玩乐住行/购物大攻略","海岛旅行"],["hD2Ty6SL7wQ","[Okinawa Vlog] A Nostalgic 3-Day Island Journey: North to South | Japan Travel","海岛旅行"]]],
+["米克诺斯岛","Mykonos","希腊",[["po2T3OX5WfE","MYKONOS ISLAND (Greece) | Highlights: capital, beach clubs, kite surf ＆ sunsets","海岛旅行"],["NqP81lQrkhc","MYKONOS Walking Tour 🇬🇷 │ The Most Iconic Island Walk in All of Greece! 4K","海岛旅行"]]],
+["克里特岛","Crete","希腊",[["BV1MaSmB6ECx","希腊街头美食 🇬🇷 克里特岛海鲜天堂 + 乡村烤猪肉 + 有着 101 年历史的布加察","海岛旅行"],["wDeFpDEqmVo","希臘Greece【EP6】克里特島Kriti 巴洛斯藍色潟湖 粉紅沙灘 威尼斯舊港 自駕遊VLOG | Andy店長","海岛旅行"]]],
+["塔斯马尼亚岛","Tasmania","澳大利亚",[["BV1er421J724","当我来到塔斯马尼亚，这个世界的尽头...|4K旅行VLOG","海岛旅行"],["IkD-gPYj8l0","7天自驾攻略 | 请把塔斯马尼亚列入你的人生清单 #tasmania  #travel  #roadtrip","海岛旅行"]]],
+["毛伊岛","Maui","美国",[["5MwnZJ33AbU","银河火山云海日出一次看够｜毛伊岛必来地 Maui Island｜Haleakalā哈雷阿卡拉｜夏威夷漫游记EP1｜美国国家公园漫游 EP12","海岛旅行"],["R5BOygd-23s","【七天自驾夏威夷  2天环游毛伊岛】Hawaii Maui｜2天自驾环游攻略","海岛旅行"]]],
+["马埃岛","Mahe Island","塞舌尔",[["P6ddTLBO_iE","Seychelles - Is Mahe Island really worth it? Our honest Expierence - Travel VLOG","海岛旅行"],["Q9Y_U0B8EY4","The Seychelles Island Mahé - Island Tour ＆ Travel Tips","海岛旅行"]]],
+["大峡谷国家公园","Grand Canyon National Park","美国",[["BV1yN2JBCExF","大峡谷国家公园｜一天徒步30+公里，走遍南缘经典观景点🏜️｜大峡谷日记之一","自然实地"],["1Ns0ZdoEsPY","【2021公路旅行VLOG06】大峡谷 国家公园 | 美西自驾游 必到之处 | Grand Canyon National Park | West Coast Road Trip 2021","自然实地"]]],
+["黄石国家公园","Yellowstone National Park","美国",[["BV1SKDTBFExk","美西环线：火山口上的自然天堂，你一定要来一次的黄石国家公园！","自然实地"],["loKfByTkjVg","【Anna阿姨 Vlog#81】云旅游-七天六夜大提顿-黄石国家公园（下）| 美国中产的典型度假方式 | 旅游花费 | 大自然面前人人平等","自然实地"]]],
+["撒哈拉·梅尔祖卡","Merzouga","摩洛哥",[["Oej5yh9FP5o","到达摩洛哥的撒哈拉小镇梅尔祖卡，开启两天一夜的沙漠帐篷之旅！【痒痒看世界】 #撒哈拉沙漠","自然实地"],["pNYlpWSUUhg","坐10个小时的大巴，抵达撒哈拉沙漠之门——梅尔祖卡开始摩洛哥南部的旅行了！小毛环球旅行 撒哈拉沙漠 撒哈拉沙漠日出 摩洛哥 梅尔祖卡","自然实地"]]],
+["阿塔卡马沙漠","Atacama Desert","智利",[["BV15C4y1V75W","探索世界上最干旱的沙漠，如火星般荒凉，智利阿塔卡马沙漠","自然实地"],["OiCp1x7uH8g","My First Day in the Atacama Desert 🇨🇱 | 阿塔卡玛沙漠第一天 | Chinese Vlog","自然实地"]]],
+["朗伊尔城","Longyearbyen","挪威",[["BV1HvCsBmEM2","极夜前一周的北极是什么样子？徒步朗伊尔城 ｜ 在斯瓦尔巴群岛寻找2025年最后一缕阳光","自然实地"],["Vy6OO2et9C4","我們到了北極！飛向世界上最北的神祕小鎮｜Longyearbyen 朗伊爾城","自然实地"]]],
+["新奥勒松","Ny Alesund","挪威",[["QADq2XdEIIE","We Traveled to the Northernmost Town on Earth: Ny-Ålesund in Svalbard (4K)","自然实地"],["8n5GnHrENOo","Ny Alesund - The Northern Most Town in the World (Svalbard Arctic Day Trip with Better Moments)","自然实地"]]],
+["贝加尔湖","Lake Baikal","俄罗斯",[["BV19i7MzrEjA","贝加尔湖大旅行：奥尔洪、库日尔、伊尔库茨克","自然实地"],["74NRZMgU4v8","First Time in Russia 2025🇷🇺 I Didn't Expect to Find THIS! 😱 【中英】独行贝加尔3天...我发现了湖边宝藏小镇!😱阳光沙滩美如南…","自然实地"]]],
+["洱海","Erhai Lake","中国",[["BV1tM411s7DR","〖大理 Travel Vlog 五天四晚〗 在洱海被治愈","自然实地"],["80tzduZM1pg","旅行Vlog｜云南之旅 大理古城 洱海 Trip to Erhai Lake, Dali, Yunnan","自然实地"]]],
+["伊瓜苏瀑布","Iguazu Falls","阿根廷／巴西",[["BV1k94y1W725","这就是「伊瓜苏瀑布」！从阿根廷到巴西全记录。｜阿根廷伊瓜苏瀑布｜巴西伊瓜苏瀑布｜一眼望三国","自然实地"],["cLkGgdy8dXI","终于，我和他来到了王家卫电影中的伊瓜苏瀑布｜南美vlog|Finally, We arrived at the Iguazu Falls","自然实地"]]],
+["尼亚加拉瀑布","Niagara Falls","加拿大／美国",[["BV1Zg411Z7tS","Niagara Falls，尼亚加拉瀑布地区，一日游，小镇，white water walk，大瀑布，journey behind the fall ，fury","自然实地"],["cAWNBvO3eno","久违的出游Vlog|尼亚加拉大瀑布两日游|住到酒店的宝藏房间|瀑布小众景点|Niagara Falls Vlog","自然实地"]]],
+["富士山","Mount Fuji","日本",[["BV1Y84y177X1","日本留学vlog｜一个人去了富士山｜跟我一起打卡河口湖＆下吉田｜边走边拍照","自然实地"],["BV1NZBXYbEYD","四点起床看紫色富士山，日本一个人旅行Vlog富士山、山中湖、河口湖","自然实地"]]],
+["亚马孙·马瑙斯","Amazon Rainforest Manaus","巴西",[["GxClcTOQxWk","巴西｜探秘亚马逊丛林中的“孤岛”首府马瑙斯，与粉红河豚亲密接触！｜ Brazil Visit Manaus, the lonley city in Amazon","自然实地"]]],
+["丹翠雨林","Daintree Rainforest","澳大利亚",[["fSUwfYLHR_w","DAINTREE RAINFOREST VLOG | Mossman Gorge, Crocodile Tour and Cape Tribulation |","自然实地"]]],
+["死亡谷","Death Valley","美国",[["BV1ou411i7Y6","〖死亡谷恶水盆地〗Death Valley National Park Badwater Basin｜美国最低，最干旱，最热的地方","自然实地"],["VCdWbrHaEfg","死亡谷 探寻“行走的石头”","自然实地"]]]
+]){
+ const row=places.find(p=>p[0]===cn&&p[1]===en&&p[2]===country)
+ if(!row)throw Error('专题补片地点未找到：'+cn)
+ for(const film of films)if(!row.slice(5).some(f=>f[0]===film[0]))row.push(film)
+}
