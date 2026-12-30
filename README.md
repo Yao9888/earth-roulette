@@ -12,9 +12,17 @@ Spin an interactive globe, pick a random destination and explore it through trav
 2. 随机抽取地点，点开片单里的视频。也可以从城市库直接查看感兴趣的地方。
 3. 标记到访足迹。换设备之前先导出个人记录，网页工具包本身不包含足迹。
 
+## 放大地球
+
+在地球上滚动鼠标滚轮，或用两根手指捏合。单指拖动仍可旋转。双击或双点切换 2 倍与原始大小，也可以点 − / + 微调。点击倍率只恢复大小，“回到目的地”同时居中所选城市。
+
+默认加载 4K 贴图。首次放大时，支持 8192 像素纹理、没有报告低内存且未开启省流量的 WebGL 设备会尝试加载 8K。倍率旁显示当前贴图规格。放大上限随屏幕尺寸和像素密度变化，最高 4 倍。旋转时降低画布分辨率，停稳后恢复。便携版仅嵌入 4K。此功能适合观察区域地形，无法解析街道。
+
+两档贴图均由 [NASA Earth Observatory · Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/) 的 [2004 年 8 月地形和海底地貌图](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/august/world.topo.bathy.200408.3x21600x10800.jpg) 缩小、压缩而成。原图 21600 × 10800，非实时影像。仓库不包含视频封面。
+
 ## 当前数据
 
-第 11 版收录 **722 个地点、1,075 个不同的视频编号**。选择「全部地点」可抽取全部 722 个地点，其中 439 个有视频直链。仅有搜索入口的地点不计入直链数。专题间有重叠。
+第 13 版收录 **722 个地点、1,075 个不同的视频编号**。选择「全部地点」可抽取全部 722 个地点，其中 439 个有视频直链。仅有搜索入口的地点不计入直链数。专题间有重叠。
 
 | 主题 | 可抽 | 有直链 | 仅搜索 | 只看 B 站 |
 |---|---:|---:|---:|---:|
@@ -38,7 +46,7 @@ python3 -m http.server 8000
 | 文件 | 修改位置 |
 | --- | --- |
 | index.html | 页面布局、样式、筛选控件和弹窗 |
-| globe.js、earth.jpg | 地球渲染与表面贴图 |
+| globe.js、earth.jpg、earth-8k.jpg | 地球渲染与表面贴图 |
 | data.js | 地点、坐标、视频编号、主题成员和 ready 函数 |
 | app.js | 抽取、地理筛选、足迹、片单与计划面板 |
 | portable.py | 便携版打包脚本，仅嵌入地球贴图 |

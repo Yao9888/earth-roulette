@@ -10,14 +10,57 @@ for(let i=0;i<1100;i++){s.fillStyle='rgba(187,223,255,'+Math.random()*.65+')';le
 let data,lon=120,lat=27,id=0,frame,drag,bag=[]
 let cinema=false,loaded=false,spinning=false
 const dotList=places.map(()=>dots.appendChild(document.createElement('i')))
-img.onload=()=>{const c=document.createElement('canvas');c.width=2048;c.height=1024;const g=c.getContext('2d');g.drawImage(img,0,0,2048,1024);if(gpu)gpu.load(c);else data=g.getImageData(0,0,2048,1024).data;loaded=true;draw()}
+let zoom=1, textureWidth=4096, hdRequested=false, zoomTarget=1, zoomFrame=0
+const lowMemory=navigator.deviceMemory && navigator.deviceMemory<=4
+const canHD=()=>gpu&&gpu.limit>=8192&&!lowMemory&&!navigator.connection?.saveData&&!img.src.startsWith('data:')
+const pixelRatio=()=>Math.min(devicePixelRatio||1,gpu?2:1.5)
+const diameter=()=>Math.max(1,surface.clientWidth)
+// At the equator a full globe spans textureWidth / PI source pixels.
+const zoomLimit=()=>Math.max(1,Math.min(4,Math.floor(textureWidth*10/(Math.PI*diameter()*Math.min(1.5,pixelRatio())))/10))
+const bounded=z=>Math.min(zoomLimit(),Math.max(1,z))
+function requestHD(){
+ if(hdRequested||!canHD())return
+ hdRequested=true
+ const hd=new Image()
+ hd.onload=()=>{
+  if(hd.naturalWidth===8192&&gpu.load(hd,true)){
+   textureWidth=8192
+   draw()
+  }
+ }
+ hd.onerror=()=>{hdRequested=false;zoomUI()}
+ hd.src='earth-8k.jpg'
+}
+function zoomUI(){
+ $('zoomValue').textContent=zoom.toFixed(1)+'×'
+ $('zoomValue').title='恢复原始大小 · '+textureWidth+' px'
+ $('zoomOut').disabled=zoom<=1
+ $('zoomIn').disabled=zoom>=zoomLimit()&&(!canHD()||hdRequested)
+ $('quality').textContent=textureWidth/1024+'K'
+}
+img.onload=()=>{
+ const width=gpu?Math.min(gpu.limit,4096):4096
+ textureWidth=width
+ let src=img
+ if(!gpu||width!==img.naturalWidth){
+  const c=document.createElement('canvas');c.width=width;c.height=width/2
+  const g=c.getContext('2d');g.drawImage(img,0,0,width,width/2)
+  if(!gpu)data=g.getImageData(0,0,width,width/2).data
+  src=c
+ }
+ if(gpu&&!gpu.load(src))return
+ loaded=true;draw()
+}
 img.src='earth.jpg'
 function draw(moving=false){
  if(!loaded)return
- const n=cinema&&!moving?(gpu?960:480):gpu?(moving?480:800):(moving?184:640)
+ zoom=bounded(zoom)
+ const native=Math.round(diameter()*pixelRatio())
+ const n=Math.min(native,gpu?(moving?800:1920):(moving?260:960))
+ if(!moving&&!cinema)zoomUI()
  if(surface.width!==n)surface.width=surface.height=n
  const u=sin(lat*rad),v=cos(lat*rad)
- if(gpu)gpu.draw(lon,u,v)
+ if(gpu)gpu.draw(lon,u,v,zoom)
  else cpu(n)
  places.forEach((p,i)=>{
  if(cinema&&!has(i))return
@@ -25,19 +68,22 @@ function draw(moving=false){
  if(moving&&i!==id&&!has(i)){if(!dotList[i].hidden)dotList[i].hidden=true;return}
  const el=i===id&&!spinning&&!cinema?pin:dotList[i],t=p[3]*rad,l=(p[4]-lon)*rad
  if(el===pin)dotList[i].hidden=true
- el.hidden=sin(t)*u+cos(t)*cos(l)*v<.1
- if(!el.hidden){el.style.left=50+50*cos(t)*sin(l)+'%';el.style.top=50-50*(sin(t)*v-cos(t)*cos(l)*u)+'%'}
+ const px=zoom*cos(t)*sin(l),py=zoom*(sin(t)*v-cos(t)*cos(l)*u)
+ el.hidden=sin(t)*u+cos(t)*cos(l)*v<.1||px*px+py*py>1
+ if(!el.hidden){el.style.left=50+50*px+'%';el.style.top=50-50*py+'%'}
  })
  pin.hidden=spinning||pin.hidden;aim.hidden=!spinning||spinMode.value!=='pick'
 }
 function cpu(n){
  let out=ctx.createImageData(n,n),a=out.data,b=lat*rad,u=sin(b),v=cos(b),r=n/2
  for(let j=0;j<n;j++){
- let y=(r-j-.5)/r,w=1-y*y
+ let y=(r-j-.5)/(r*zoom),w=1-y*y
  for(let i=0;i<n;i++){
- let x=(i+.5-r)/r,z2=w-x*x;if(z2<0)continue
- let z=Math.sqrt(z2),xx=(Math.floor(1024+lon*2048/360+Math.atan2(x,z*v-y*u)*1024/Math.PI)&2047),yy=Math.min(1023,Math.max(0,Math.floor(512-Math.asin(y*v+z*u)*1024/Math.PI)))
- let p=(yy*2048+xx)*4,k=(j*n+i)*4,f=Math.max(.14,.48+.65*z-.55*x+.36*y),h=(1-z)**4
+ let x=(i+.5-r)/(r*zoom),z2=w-x*x;if(z2<0)continue
+ const z=Math.sqrt(z2),tw=textureWidth
+ const xx=Math.floor(tw*(.5+lon/360+Math.atan2(x,z*v-y*u)/(2*Math.PI)))&(tw-1)
+ const yy=Math.min(tw/2-1,Math.max(0,Math.floor(tw*(.25-Math.asin(Math.max(-1,Math.min(1,y*v+z*u)))/(2*Math.PI)))))
+ let p=(yy*tw+xx)*4,k=(j*n+i)*4,f=Math.max(.14,.48+.65*z-.55*x+.36*y),h=(1-z)**4
  a[k]=data[p]*f+70*h;a[k+1]=data[p+1]*f+157*h+8*z;a[k+2]=data[p+2]*f+240*h+25*z;a[k+3]=255
  }}
  ctx.putImageData(out,0,0)
@@ -89,7 +135,7 @@ function countries(){
 }
 countries()
 const pool=()=>ids.filter(i=>eligible(i)&&(!$('nations').value||countryKeys(i).includes($('nations').value))&&(!areas.value||regions[i]===areas.value)&&matches(i,scope.value))
-const hint=()=>spinMode.value==='pick'?'拖动后松手，停稳自动选取中心最近的城市':'自由旋转 · 不会更换当前城市'
+const hint=()=> (matchMedia('(pointer:coarse)').matches?'双指缩放':'滚轮缩放')+' · 双击切换 · '+(spinMode.value==='pick'?'拖动停稳后就近选城':'自由旋转')
 function refresh(){
  applyGroup();const n=pool().length
  bag=[];go.disabled=!n;go.lastChild.textContent=n?'随机下一站 · '+n+' 个可选':'暂无匹配城市'
@@ -140,7 +186,7 @@ $('collectionList').onchange=group.onchange=query.oninput=manage
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 function stop(){cancelAnimationFrame(frame);frame=0;drag=null;spinning=false}
 function fly(){
- stop()
+ stop();cancelZoom()
  const a=lon,b=lat,dx=((places[id][4]-a)%360+540)%360-180,dy=places[id][3]-b,start=performance.now()
  function step(now){
  const t=reduced()?1:Math.max(0,Math.min(1,(now-start)/520)),p=t*t*(3-2*t)
@@ -161,14 +207,81 @@ function settle(){
  const [i,km]=nearest(pool(),lat,lon)
  bag=[];show(i);statusText.textContent='最近的匹配城市 · '+places[i][0]+'　距落点约 '+km.toLocaleString()+' 公里'
 }
+// Keep the geographic point under the cursor fixed during zoom.
+function focusPoint(x,y){
+ const r=surface.getBoundingClientRect()
+ const a=2*(x-r.left)/r.width-1,b=1-2*(y-r.top)/r.height
+ return a*a+b*b<.99?[a,b]:[0,0]
+}
+function zoomAt(next,[a,b]){
+ next=bounded(next)
+ if(next===zoom)return
+ if(next>1){
+  const x=a/zoom,y=b/zoom,z=Math.sqrt(Math.max(0,1-x*x-y*y))
+  const phi=lat*rad,lambda=Math.atan2(x,z*cos(phi)-y*sin(phi))
+  const dx=a/next,dy=b/next,dz=Math.sqrt(Math.max(0,1-dx*dx-dy*dy))
+  const sine=(y*cos(phi)+z*sin(phi))/Math.hypot(dy,dz)
+  const newLat=clamp((Math.asin(Math.min(1,Math.max(-1,sine)))-Math.atan2(dy,dz))/rad)
+  lon+=(lambda-Math.atan2(dx,dz*cos(newLat*rad)-dy*sin(newLat*rad)))/rad
+  lat=newLat
+ }
+ zoom=next
+}
+function cancelZoom(){
+ cancelAnimationFrame(zoomFrame);zoomFrame=0;zoomTarget=zoom
+}
+function animateZoom(value,point=[0,0]){
+ if(!loaded||pointers.size)return
+ if(value>1)requestHD()
+ stop();cancelZoom()
+ zoomTarget=bounded(value)
+ const from=zoom,start=performance.now()
+ function tick(now){
+  const t=reduced()?1:Math.min(1,Math.max(0,(now-start)/180))
+  zoomAt(t===1?zoomTarget:from+(zoomTarget-from)*(1-(1-t)**3),point)
+  draw(t<1)
+  zoomFrame=t<1?requestAnimationFrame(tick):0
+ }
+ zoomFrame=requestAnimationFrame(tick)
+}
+$('zoomIn').onclick=()=>animateZoom(zoomTarget*1.3)
+$('zoomOut').onclick=()=>animateZoom(zoomTarget/1.3)
+$('zoomValue').onclick=()=>animateZoom(1)
+surface.addEventListener('wheel',e=>{
+ if(!e.deltaY||pointers.size)return
+ e.preventDefault()
+ const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?diameter():1)
+ animateZoom(zoomTarget*Math.exp(-Math.min(160,Math.max(-160,delta))*.0025),focusPoint(e.clientX,e.clientY))
+},{passive:false})
+surface.ondblclick=e=>{if(!e.sourceCapabilities?.firesTouchEvents)animateZoom(zoom>1.01?1:2,focusPoint(e.clientX,e.clientY))}
+const pointers=new Map()
+let pinch=null,lastTap=null
+function pair(){
+ const [a,b]=pointers.values()
+ return {distance:Math.max(2,Math.hypot(a.x-b.x,a.y-b.y)),point:focusPoint((a.x+b.x)/2,(a.y+b.y)/2)}
+}
 surface.onpointerdown=e=>{
- if(!e.isPrimary||e.button!==0)return
- stop();surface.setPointerCapture(e.pointerId)
- drag={x:e.clientX,y:e.clientY,t:e.timeStamp,v:0,w:0,k:130/surface.clientWidth}
+ if(e.button!==0||pointers.size>=2)return
+ stop();cancelZoom();surface.setPointerCapture(e.pointerId)
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(pointers.size===2){
+  lastTap=null;pinch={...pair(),zoom};requestHD();return
+ }
+ drag={x:e.clientX,y:e.clientY,t:e.timeStamp,v:0,w:0,k:130/(diameter()*zoom)}
  draw()
 }
 surface.onpointermove=e=>{
- if(!drag||!e.isPrimary)return
+ if(!pointers.has(e.pointerId))return
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(pinch){
+  if(pointers.size===2){
+   zoomAt(pinch.zoom*pair().distance/pinch.distance,pinch.point)
+   zoomTarget=zoom
+   if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw(true)})
+  }
+  return
+ }
+ if(!drag)return
  let d=drag,dx=(d.x-e.clientX)*d.k,dy=(e.clientY-d.y)*d.k,dt=Math.max(5,e.timeStamp-d.t)
  if(!spinning&&Math.hypot(dx,dy)<.65)return
  spinning=true;lon+=dx;lat=clamp(lat+dy)
@@ -176,7 +289,18 @@ surface.onpointermove=e=>{
  if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw(true)})
 }
 surface.onpointerup=e=>{
- if(!drag||!e.isPrimary)return
+ if(!pointers.delete(e.pointerId))return
+ if(pinch){
+  if(!pointers.size){pinch=null;stop();draw()}
+  return
+ }
+ if(!drag)return
+ if(!spinning&&e.pointerType==='touch'){
+  if(lastTap&&e.timeStamp-lastTap.t<320&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<26){
+   e.preventDefault();lastTap=null;animateZoom(zoom>1.01?1:2,focusPoint(e.clientX,e.clientY));return
+  }
+  lastTap={t:e.timeStamp,x:e.clientX,y:e.clientY}
+ }
  const d=drag;drag=null;cancelAnimationFrame(frame);frame=0
  if(!spinning){draw();return}
  if(reduced()||e.timeStamp-d.t>105){settle();return}
@@ -188,8 +312,12 @@ surface.onpointerup=e=>{
  draw(true);frame=requestAnimationFrame(coast)}
  frame=requestAnimationFrame(coast)
 }
-surface.onlostpointercapture=()=>{if(drag){stop();draw()}}
-reset.onclick=fly
+surface.onpointercancel=surface.onlostpointercapture=e=>{
+ if(!pointers.delete(e.pointerId))return
+ pointers.clear();pinch=null;lastTap=null;stop();draw()
+}
+new ResizeObserver(()=>{cancelZoom();zoomTarget=zoom=bounded(zoom);draw()}).observe(surface)
+reset.onclick=()=>{cancelZoom();zoom=zoomTarget=1;fly()}
 function next(){
  const candidates=pool()
  if(!candidates.length)return
@@ -274,7 +402,7 @@ source.onchange=()=>{
 }
 retry.onclick=check;window.addEventListener('online',check)
 window.addEventListener('offline',()=>{networkHint='网络离线';preferB=true;renderVideos()})
-info.onclick=()=>{content.innerHTML='<h3>地球盲盒 · 收录说明</h3><p>各国首都按联合国 2025 年 F20 表整理，含分设首都职能和政府驻地，按城市归并，非实时政治名录。耶路撒冷及东耶路撒冷沿用一个地图入口，不表示对地位的判断。科特与科伦坡沿用联合统计区域。内容专题按片名关键词匹配，✦ 表示标题命中，可能存在误判。地理专题按城市坐标划分。专题共用同一份城市、片单和足迹记录。</p><p>全部地点均可抽取，缺片时提供搜索。只看 B 站时只抽有 B 站直链的地点。自动模式优先中文标题，标题语言不一定等于解说语言。全库共 '+filmCount+' 条视频（含单条收录），均跳转原站。新收录卡片展示原站标题节选。尚未逐条试看、评级或定时更新。</p><p>自动模式检测两站图标能否加载，并参考设备时区。中国大陆常用时区或 YouTube 未连通时优先 B 站。检测不代表每条视频都能播放。可手动覆盖。</p><p>星标只记录你确认去过的城市，保存在当前浏览器。甩动按中心点到候选城市的球面距离选取，可能跨国。伊斯坦布尔按欧洲区归类。</p><p>人口与新增城市坐标来自联合国经社部人口司《世界城镇化展望 2025》F21 表。按人口密度、规模和连片程度划分，人口取 2025 年年中估算，按未取整数据排序。范围可能跨行政区。中文地名含音译，原名见城市库及表格。</p><a target="_blank" rel="noopener" href="https://population.un.org/wup/downloads/?tab=Cities">查看联合国原始数据 ↗</a><p>地球纹理来自 three-globe 示例。</p>';modal.showModal()}
+info.onclick=()=>{content.innerHTML='<h3>地球盲盒 · 收录说明</h3><p>各国首都按联合国 2025 年 F20 表整理，含分设首都职能和政府驻地，按城市归并，非实时政治名录。耶路撒冷及东耶路撒冷沿用一个地图入口，不表示对地位的判断。科特与科伦坡沿用联合统计区域。内容专题按片名关键词匹配，✦ 表示标题命中，可能存在误判。地理专题按城市坐标划分。专题共用同一份城市、片单和足迹记录。</p><p>全部地点均可抽取，缺片时提供搜索。只看 B 站时只抽有 B 站直链的地点。自动模式优先中文标题，标题语言不一定等于解说语言。全库共 '+filmCount+' 条视频（含单条收录），均跳转原站。新收录卡片展示原站标题节选。尚未逐条试看、评级或定时更新。</p><p>自动模式检测两站图标能否加载，并参考设备时区。中国大陆常用时区或 YouTube 未连通时优先 B 站。检测不代表每条视频都能播放。可手动覆盖。</p><p>星标只记录你确认去过的城市，保存在当前浏览器。甩动按中心点到候选城市的球面距离选取，可能跨国。伊斯坦布尔按欧洲区归类。</p><p>人口与新增城市坐标来自联合国经社部人口司《世界城镇化展望 2025》F21 表。按人口密度、规模和连片程度划分，人口取 2025 年年中估算，按未取整数据排序。范围可能跨行政区。中文地名含音译，原名见城市库及表格。</p><a target="_blank" rel="noopener" href="https://population.un.org/wup/downloads/?tab=Cities">查看联合国原始数据 ↗</a><p>地球贴图来自 NASA Blue Marble（2004 年 8 月）。滚轮或双指缩放，双击切换放大，点击倍率恢复。。</p>';modal.showModal()}
 refresh()
 if(!pool().length){scope.value='old';refresh()}
 const initial=pool()[0]??0
@@ -335,7 +463,7 @@ function controls(){
 function wallpaper(t){
  if(!cinema||paused||document.hidden)return
  if(!previous)previous=t
- if(drag||frame||spinning)previous=t
+ if(drag||frame||spinning||pinch||zoomFrame)previous=t
  else if(t-previous>=(gpu?40:105)){
   lon=(lon+Math.min(150,t-previous)*Number($('pace').value)/1000)%360
   previous=t;draw()
@@ -351,11 +479,11 @@ function leave(){
  if(!cinema)return
  stop();cinema=false;clearTimeout(hideTimer);loop()
  document.body.classList.remove('cinema','sleep')
- ;[lon,lat]=origin
+ cancelZoom();[lon,lat,zoom]=origin;zoomTarget=zoom
  draw();$('movie').focus({preventScroll:true})
 }
 $('movie').onclick=async()=>{
- stop();origin=[lon,lat];cinema=true;paused=false
+ stop();cancelZoom();origin=[lon,lat,zoom];zoom=zoomTarget=1;cinema=true;paused=false
  document.body.classList.add('cinema')
  lat=Math.max(-45,Math.min(45,lat))
  try{document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch{}
