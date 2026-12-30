@@ -199,6 +199,9 @@ body.cinema #layoutVisibility{display:none}
 .country-block{border:1px solid #364e65;padding:12px 14px;border-radius:10px;background:#132b3e;text-align:left;min-width:0}
 .country-block h4{font-size:15px;margin:0 0 6px;color:#a0eede;line-height:1.4}
 .country-block p{font-size:15px;line-height:1.75;white-space:pre-line;overflow-wrap:anywhere;margin:5px 0;color:#e1edf7}
+.country-quote-block blockquote{font-size:17px;line-height:1.7;color:#e7fff9;font-weight:650;padding:9px 12px;margin:8px 0;background:#102e3b;border-left:3px solid #8ef3df;border-radius:0 7px 7px 0;overflow-wrap:anywhere}
+.country-quote-block .country-quote-original{color:#b2cbe2;font-size:13px;font-style:italic}
+.country-quote-block .country-quote-context{font-size:14px;color:#dce8f4;white-space:pre-line}
 .country-citations{display:inline;vertical-align:super;font-size:.77em;line-height:1;white-space:normal}
 .country-citations a{display:inline-block;color:#8ef3df;text-decoration:none;padding:2px 3px;min-height:16px;border-radius:3px;font-weight:650}
 .country-citations a:hover,.country-citations a:focus-visible{color:white;background:#36526b;text-decoration:underline;outline:1px solid #8ef3df}
@@ -228,8 +231,8 @@ body.cinema #layoutVisibility{display:none}
 <dialog id=countryDialog aria-labelledby=countryTitle>
  <div class=country-header><h2 id=countryTitle>国家人文知识系统</h2><form method=dialog><button aria-label="关闭国家人文知识系统">返回 ✕</button></form></div>
  <div id=countrySelectRow><label for=countryPicker>国家 / 地区 <select id=countryPicker aria-label="切换国家或地区"></select></label><small id=countryMeta></small></div>
- <nav id=countryCategories role=tablist aria-label="国家人文七个维度"></nav>
+ <nav id=countryCategories role=tablist aria-label="国家人文八个维度"></nav>
  <div id=countryScroll tabindex=0 aria-label="人文知识内容"><div id=countryPanel role=tabpanel><h3 id=countrySectionTitle></h3><p id=countrySectionIntro></p><div id=countryBlocks></div><small id=countryDisclaimer></small></div></div>
  <div id=countryPagination><button id=countryPrev type=button aria-label="上一页">← 上一页</button><span id=countryPageInfo aria-live=polite></span><button id=countryNext type=button aria-label="下一页">下一页 →</button></div>
 </dialog>
-<script src=data.js></script><script src=globe.js></script><script src=knowledge.js></script><script src=encyclopedia.js></script><script src=country-data.js></script><script src=country-data-2.js></script><script src=country-data-3.js></script><script src=country-data-4.js></script><script src=country-human.js></script><script src=smart-search.js></script><script src=app.js></script></html>
+<script src=data.js></script><script src=globe.js></script><script src=knowledge.js></script><script src=encyclopedia.js></script><script src=country-data.js></script><script src=country-data-2.js></script><script src=country-data-3.js></script><script src=country-data-4.js></script><script src=country-quotes.js></script><script src=country-quotes-2.js></script><script src=country-quotes-3.js></script><script src=country-human.js></script><script src=smart-search.js></script><script src=app.js></script></html>

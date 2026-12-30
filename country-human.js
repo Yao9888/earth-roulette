@@ -1,6 +1,6 @@
-// V28: offline country humanities library. Country labels are the original catalog labels,
+// V29: offline country humanities library. Country labels are the original catalog labels,
 // including separate territorial profiles; cross-border destinations open each country's profile.
-const countryCategoryNames=['人的精神与价值','历史与身份','社会结构','制度与规则','经济与生产','文化表达','日常生活方式']
+const countryCategoryNames=['人的精神与价值','历史与身份','社会结构','制度与规则','经济与生产','文化表达','日常生活方式','历代思想与价值名言']
 const countryCategoryIntros=[
  '信仰与价值调查、社会信任、家庭观等。调查回答、宗教归属与制度资料不能用来给某国所有人贴标签。',
  '从地名、语言、历史变迁与身份传统，理解城市生活背后的历史层次。',
@@ -8,7 +8,8 @@ const countryCategoryIntros=[
  '法律制度、行政与公共服务的结构化知识，非实时法律建议或政治评级。',
  '产业构成、工作与市场、财富分配等，以原始数据口径为准，不把GDP当作居民收入。',
  '真实的非遗、建筑、饮食、节日、文学艺术与生活传统；列举案例不表示它们只存在于一个国家。',
- '从出行、工作时间、数字和水电服务以及节庆活动认识生活条件；不同地方和个人有差异。'
+ '从出行、工作时间、数字和水电服务以及节庆活动认识生活条件；不同地方和个人有差异。',
+ '以可追溯的历史名言、传统格言与文献原文了解不同年代的思想。中文译文仅供理解；语录来源可能是明确出处的转引，不等同于全文原件。不同人物观点并不代表整个国家。'
 ]
 function countryLabelsForPlace(i){
  const raw=typeof countryKeys==='function'?countryKeys(i):[places[i][2]]
@@ -63,16 +64,22 @@ function renderCountryHuman(){
  tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i===s?'true':'false');b.tabIndex=i===s?0:-1})
  chEl('countryPanel').setAttribute('aria-labelledby','countryTab'+s)
  const host=chEl('countryBlocks');host.replaceChildren()
- for(const [label,line,refs] of pages[countryHumanState.page]){
+ for(const [label,line,refs,quote] of pages[countryHumanState.page]){
   const block=document.createElement('section');block.className='country-block'
   const h=document.createElement('h4'),text=document.createElement('p')
-  h.textContent=label;text.textContent=line
-  block.append(h,text)
+  h.textContent=label
+  if(s===7&&quote){
+   block.classList.add('country-quote-block');const q=document.createElement('blockquote');q.textContent='“'+quote.zh.replace(/^[“"]|[”"]$/g,'')+'”'
+   block.append(h,q)
+   if(quote.original&&quote.original!==quote.zh){const o=document.createElement('p');o.className='country-quote-original';o.textContent=quote.originalLabel+'：'+quote.original;block.append(o)}
+   text.className='country-quote-context';text.textContent=quote.context+'\n出处：'+quote.sourceName+'\n价值线索：'+quote.interpretation
+   block.append(text)
+  }else{text.textContent=line;block.append(h,text)}
   if(refs?.length){
    const sup=document.createElement('sup');sup.className='country-citations';sup.setAttribute('aria-label','段落资料来源')
    for(const ref of refs){
     const entry=p.sources[ref];if(!entry||!/^https:\/\//.test(entry[1]))continue
-    const a=document.createElement('a');a.href=entry[1];a.target='_blank';a.rel='noopener noreferrer';a.textContent='['+(ref+1)+']';a.title='查看原文：'+entry[0];a.setAttribute('aria-label','资料 '+(ref+1)+'：'+entry[0]+'，在新标签打开原文');sup.append(a)
+    const a=document.createElement('a');a.href=entry[1];a.target='_blank';a.rel='noopener noreferrer';a.textContent='['+(ref+1)+']';a.title='查看资料原文或所引出处：'+entry[0];a.setAttribute('aria-label','资料 '+(ref+1)+'：'+entry[0]+'，在新标签打开出处');sup.append(a)
    }
    if(sup.childElementCount)text.append(document.createTextNode(' '),sup)
   }
@@ -81,7 +88,7 @@ function renderCountryHuman(){
  chEl('countryPageInfo').textContent='第 '+(countryHumanState.page+1)+' / '+pages.length+' 页 · '+blocks.length+' 个知识条目'
  chEl('countryPrev').disabled=countryHumanState.page===0
  chEl('countryNext').disabled=countryHumanState.page>=pages.length-1
- chEl('countryDisclaimer').textContent='不同文化、地区和个人存在差异；资料以各来源与所标年份为准。缺少可比数据时明确说明，不以邻国或推测代替。国家与地区分类沿用地球盲盒，不表示主权或政治地位判断。段落角标直达原始来源；维基百科选读按 CC BY-SA 4.0 授权。'+(p.scope?' '+p.scope:'')
+ chEl('countryDisclaimer').textContent=(s===7?'引用区分原语言、英文译载、法律文本和资料转引；机器辅助中文译文仅供理解，具体语义以原出处为准。名言不等于国民共识。 ':'')+'不同文化、地区和个人存在差异；资料以各来源与所标年份为准。缺少可比数据时明确说明，不以邻国或推测代替。国家与地区分类沿用地球盲盒，不表示主权或政治地位判断。段落角标直达原始来源；维基百科选读按 CC BY-SA 4.0 授权。'+(p.scope?' '+p.scope:'')
  chEl('countryScroll').scrollTop=0
 }
 function openCountryHuman(name){
@@ -102,7 +109,7 @@ function openCountryHuman(name){
   const b=document.createElement('button');b.type='button';b.id='countryTab'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','countryPanel');b.setAttribute('aria-selected',i===0?'true':'false');b.tabIndex=i===0?0:-1
   b.textContent=(i+1)+' · '+title
   b.onclick=()=>{countryHumanState.section=i;countryHumanState.page=0;renderCountryHuman()}
-  b.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%7;else if(e.key==='ArrowLeft')next=(i+6)%7;else if(e.key==='Home')next=0;else if(e.key==='End')next=6;else return;e.preventDefault();countryHumanState.section=next;countryHumanState.page=0;renderCountryHuman();chEl('countryTab'+next).focus()})
+  b.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%countryCategoryNames.length;else if(e.key==='ArrowLeft')next=(i+countryCategoryNames.length-1)%countryCategoryNames.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=countryCategoryNames.length-1;else return;e.preventDefault();countryHumanState.section=next;countryHumanState.page=0;renderCountryHuman();chEl('countryTab'+next).focus()})
   tabs.append(b)
  })
  chEl('countryPrev').onclick=()=>{countryHumanState.page--;renderCountryHuman()}
