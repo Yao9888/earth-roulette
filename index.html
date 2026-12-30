@@ -79,17 +79,86 @@ nav{flex-wrap:wrap}#nations{max-width:156px}#videos a div{overflow-wrap:anywhere
 #smartSearchResults a:hover{border-color:var(--m)}
 #smartSearchResults strong{font-size:13px;letter-spacing:0;color:#7ee9d2;font-weight:600}
 #smartSearchResults small{display:block;font:12px/1.5 "Segoe UI","Microsoft Yahei",sans-serif;color:#c4d6e3;margin-top:3px;letter-spacing:0}
+
+/* Compact desktop dashboard: independent content panes, no whole-page scrolling.
+   Keep the primary shuffle and Vlog controls visible even on short laptop displays. */
+#knowledgeDialog[open]{display:flex;flex-direction:column;overflow:hidden;padding:0;max-height:min(88vh,88dvh)}
+#knowledgeDialog .knowledgeHeader{flex:0 0 auto;gap:12px;padding:14px 18px;background:#142b41;border-bottom:1px solid #36536c}
+#knowledgeDialog .knowledgeHeader b{overflow-wrap:anywhere;min-width:0}
+#knowledgeDialog .knowledgeHeader form{flex-shrink:0;margin:0}
+#knowledgeDialog .knowledgeHeader button{padding:8px 13px;border-color:#6996a8;font-size:14px;white-space:nowrap;min-height:40px}
+#knowledgeScroll{overflow:auto;overscroll-behavior:contain;min-height:0;padding:14px 18px 20px;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#54768a #10243a}
+#knowledgeScroll:focus-visible{outline:2px solid #72efd6;outline-offset:-2px}
+#knowledgeDialog[open] #knowledgeFull{margin-top:0}
+.dashboardPane{min-width:0}
+@media(min-width:851px){
+ body:not(.cinema){height:100dvh;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+ body:not(.cinema) header,body:not(.cinema) footer{margin:0 2.4vw;height:auto;min-height:54px;padding:7px 0;gap:8px}
+ body:not(.cinema) footer{min-height:42px;flex-wrap:nowrap;white-space:nowrap}
+ body:not(.cinema) footer button{padding:6px 11px}
+ body:not(.cinema) main{width:96%;max-width:1900px;height:100%;min-height:0;margin:auto;padding:12px 0;display:grid;grid-template-columns:minmax(230px,1.22fr) minmax(238px,.95fr) minmax(255px,1.02fr);gap:clamp(10px,1.3vw,24px);align-items:stretch}
+ body:not(.cinema) main>section{min-height:0;min-width:0;align-self:stretch;padding:8px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto;scrollbar-width:thin}
+ body:not(.cinema) #space{width:min(91%,calc(100dvh - 230px),680px);flex-shrink:0;margin:0 auto}
+ body:not(.cinema) #zoomBar{margin:16px auto 0;flex-shrink:0}
+ body:not(.cinema) #hint{margin:8px 0 0;max-width:100%}
+ body:not(.cinema) #hint button,body:not(.cinema) #hint select{margin:3px;padding:6px 9px}
+ body:not(.cinema) #status{margin:6px 0 0}
+ body:not(.cinema) article{display:contents}
+ body:not(.cinema) .dashboardPane{min-height:0;display:flex;flex-direction:column;border:1px solid #789abb35;border-radius:14px;background:#07182b9c;padding:12px 12px;overflow:hidden}
+ #controlScroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#54768a #10243a;flex:0 1 auto;padding-right:4px}
+ #controlBottom{flex:0 0 auto;border-top:1px solid #ffffff26;margin-top:8px;padding:8px 0 0;background:#07192b}
+ #controlBottom #go{margin:8px 0 0;padding:12px 8px;font-size:16px;white-space:nowrap}
+ #controlBottom #poolrow{margin:0;align-items:center}
+ #coverage{font-size:11px}
+ #currentTheme{font-size:12px}
+ #namebox{font-size:clamp(25px,2.5vw,42px);line-height:1.15;margin:9px 0 5px;letter-spacing:.3px}
+ #namebox span{font-size:clamp(14px,1.3vw,21px);display:block;margin:5px 0 0}
+ #discover{margin-top:10px;padding-top:7px}#discover .row{gap:6px;flex-wrap:wrap}
+ #themes{gap:5px}#themes button{font-size:12px;padding:7px}
+ #knowledgeCard{margin:8px 0 3px;padding:8px 9px}
+ #knowledgeIntro{-webkit-line-clamp:2;font-size:13px;margin:5px 0;line-height:1.45}
+ #knowledgeCard .row{gap:4px}#knowledgeOpen{white-space:nowrap}
+ #quick{gap:8px}#quick button{font-size:12px;padding:4px}
+ #tip{margin-top:5px;font-size:11px}
+ #videoTop{flex:0 0 auto}
+ #videoTop .row{gap:8px}
+ #videoTop h3{font-size:16px}
+ #source{max-width:52%;padding:6px 7px}
+ #smartSearchPanel{flex:0 0 auto;margin:7px 0 9px}
+ #smartSearchPanel[open]{max-height:48%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#54768a #10243a}
+ #smartSearchPanel[open] summary{position:sticky;top:-8px;z-index:1;background:#10283c;padding:8px 0;margin-top:-8px}
+ #videos{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:3px}
+ #videos a{padding:10px 0;gap:9px;font-size:13px}
+ #videos .thumb{width:clamp(68px,7vw,105px)}
+ #videos a p{font-size:11px;margin:4px 0 0}
+ #videos a:nth-child(1){border-top:0}
+}
+@media(min-width:851px) and (max-height:660px){
+ body:not(.cinema) header{min-height:46px}
+ body:not(.cinema) footer{min-height:36px;padding:4px 0}
+ body:not(.cinema) main{padding:6px 0}
+ body:not(.cinema) .dashboardPane{padding:8px}
+ #controlBottom #go{padding:9px 7px}
+ #controlBottom{margin-top:4px;padding-top:5px}
+ body:not(.cinema) #space{width:min(91%,calc(100dvh - 210px),680px)}
+}
+@media(max-width:850px){
+ #knowledgeDialog[open]{max-height:92dvh}
+ #videoPane{margin-top:16px}
+ #knowledgeDialog .knowledgeHeader{padding:11px 14px}
+ #knowledgeScroll{padding:11px 14px 16px}
+}
 </style>
 <canvas id=stars></canvas>
 <header><strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#72efd6" stroke-width="1.7"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="6" ry="12" transform="rotate(32 16 16)"/><ellipse cx="16" cy="16" rx="16" ry="5" transform="rotate(-29 16 16)"/></svg>地球盲盒<small>EARTH ROULETTE</small></strong><nav><select id=area aria-label="区域"><option value="">全球</option></select><select id=nations aria-label="国家或地区"><option value="">所有国家和地区</option></select><select id=scope aria-label="足迹筛选"><option value="new">没去过</option><option value="old">去过的</option><option value="">全部城市</option></select><button id=libraryBtn>★ 足迹与城市库</button></nav></header>
 <main><section><div id=space><canvas id=earth></canvas><div id=dots></div><div id=aim hidden></div><div id=pin><b id=label></b></div></div><div id=cinemaBar><button id=rotateBtn>暂停自转</button><select id=pace aria-label="自转速度"><option value="0.65">舒缓</option><option selected value="1.5">慢速</option><option value="3">轻快</option></select><button id=exitBtn>退出全屏　Esc</button></div><div id=zoomBar role=group aria-label="地球缩放"><button id=zoomOut aria-label="缩小地球">−</button><button id=zoomValue aria-label="恢复原始大小">1.0×</button><button id=zoomIn aria-label="放大地球">+</button><select id=quality aria-label="地球贴图画质" disabled><option value=4 selected>4K</option><option id=qualityHD value=8>8K</option></select></div><div id=qualityHint role=status aria-live=polite hidden></div><div id=hint><button id=movie>⛶　全屏</button><button id=glow aria-pressed=false>✦ 点亮足迹</button> <select id=spinMode aria-label="转动方式"><option value="pick">甩动选城</option><option value="free">自由旋转</option></select><button id=reset>◎　回到目的地</button><div id=status aria-live=polite>拖动后松手，停稳自动选取中心最近的城市</div></div></section>
-<article><div class=row><div id=country></div><button id=visit></button></div><h1 id=namebox></h1><div id=coord class=mono></div>
-<div id=population></div><div id=themeLine></div><div id=knowledgeCard aria-labelledby=knowledgeLabel><div class=row><b id=knowledgeLabel>地点知识卡</b><button id=knowledgeOpen>详情 · 来源</button></div><p id=knowledgeIntro></p><small id=knowledgeHint></small></div><div id=discover><div class=row><b>探索专题</b><button id=planBtn>34 项进度</button><button id=seeAll>查看名录 ↗</button></div><div id=themes></div><div id=quick><button id=everywhere>全球随机</button><button id=linked>仅有直链</button></div><div id=tip></div></div><div id=poolrow><span id=currentTheme></span><select hidden id=collection aria-label="抽取范围"><option value="all">全部地点</option><option value="videos">仅有直链</option><option value="million">百万级城市</option><option value="atlas">百万城市 · 仅有直链</option></select><span id=coverage></span></div><button id=go><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3q3 0 5-4m4-6q2-2 4-2h4m-4-4 4 4-4 4"/></svg>随机下一站</button>
-<div class=row><h3>中文旅行 Vlog</h3><select id=source aria-label="视频来源"><option value="auto">自动选择</option><option value="b">B站优先</option><option value="y">YouTube 优先</option><option value="only">只看 B 站</option></select></div><div class=row id=network><span id=net></span><button id=retry>重新检测</button></div><details id=smartSearchPanel><summary>智能搜索 · 看更多当地视频</summary><div class="row"><b>搜索平台</b><select id=smartPlatform aria-label="智能搜索平台"><option value=b>哔哩哔哩</option><option value=y>YouTube</option></select></div><p id=smartSearchHint>按当前地点生成精准关键词，点击一条即前往原平台搜索。</p><div id=smartSearchResults></div><p id=smartSearchStatus role=status aria-live=polite></p></details><div id=videos></div></article></main>
+<article><div id=controlPane class=dashboardPane><div id=controlScroll><div class=row><div id=country></div><button id=visit></button></div><h1 id=namebox></h1><div id=coord class=mono></div>
+<div id=population></div><div id=themeLine></div><div id=knowledgeCard aria-labelledby=knowledgeLabel><div class=row><b id=knowledgeLabel>地点知识卡</b><button id=knowledgeOpen>详情 · 来源</button></div><p id=knowledgeIntro></p><small id=knowledgeHint></small></div><div id=discover><div class=row><b>探索专题</b><button id=planBtn>34 项进度</button><button id=seeAll>查看名录 ↗</button></div><div id=themes></div><div id=quick><button id=everywhere>全球随机</button><button id=linked>仅有直链</button></div><div id=tip></div></div></div><div id=controlBottom><div id=poolrow><span id=currentTheme></span><select hidden id=collection aria-label="抽取范围"><option value="all">全部地点</option><option value="videos">仅有直链</option><option value="million">百万级城市</option><option value="atlas">百万城市 · 仅有直链</option></select><span id=coverage></span></div><button id=go><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3q3 0 5-4m4-6q2-2 4-2h4m-4-4 4 4-4 4"/></svg>随机下一站</button></div></div>
+<div id=videoPane class=dashboardPane><div id=videoTop><div class=row><h3>中文旅行 Vlog</h3><select id=source aria-label="视频来源"><option value="auto">自动选择</option><option value="b">B站优先</option><option value="y">YouTube 优先</option><option value="only">只看 B 站</option></select></div><div class=row id=network><span id=net></span><button id=retry>重新检测</button></div></div><details id=smartSearchPanel><summary>智能搜索 · 看更多当地视频</summary><div class="row"><b>搜索平台</b><select id=smartPlatform aria-label="智能搜索平台"><option value=b>哔哩哔哩</option><option value=y>YouTube</option></select></div><p id=smartSearchHint>按当前地点生成精准关键词，点击一条即前往原平台搜索。</p><div id=smartSearchResults></div><p id=smartSearchStatus role=status aria-live=polite></p></details><div id=videos aria-label="当前地点旅行视频"></div></div></article></main>
 <footer><span>★ 去过　<b id=count></b> / <span id=totals></span></span><button id=transfer>导入 / 导出</button><button id=info>收录说明</button></footer>
 <dialog id=library><div class=row><h3>足迹与城市库</h3><button id=closeLib aria-label=关闭>✕</button></div><select id=collectionList aria-label="城市库范围"><option value="">全部地点</option><option value="un">百万城市榜 · 511 城</option><option value="ready">有片城市</option><option value="pending">待补片</option></select><p id=stats></p><div class=row><input type=search id=query placeholder="搜索城市、国家或英文名" aria-label="搜索城市"><select id=group aria-label="管理范围"><option value="">全部</option><option value="old">去过的</option><option value="new">没去过</option></select></div><div id=results></div><button id=manageExport>导入 / 导出</button><span id=saveState></span></dialog><dialog id=exportsBox><div class=row><h3>导入与导出</h3><form method=dialog><button aria-label="关闭导出">✕</button></form></div>
 <h4>我的足迹</h4><p>换电脑或切换到便携版时，先备份再导入。导入只合并星标，不会删除已有记录。</p>
 <button id=backup>备份足迹 JSON</button><button id=restore>导入足迹</button><input hidden type=file id=filePick accept=".json,application/json">
 <h4>城市与片单</h4><p>用 Excel 查看城市、经纬度、去过状态和全部视频链接。</p><button id=sheet>导出表格 CSV</button><div id=notice role=status></div></dialog><dialog id=subtopics aria-labelledby=seriesTitle><div class=row><b id=seriesTitle></b><form method=dialog><button>关闭</button></form></div><p>选择子专题 · 数字为收录地点数</p><div id=sublist></div></dialog>
 <dialog id=nearby aria-labelledby=nearTitle><div class=row><b id=nearTitle></b><form method=dialog><button>关闭</button></form></div><p>按距离点击位置由近到远排列</p><div id=nearList></div></dialog><dialog id=planBox><div class=row><b>探索计划</b><form method=dialog><button>关闭</button></form></div><p>点击已建专题进入。直链列统计有视频链接的地点，搜索入口不计入。未扣除个人筛选。跨专题地点只保存一次。</p><table><thead><tr><th>子专题</th><th>目标</th><th>名录</th><th>可抽</th><th>直链</th></tr></thead><tbody id=planBody></tbody></table><p>首都含分设职能及政府驻地。极限专题为地理样本，不作全球排名。</p></dialog><dialog id=modal><div id=content></div><form method=dialog><button>关闭</button></form></dialog>
-<dialog id=knowledgeDialog aria-labelledby=knowledgeTitle><div class=row><b id=knowledgeTitle>地点知识卡</b><form method=dialog><button aria-label="关闭知识卡">关闭</button></form></div><p id=knowledgeFull></p><dl id=knowledgeFacts></dl><h4>云旅游观察</h4><p id=knowledgeObserve></p><h4>资料来源</h4><div id=knowledgeLinks></div><small id=knowledgeNote></small></dialog><script src=data.js></script><script src=globe.js></script><script src=knowledge.js></script><script src=smart-search.js></script><script src=app.js></script></html>
+<dialog id=knowledgeDialog aria-labelledby=knowledgeTitle><div class="row knowledgeHeader"><b id=knowledgeTitle>地点知识卡</b><form method=dialog><button aria-label="关闭知识卡">关闭 ✕</button></form></div><div id=knowledgeScroll tabindex=0 aria-label="知识卡内容"><p id=knowledgeFull></p><dl id=knowledgeFacts></dl><h4>云旅游观察</h4><p id=knowledgeObserve></p><h4>资料来源</h4><div id=knowledgeLinks></div><small id=knowledgeNote></small></div></dialog><script src=data.js></script><script src=globe.js></script><script src=knowledge.js></script><script src=smart-search.js></script><script src=app.js></script></html>

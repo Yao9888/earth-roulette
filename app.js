@@ -473,7 +473,7 @@ function renderKnowledgeDialog(i){
  }
  $('knowledgeNote').textContent='资料整理日期：'+card.checked+'。'+card.statNote+' 联合国地理名称及统计分类不代表对主权地位的判断。'
 }
-$('knowledgeOpen').onclick=()=>{renderKnowledgeDialog(id);$('knowledgeDialog').showModal()}
+$('knowledgeOpen').onclick=()=>{renderKnowledgeDialog(id);$('knowledgeDialog').showModal();$('knowledgeScroll').scrollTop=0}
 // Smart search is entirely client-side: no background fetch, retries, scraping, or platform API.
 let smartPlatformChoice=read('smartPlatform',null)
 let lastSmartSearch={at:-Infinity,query:'',platform:''}
