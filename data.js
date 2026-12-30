@@ -752,3 +752,20 @@ for(const [cn,en,country,films] of [
  if(!row)throw Error('专题补片地点未找到：'+cn)
  for(const film of films)if(!row.slice(5).some(f=>f[0]===film[0]))row.push(film)
 }
+
+// V18 专题补片。2026-12-30 依据原站标题与地点匹配，保留共用地点。
+for(const [cn,en,country,films] of [
+["吴哥窟","Angkor Wat","柬埔寨",[["USoy62EvJz4","Travel Vlog 15 | 🇰🇭柬埔寨吴哥窟 Part 1 | Angkor Wat Part 1 | 旅行 Vlog | 小吴哥 | 暹粒 | Siem Reap Travel","历史漫游"],["LthoRnP99LI","【柬埔寨】吳哥窟怎麼玩怎麼逛！？尋找傳說中的微笑高棉！全世界最大的廟宇就在這！Cambodia Angkor Wat Vlog 2 Eng Sub Feat. Canon EOS R8","历史漫游"]]],
+["马丘比丘","Machu Picchu","秘鲁",[["BV1yxDeBcEts","从课本封面到脚下的石板路：马丘比丘两天一夜全记录，见证失落的印加神迹","历史漫游"],["OSvBKbhqEq0","【祕魯EP2】世界七大奇景！這才是真正的馬丘比丘！兩大經典路線大解密！ Peru Machu Picchu Vlog Eng Sub","历史漫游"]]],
+["庞贝古城","Pompeii Ruins","意大利",[["BV1Aw7pzAE9n","25分钟讲完庞贝古城 ，一次了解庞贝古城所有必看建筑和景点 古罗马 | 庞贝旅遊攻略 | 火山","历史漫游"],["NLVKEiXHObg","庞贝古城:一夜被火山吞噬的酒色之城｜2000年后的震撼实拍｜玩叔探秘意大利","历史漫游"]]],
+["佩特拉古城","Petra","约旦",[["BV1rv411k72V","〖360° VR〗佩特拉古城，约旦。 8K空中360视频。虚拟旅行","历史漫游"],["PKa4gQaFDKY","【約旦旅遊 EP.2】Petra 佩特拉神秘古城！世界新七大奇蹟｜真實版阿拉丁一千零一夜場景｜屠潔’s迷路旅行","历史漫游"]]],
+["新天鹅堡","Neuschwanstein Castle","德国",[["BV1xM411F7Qa","迪士尼城堡原型-新天鹅堡旅行Vlog，还拍到了满天繁星，绝美阿尔卑斯山晚霞！！","历史漫游"],["ttbMoOvT73o","坐馬車上新天鵝堡、走進高天鵝堡、夢幻瑪麗安橋！就像童話一樣！｜德國EP.2","历史漫游"]]],
+["爱丁堡城堡","Edinburgh Castle","英国",[["BV1o8C7YtEsX","来到英国爱丁堡，一定要登上爱丁堡城堡，再去卡尔顿山看日落！","历史漫游"],["_-b52VdIryg","Full Tour of Edinburgh Castle! Dark History!","历史漫游"]]],
+["敦煌","Dunhuang","中国",[["BV13441167by","敦煌vlog|莫高窟·鸣沙山月牙泉·雅丹地貌·玉门关","历史漫游"],["tkG_9ZUTbMw","把敦煌列入旅行清单 4天3夜旅行vlog🏜️  莫高窟、敦煌夜市、西晋壁画墓✨｜DUNHUANG VLOG","历史漫游"]]],
+["吉萨金字塔群","Giza Pyramids","埃及",[["BV1mD421n7By","〖大橘子的vlog〗埃及开罗旅游攻略2 | 吉萨金字塔 | 埃及文明博物馆 | 最细致讲解带你近距离体验古埃及文明！","历史漫游"],["kQbjI4aTFk4","埃及EP1- 埃及開羅自由行：吉薩金字塔群完整攻略！如何避開騙子與最佳拍照點！","历史漫游"]]],
+["长城·八达岭","Badaling Great Wall","中国",[["BV1ia4y1G7Gn","实拍登八达岭长城，壮美河山，万里长城，中国人的骄傲","历史漫游"],["G8eA6l7z4vk","Badaling🇨🇳 Walking the Great Wall at Its Most Iconic Section | 4K","历史漫游"]]]
+]){
+ const row=places.find(p=>p[0]===cn&&p[1]===en&&p[2]===country)
+ if(!row)throw Error('专题补片地点未找到：'+cn)
+ for(const film of films)if(!row.slice(5).some(f=>f[0]===film[0]))row.push(film)
+}
