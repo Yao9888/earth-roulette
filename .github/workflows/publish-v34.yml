@@ -1,0 +1,47 @@
+name: Publish EarthBox v34
+on:
+  push:
+    branches: ['release/v34-build']
+    paths: ['.github/workflows/publish-v34.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'Yao9888/earth-roulette'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TARGET: 3074db13ae880289a552d7371ed1b61683e43fca
+    steps:
+      - name: Fetch the verified public main commit
+        run: |
+          git init source
+          git -C source fetch --depth=1 https://github.com/Yao9888/earth-roulette.git "$TARGET"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$TARGET"
+      - name: Test and build portable archive
+        working-directory: source
+        run: |
+          node coverage.cjs
+          node quality.cjs
+          node catalog-check.cjs
+          node knowledge-check.cjs
+          node smart-search-check.cjs
+          node encyclopedia-check.cjs
+          node country-check.cjs
+          node quote-check.cjs
+          node proverb-check.cjs
+          node festival-check.cjs
+          python3 portable.py
+          mv EarthBox.zip EarthBox-v34.zip
+          unzip -t EarthBox-v34.zip
+          python3 -c "from zipfile import ZipFile; import hashlib; b=ZipFile('EarthBox-v34.zip').read('EarthBox.html'); s=b.decode(); assert hashlib.sha256(b).hexdigest()=='03062c72299d9db20e317b004e43300f81e0eac2eb2fcaae8bce5575024edf7d'; assert s.count('data:image/jpeg;base64,')==2 and 'const encyclopediaRows=' in s and 'const knowledgeRows=' in s and 'function smartSearchOptions(' in s and 'id=knowledgeScroll' in s and 'id=videoPane' in s and '历史名言' in s and 'id=globeStage' in s and 'id=layoutSplit1' not in s and s.count('Object.assign(countryQuoteRecords,')==3 and s.count('Object.assign(countryProverbData,')==10 and 'id=countryPageJump' in s and s.count('Object.assign(countryFestivalData,')==5 and 'countryFestivals' in s and 'festival-youtube' in s; assert '<script src=' not in s"
+          sha256sum EarthBox-v34.zip
+      - name: Publish the versioned release
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v34 EarthBox-v34.zip --repo Yao9888/earth-roulette --target "$TARGET" --title "地球盲盒 V34 · 节庆资料补全与段落出处" --latest --notes '下载 EarthBox-v34.zip，解压打开 EarthBox.html。199个国家/地区、897张节庆卡，原有541个缺项已处理，清除重复与错录，补充字段独立出处角标。部分为机器辅助资料摘译，仍可查原文，结构测试不等同逐条人工核对。全部回归脚本及五种视口数据分页测试通过。升级前备份足迹JSON；视频和搜索需联网。'
