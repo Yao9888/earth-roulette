@@ -10,12 +10,13 @@ const code = [
  extract('function renderVideos()', 'function show('),
  `
  const ids=places.map((_,i)=>i), collectionEl={}, source={}, areas={}, scope={}
+ function renderSmartSearch(){}
  const $=()=>({value:''}), matches=()=>true, net={}, preferB=true, networkHint=''
  const document={createElement:()=>({})},videos={replaceChildren(){this.links=[]},append(a){this.links.push(a)}}
  let id
  assert.equal(new Set([...topics.capitals.rows].flatMap(countryKeys)).size,195)
  assert.equal([...topics.capitals.rows].filter(ready).length,203)
- assert.equal(places.length,755)
+ assert.equal(places.length,977)
  assert.equal(members.filter(ready).length,510)
  for(const g of series.slice(1))for(const [k] of g[1])assert.ok([...topics[k].rows].every(ready),k)
  assert.deepEqual(places.filter((p,i)=>!ready(i)).map(p=>p[1]),['Otite'])
