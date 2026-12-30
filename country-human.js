@@ -35,7 +35,7 @@ function renderPlaceCountryLinks(container,i,mode){
  })
  if(mode==='knowledge')target.append(document.createTextNode(' · '+places[i][0]+' · 知识卡'))
 }
-const countryHumanState={name:'',section:0,page:0,quoteMode:'history'}
+const countryHumanState={name:'',section:0,page:0,quoteMode:'history',cultureMode:'festivals'}
 const chEl=id=>document.getElementById(id)
 // Same viewport rule as the globe layout (short touch landscape is mobile).
 const countryMobile=matchMedia('(max-width:767px),(max-width:999px) and (max-height:599px) and (hover:none)')
@@ -51,7 +51,7 @@ function countrySectionPages(blocks){
  for(const b of blocks||[]){
   const q=b[3]
   const n=mobile
-   ? 3+lines(b[0])+(q?lines(q.zh)+lines(q.originalLabel+'：'+q.original)+lines(q.context+'\n出处：'+q.sourceName+'\n价值线索：'+q.interpretation):lines(b[1]))
+   ? 3+lines(b[0])+(q?.festival?lines(b[1])+4:q?lines(q.zh)+lines(q.originalLabel+'：'+q.original)+lines(q.context+'\n出处：'+q.sourceName+'\n价值线索：'+q.interpretation):lines(b[1]))
    : (b[0]?.length||0)+(b[1]?.length||0)
   if(page.length&&(page.length>=3||size+n>(mobile?budget:470))){out.push(page);page=[];size=0}
   page.push(b);size+=n
@@ -64,7 +64,14 @@ function renderCountryHuman(){
  const s=countryHumanState.section
  const hq=p.sections[7]||[],fq=(typeof countryProverbRecords!=='undefined'?countryProverbRecords[p.name]:[])||[]
  const folk=s===7&&countryHumanState.quoteMode==='folk'
- const blocks=folk?fq:p.sections[s]||[]
+ const festivals=typeof countryFestivalRecords!=='undefined'?countryFestivalRecords[p.name]||[]:[]
+ const festivalMode=s===5&&countryHumanState.cultureMode==='festivals'
+ const blocks=folk?fq:festivalMode?festivals:p.sections[s]||[]
+ chEl('countryCultureSwitch').hidden=s!==5
+ chEl('countryCultureOverview').textContent='文化概览 · '+(p.sections[5]||[]).length
+ chEl('countryFestivals').textContent='特色节庆 · '+festivals.length
+ chEl('countryCultureOverview').setAttribute('aria-pressed',String(!festivalMode))
+ chEl('countryFestivals').setAttribute('aria-pressed',String(festivalMode))
  chEl('countryQuoteSwitch').hidden=s!==7
  chEl('countryHistorical').textContent='历史名言 · '+hq.length
  chEl('countryProverbs').textContent='民间智慧与价值表达 · '+fq.length
@@ -76,17 +83,28 @@ function renderCountryHuman(){
  chEl('countryPicker').value=p.name
  chEl('countryMeta').textContent=p.en+' · 资料整理 '+p.checked
  chEl('countrySectionTitle').textContent=(s+1)+'. '+countryCategoryNames[s]
- chEl('countrySectionIntro').textContent=folk?'包含传统格言、俗语、文化价值表达与公共价值文献，保留资料原文及中文译意。共享语言传统并非国家独有；点击角标查阅出处。':countryCategoryIntros[s]
+ chEl('countrySectionIntro').textContent=festivalMode?'当地有特色的传统节庆、社区庆典与国家纪念日；跨国共有节日注明当地实践，不宣称独有。日期可能随历法与主办方变化。点击 YouTube 仅打开精准搜索，不自动请求平台。':folk?'包含传统格言、俗语、文化价值表达与公共价值文献，保留资料原文及中文译意。共享语言传统并非国家独有；点击角标查阅出处。':countryCategoryIntros[s]
  const tabs=[...chEl('countryCategories').querySelectorAll('button')]
  tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i===s?'true':'false');b.tabIndex=i===s?0:-1})
  chEl('countryPanel').setAttribute('aria-labelledby','countryTab'+s)
  const host=chEl('countryBlocks');host.replaceChildren()
+ if(festivalMode&&!blocks.length){const msg=document.createElement('p');msg.textContent='暂无可核验的特色节庆记录。可切换至文化概览。';host.append(msg)}
  if(folk&&!blocks.length){const msg=document.createElement('p');msg.textContent='该地区仍在补充可核验且有当地原文的民间格言。';host.append(msg)}
  for(const [label,line,refs,quote] of pages[countryHumanState.page]){
   const block=document.createElement('section');block.className='country-block'
   const h=document.createElement('h4'),text=document.createElement('p')
   h.textContent=label
-  if(s===7&&quote){
+  if(festivalMode&&quote?.festival){
+   block.classList.add('country-festival-block')
+   const o=document.createElement('p');o.className='festival-original';o.textContent=quote.original+' · '+quote.scope
+   const dl=document.createElement('dl');dl.className='festival-details'
+   for(const [heading,content] of [['节日时间',quote.when],['来源与历史',quote.origin],['庆祝习俗',quote.custom],['文化寓意',quote.meaning]]){
+    const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=heading;dd.textContent=content;dl.append(dt,dd)
+   }
+   text.className='country-quote-context';text.textContent='资料：'+quote.sourceName
+   const a=document.createElement('a');a.className='festival-youtube';a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(quote.search);a.target='_blank';a.rel='noopener noreferrer';a.textContent='▶ YouTube 搜索';a.setAttribute('aria-label','在 YouTube 搜索 '+quote.search)
+   block.append(h,o,dl,a,text)
+  }else if(s===7&&quote){
    block.classList.add('country-quote-block');const q=document.createElement('blockquote');q.textContent='“'+quote.zh.replace(/^[“"]|[”"]$/g,'')+'”'
    block.append(h,q)
    if(quote.original&&(folk||quote.original!==quote.zh)){const o=document.createElement('p');o.className='country-quote-original';o.textContent=quote.originalLabel+'：'+quote.original;block.append(o)}
@@ -116,7 +134,7 @@ function renderCountryHuman(){
 }
 function openCountryHuman(name){
  if(!Object.hasOwn(countryProfiles,name))return
- countryHumanState.name=name;countryHumanState.section=0;countryHumanState.page=0;countryHumanState.quoteMode='history'
+ countryHumanState.name=name;countryHumanState.section=0;countryHumanState.page=0;countryHumanState.quoteMode='history';countryHumanState.cultureMode='festivals'
  renderCountryHuman()
  const dialog=chEl('countryDialog')
  if(!dialog.open)dialog.showModal()
@@ -135,6 +153,8 @@ function openCountryHuman(name){
   b.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%countryCategoryNames.length;else if(e.key==='ArrowLeft')next=(i+countryCategoryNames.length-1)%countryCategoryNames.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=countryCategoryNames.length-1;else return;e.preventDefault();countryHumanState.section=next;countryHumanState.page=0;renderCountryHuman();chEl('countryTab'+next).focus()})
   tabs.append(b)
  })
+ chEl('countryCultureOverview').onclick=()=>{countryHumanState.cultureMode='overview';countryHumanState.page=0;renderCountryHuman()}
+ chEl('countryFestivals').onclick=()=>{countryHumanState.cultureMode='festivals';countryHumanState.page=0;renderCountryHuman()}
  chEl('countryHistorical').onclick=()=>{countryHumanState.quoteMode='history';countryHumanState.page=0;renderCountryHuman()}
  chEl('countryProverbs').onclick=()=>{countryHumanState.quoteMode='folk';countryHumanState.page=0;renderCountryHuman()}
  chEl('countryPrev').onclick=()=>{countryHumanState.page--;renderCountryHuman()}
