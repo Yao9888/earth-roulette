@@ -1,6 +1,6 @@
 // V29: offline country humanities library. Country labels are the original catalog labels,
 // including separate territorial profiles; cross-border destinations open each country's profile.
-const countryCategoryNames=['人的精神与价值','历史与身份','社会结构','制度与规则','经济与生产','文化表达','日常生活方式','历代思想与价值名言']
+const countryCategoryNames=['人的精神与价值','历史与身份','社会结构','制度与规则','经济与生产','文化表达','日常生活方式','历史名言']
 const countryCategoryIntros=[
  '信仰与价值调查、社会信任、家庭观等。调查回答、宗教归属与制度资料不能用来给某国所有人贴标签。',
  '从地名、语言、历史变迁与身份传统，理解城市生活背后的历史层次。',
