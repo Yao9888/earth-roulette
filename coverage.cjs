@@ -15,7 +15,7 @@ const code = [
  let id
  assert.equal(new Set([...topics.capitals.rows].flatMap(countryKeys)).size,195)
  assert.equal([...topics.capitals.rows].filter(ready).length,203)
- assert.equal(places.length,854)
+ assert.equal(places.length,941)
  assert.equal(members.filter(ready).length,510)
  for(const g of series.slice(1))for(const [k] of g[1])assert.ok([...topics[k].rows].every(ready),k)
  assert.deepEqual(places.filter((p,i)=>!ready(i)).map(p=>p[1]),['Otite'])

@@ -3063,5 +3063,2547 @@
     "coordinateSource": "https://whc.unesco.org/en/list/1013/",
     "reason": "马来西亚婆罗洲国家公园世界遗产，原始热带雨林与大型喀斯特洞穴",
     "batch": "V22"
+  },
+  {
+    "cn": "雅典卫城",
+    "en": "Acropolis of Athens",
+    "country": "希腊",
+    "lat": 37.97087,
+    "lon": 23.72618,
+    "region": "欧洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1nGPKzVE7f",
+        "环球旅行第三季-希腊-雅典卫城",
+        "古迹探访"
+      ],
+      [
+        "3zFnngkMbpk",
+        "Athens - Acropolis - A walking tour",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/404/",
+    "coordinateSource": "https://whc.unesco.org/en/list/404/maps/",
+    "reason": "古希腊古典建筑群",
+    "batch": "V23"
+  },
+  {
+    "cn": "阿尔罕布拉宫",
+    "en": "Alhambra",
+    "country": "西班牙",
+    "lat": 37.17678,
+    "lon": -3.58992,
+    "region": "欧洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "architecture"
+    ],
+    "films": [
+      [
+        "sMDkIBxc5FE",
+        "【西班牙 vlog4】免費吃 Tapas！阿爾罕布拉宮｜走進阿拉伯世界",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/314/",
+    "coordinateSource": "https://whc.unesco.org/en/list/314/maps/",
+    "reason": "格拉纳达纳斯里王朝宫殿堡垒；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "泰姬陵",
+    "en": "Taj Mahal",
+    "country": "印度",
+    "lat": 27.17417,
+    "lon": 78.04222,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1h6foBbEsL",
+        "静访泰姬陵",
+        "古迹探访"
+      ],
+      [
+        "3mpmVU1Th8I",
+        "Finally visited TAJ MAHAL, India 🇮🇳 印度泰姬陵",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/252/",
+    "coordinateSource": "https://whc.unesco.org/en/list/252/maps/",
+    "reason": "莫卧儿白色大理石陵墓",
+    "batch": "V23"
+  },
+  {
+    "cn": "婆罗浮屠",
+    "en": "Borobudur",
+    "country": "印度尼西亚",
+    "lat": -7.60778,
+    "lon": 110.20386,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV14W411F7wL",
+        "婆罗浮屠寺庙群",
+        "古迹探访"
+      ],
+      [
+        "bnTZhf8f3Pc",
+        "Borobudur Temple (on public transit from Yogyakarta) 🇮🇩 Indonesia Travel Vlog",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/592/",
+    "coordinateSource": "https://whc.unesco.org/en/list/592/maps/",
+    "reason": "爪哇佛教大型石构寺院",
+    "batch": "V23"
+  },
+  {
+    "cn": "普兰巴南神庙",
+    "en": "Prambanan",
+    "country": "印度尼西亚",
+    "lat": -7.75222,
+    "lon": 110.49167,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "NH6V6sa-yFc",
+        "【初訪日惹EP.2】普蘭巴南寺 Prambanan Temple - 世界文化遺產之一．到訪超壯觀的印度教集群寺廟！超美超美超美｜仙婆婆",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/642/",
+    "coordinateSource": "https://whc.unesco.org/en/list/642/maps/",
+    "reason": "爪哇印度教神庙群",
+    "batch": "V23"
+  },
+  {
+    "cn": "蒲甘",
+    "en": "Bagan",
+    "country": "缅甸",
+    "lat": 21.14889,
+    "lon": 94.88444,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "ruins"
+    ],
+    "films": [
+      [
+        "BV1ix4y1o79P",
+        "参观缅甸蒲甘，每天停电20小时，再次刷新认知｜百国旅行第14国-缅甸（5）",
+        "古迹探访"
+      ],
+      [
+        "K3xD30xHvmg",
+        "【緬甸之旅 Trip to Myanmar】仰光Yangon × 蒲甘Bagan × 曼德勒Mandalay 三城景點旅行紀錄",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1588/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1588/maps/",
+    "reason": "蒲甘王朝佛塔及寺庙景观",
+    "batch": "V23"
+  },
+  {
+    "cn": "姬路城",
+    "en": "Himeji Castle",
+    "country": "日本",
+    "lat": 34.83333,
+    "lon": 134.7,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "architecture"
+    ],
+    "films": [
+      [
+        "1U_NxCAu56E",
+        "Himeji Castle | Japan Travel Vlog",
+        "古迹探访"
+      ],
+      [
+        "NLA4DpSe9ig",
+        "Hyogo Japan Vlog: Himeji Castle, Mt. Rokko &amp; Awaji Island｜Things to Know Before ",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/661/",
+    "coordinateSource": "https://whc.unesco.org/en/list/661/maps/",
+    "reason": "日本保存完整的近世城堡",
+    "batch": "V23"
+  },
+  {
+    "cn": "圣米歇尔山",
+    "en": "Mont-Saint-Michel",
+    "country": "法国",
+    "lat": 48.63556,
+    "lon": -1.51056,
+    "region": "欧洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1Z94y1B7A3",
+        "Vlog | 来圣米歇尔山散散心吧 | 逃离城市计划 | Mont Saint-Michel",
+        "古迹探访"
+      ],
+      [
+        "cChBeQoT67E",
+        "[法國EP3] 聖米歇爾山一日遊⛰世界文化遺產．朝聖海上聖殿Mount Saint Michel | kayan.c 蔡嘉欣",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/80/",
+    "coordinateSource": "https://whc.unesco.org/en/list/80/maps/",
+    "reason": "潮汐岛上的中世纪修道院",
+    "batch": "V23"
+  },
+  {
+    "cn": "卡尔卡松古城",
+    "en": "Carcassonne",
+    "country": "法国",
+    "lat": 43.20706,
+    "lon": 2.36366,
+    "region": "欧洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "architecture"
+    ],
+    "films": [
+      [
+        "mv5EybN8uNA",
+        "自驾去法国南部城市卡尔卡松 看城堡 游小巷 吃当地美食 Tour the Ancient French City of Carcassonne",
+        "古迹探访"
+      ],
+      [
+        "gn2hyTjd8TM",
+        "🇫🇷『Carcassonne + Toulouse VLOG』南法佛系出游｜🌹之城｜欧洲现存的最大城堡🏰｜卡酥来砂锅 🥘｜食物盲盒｜卡尔卡松+图卢兹 ",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/345/",
+    "coordinateSource": "https://whc.unesco.org/en/list/345/maps/",
+    "reason": "保存有中世纪双层城墙的要塞古城",
+    "batch": "V23"
+  },
+  {
+    "cn": "马尔堡城堡",
+    "en": "Malbork Castle",
+    "country": "波兰",
+    "lat": 54.041,
+    "lon": 19.02972,
+    "region": "欧洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "architecture"
+    ],
+    "films": [
+      [
+        "Oi15Ju50lHw",
+        "Inside Malbork Castle | World's Largest Castle (VLOG)",
+        "古迹探访"
+      ],
+      [
+        "bGAcmnuWAts",
+        "The World’s Biggest Medieval Castle in Poland 🇵🇱🏰 | Malbork",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/847/",
+    "coordinateSource": "https://whc.unesco.org/en/list/847/maps/",
+    "reason": "条顿骑士团砖石城堡",
+    "batch": "V23"
+  },
+  {
+    "cn": "塞哥维亚城堡",
+    "en": "Alcazar of Segovia",
+    "country": "西班牙",
+    "lat": 40.9525,
+    "lon": -4.1325,
+    "region": "欧洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "architecture"
+    ],
+    "films": [
+      [
+        "-staPBM4yt4",
+        "【西班牙自由行】Ep.13 塞哥維亞古城 Segovia｜詳細交通、景點、美食攻略｜羅馬水道橋 Acueducto de Segovia｜塞哥維亞城堡 Alcá",
+        "古迹探访"
+      ],
+      [
+        "VpDAmFhp0iI",
+        "Spain's Most Beautiful Medieval City | Segovia Spain Walking Tour",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/311/",
+    "coordinateSource": "https://mapcarta.com/25251196",
+    "reason": "塞哥维亚古城内的中世纪堡垒宫殿；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "香波堡",
+    "en": "Chateau de Chambord",
+    "country": "法国",
+    "lat": 47.61611,
+    "lon": 1.51722,
+    "region": "欧洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1vq4y1i7sj",
+        "[法国留学vlog008]二月碎片 勒芒卡丁车 达芬奇故居 香波堡 说走就走的旅行",
+        "古迹探访"
+      ],
+      [
+        "OspJWpFuHNM",
+        "法國北部_EP-15 _香波城堡 (Château de Chambord)",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/933/",
+    "coordinateSource": "https://www.wikidata.org/wiki/Q205367",
+    "reason": "卢瓦尔河谷文艺复兴宫殿；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "伦敦塔",
+    "en": "Tower of London",
+    "country": "英国",
+    "lat": 51.508,
+    "lon": -0.076,
+    "region": "欧洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "architecture"
+    ],
+    "films": [
+      [
+        "ChCi1CGFt50",
+        "Tower of London tour | UK travel vlog",
+        "古迹探访"
+      ],
+      [
+        "9e4l9kt_g98",
+        "London | Tower of London | Travel Guide",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/488/",
+    "coordinateSource": "https://whc.unesco.org/document/216825#page=1",
+    "reason": "诺曼时期发展的王室堡垒",
+    "batch": "V23"
+  },
+  {
+    "cn": "克伦堡宫",
+    "en": "Kronborg Castle",
+    "country": "丹麦",
+    "lat": 56.03889,
+    "lon": 12.62083,
+    "region": "欧洲",
+    "topics": [
+      "unesco",
+      "castles"
+    ],
+    "films": [
+      [
+        "JfID7q6F0wU",
+        "A tour of Kronborg Castle, the real-life Elsinore of Hamlet [Denmark Vlog] 2023",
+        "古迹探访"
+      ],
+      [
+        "rdPL4kArlro",
+        "丹麥🇩🇰EP2最強雙堡！走進「北歐凡爾賽宮」腓特烈堡與莎士比亞《哈姆雷特》原型：克倫堡｜Vlog #腓特烈堡 #克倫堡 #丹麥 #歐洲旅遊 #denmark",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/696/",
+    "coordinateSource": "https://whc.unesco.org/en/list/696/maps/",
+    "reason": "赫尔辛格海峡要塞和文艺复兴王宫",
+    "batch": "V23"
+  },
+  {
+    "cn": "蒙特城堡",
+    "en": "Castel del Monte",
+    "country": "意大利",
+    "lat": 41.08481,
+    "lon": 16.27094,
+    "region": "欧洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "architecture"
+    ],
+    "films": [
+      [
+        "6XTcWkWRyjo",
+        "Castel del Monte 360° walking tour - Puglia (Italy) - exterior and interior",
+        "古迹探访"
+      ],
+      [
+        "pAZjE4_q87I",
+        "A trip to Puglia! Castel Del Monte &amp; Corato (BA). Back to basics.",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/398/",
+    "coordinateSource": "https://whc.unesco.org/en/list/398/maps/",
+    "reason": "八角形中世纪堡垒",
+    "batch": "V23"
+  },
+  {
+    "cn": "德里红堡",
+    "en": "Red Fort Delhi",
+    "country": "印度",
+    "lat": 28.65556,
+    "lon": 77.24083,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "architecture"
+    ],
+    "films": [
+      [
+        "sAWvhsRu5dE",
+        "Visiting the RED FORT - New Delhi [Lal Qila] - Beautiful India",
+        "古迹探访"
+      ],
+      [
+        "QTMMaFCMTtg",
+        "RED FORT Delhi Full Tour | History, Museum &amp; Tickets | लाल किला Guide",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/231/",
+    "coordinateSource": "https://whc.unesco.org/en/list/231/maps/",
+    "reason": "莫卧儿王朝红砂岩宫堡",
+    "batch": "V23"
+  },
+  {
+    "cn": "琥珀堡",
+    "en": "Amber Fort Jaipur",
+    "country": "印度",
+    "lat": 26.98472,
+    "lon": 75.85194,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "architecture"
+    ],
+    "films": [
+      [
+        "AL7P0aNqrDs",
+        "Amber Palace Jaipur: Complete Guided Tour &amp; History #jaipur #amerfortjaipur",
+        "古迹探访"
+      ],
+      [
+        "GCrgjKI7i0U",
+        "AMBER FORT TOUR - The Best of Jaipur, India [2024 Travel Guide]",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/247/",
+    "coordinateSource": "https://whc.unesco.org/en/list/247/maps/",
+    "reason": "拉贾斯坦山地要塞之一；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "拉利贝拉岩石教堂",
+    "en": "Lalibela",
+    "country": "埃塞俄比亚",
+    "lat": 12.03333,
+    "lon": 38.81667,
+    "region": "非洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "5-ejzbGRMhs",
+        "埃塞俄比亚 02｜世界文化遗产：拉利贝拉岩石教堂｜Ethiopia Lalibela Rock-Hewn Churches",
+        "古迹探访"
+      ],
+      [
+        "y_B58oRquE4",
+        "【伊索比亞2】世界第八大奇觀！一整塊石頭都是教堂！？伊索比亞的耶路撒冷！？傳說中的岩石教堂！ Ethiopia Lalibela Vlog Eng Sub",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/18/",
+    "coordinateSource": "https://whc.unesco.org/en/list/18/maps/",
+    "reason": "从岩石雕凿的埃塞俄比亚中世纪教堂群",
+    "batch": "V23"
+  },
+  {
+    "cn": "巴尔贝克",
+    "en": "Baalbek",
+    "country": "黎巴嫩",
+    "lat": 34.00667,
+    "lon": 36.20417,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins"
+    ],
+    "films": [
+      [
+        "BV14e4y1u7w7",
+        "经历数次大地震和两千年战乱的黎巴嫩巴勒贝克太阳神庙，是现存世界上规模最大保存最完整的罗马帝国神庙。跟着炫迈一起去目睹这一神迹吧。",
+        "古迹探访"
+      ],
+      [
+        "55JsICSqPIA",
+        "BAALBEK - Lebanon's BEST DAY TRIP from Beirut 🇱🇧 (Temples, Food, and Landscape",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/294/",
+    "coordinateSource": "https://whc.unesco.org/en/list/294/maps/",
+    "reason": "黎巴嫩罗马时期大型神庙遗址",
+    "batch": "V23"
+  },
+  {
+    "cn": "以弗所",
+    "en": "Ephesus",
+    "country": "土耳其",
+    "lat": 37.94139,
+    "lon": 27.34056,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins"
+    ],
+    "films": [
+      [
+        "BV1sQRYYUERW",
+        "曾经罗马帝国亚洲省的首府，如今是全球最著名的历史遗址之一。土耳其西海岸这片橄榄树林中，藏着古罗马最硬核的文明样本。这里就是以弗所Ephesus古城。",
+        "古迹探访"
+      ],
+      [
+        "oKLUsm0Ki3o",
+        "【土耳其Vlog】穿越千年古城以弗所 🇹🇷 | Ephesus Ancient City Walk",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1018/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1018/maps/",
+    "reason": "古希腊罗马城市遗址",
+    "batch": "V23"
+  },
+  {
+    "cn": "特奥蒂瓦坎",
+    "en": "Teotihuacan",
+    "country": "墨西哥",
+    "lat": 19.69167,
+    "lon": -98.84167,
+    "region": "北美洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1UW4y1f7e8",
+        "墨西哥之旅——特奥蒂瓦坎",
+        "古迹探访"
+      ],
+      [
+        "I47PMEPI8wI",
+        "Teotihuacan, Mexico, walking tour 4k 60fps",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/414/",
+    "coordinateSource": "https://whc.unesco.org/en/list/414/maps/",
+    "reason": "中美洲前西班牙时期城市及金字塔",
+    "batch": "V23"
+  },
+  {
+    "cn": "奇琴伊察",
+    "en": "Chichen Itza",
+    "country": "墨西哥",
+    "lat": 20.68274,
+    "lon": -88.56865,
+    "region": "北美洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1CH9bYfEWA",
+        "探索奇琴伊察的玛雅金字塔！《古墓丽影：暗影》圣地巡礼〖独行墨西哥VLOG〗〖4K〗",
+        "古迹探访"
+      ],
+      [
+        "5Q2TKXC_icE",
+        "*坎昆孕期蜜月之旅* Vlog#3 墨西哥必去景點!世界七大奇蹟的奇琴伊察 | 垂降進入尤卡坦半島的最大天坑到底長怎樣?",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/483/",
+    "coordinateSource": "https://whc.unesco.org/en/list/483/maps/",
+    "reason": "玛雅大型城市遗址",
+    "batch": "V23"
+  },
+  {
+    "cn": "蒂卡尔",
+    "en": "Tikal",
+    "country": "危地马拉",
+    "lat": 17.21667,
+    "lon": -89.61667,
+    "region": "北美洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "architecture"
+    ],
+    "films": [
+      [
+        "nNod84xjmTU",
+        "TIKAL, GUATEMALA | Walking Tour &amp; More (Flores too!) | TRAVEL VLOG",
+        "古迹探访"
+      ],
+      [
+        "Czyxp-bCoU0",
+        "TIKAL NATIONAL PARK | Guatemala Travel Vlog",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/64/",
+    "coordinateSource": "https://whc.unesco.org/en/list/64/maps/",
+    "reason": "热带森林中的玛雅古城（世界文化与自然混合遗产）",
+    "batch": "V23"
+  },
+  {
+    "cn": "科潘遗址",
+    "en": "Copan Ruins",
+    "country": "洪都拉斯",
+    "lat": 14.838,
+    "lon": -89.142,
+    "region": "北美洲",
+    "topics": [
+      "unesco",
+      "ruins"
+    ],
+    "films": [
+      [
+        "BV1AEGrzvEhL",
+        "洪都拉斯 HONDURAS | 科潘遗址见证过玛雅文明的辉煌，也见证过中国与洪都拉斯的考古合作",
+        "古迹探访"
+      ],
+      [
+        "cNBhCmjjpw8",
+        "【宏都拉斯1】失落的帝國之馬雅文明的奇蹟--科潘遺跡 Honduras Vlog: Copan Ruinas",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/129/",
+    "coordinateSource": "https://whc.unesco.org/en/list/129/maps/",
+    "reason": "玛雅城市与雕刻遗存",
+    "batch": "V23"
+  },
+  {
+    "cn": "梅萨维德遗址",
+    "en": "Mesa Verde",
+    "country": "美国",
+    "lat": 37.26167,
+    "lon": -108.48556,
+    "region": "北美洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1HZ421n7DV",
+        "09｜住在峭壁里也行？肉酱意面配悬崖｜房车环美到科罗拉多绿台地国家公园（Mesa Verde National Park）",
+        "古迹探访"
+      ],
+      [
+        "V4rDvAjytSo",
+        "Ancient Cliff Dwelling in Mesa Verde National Park | A Van Life Family Vlog",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/27/",
+    "coordinateSource": "https://whc.unesco.org/en/list/27/maps/",
+    "reason": "祖先普韦布洛人的悬崖聚落",
+    "batch": "V23"
+  },
+  {
+    "cn": "大津巴布韦遗址",
+    "en": "Great Zimbabwe",
+    "country": "津巴布韦",
+    "lat": -20.27117,
+    "lon": 30.93327,
+    "region": "非洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "architecture"
+    ],
+    "films": [
+      [
+        "dkzAk2HPnA8",
+        "THE GREAT ZIMBABWE TOUR",
+        "古迹探访"
+      ],
+      [
+        "1wUMSkQ4IWc",
+        "THE GREAT ZIMBABWE RUINS - ZIMBABWE TRAVEL VLOG",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/364/",
+    "coordinateSource": "https://whc.unesco.org/en/list/364/maps/",
+    "reason": "南部非洲石砌古城遗址",
+    "batch": "V23"
+  },
+  {
+    "cn": "波斯波利斯",
+    "en": "Persepolis",
+    "country": "伊朗",
+    "lat": 29.93444,
+    "lon": 52.89028,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1DN9bY6E1U",
+        "波斯波利斯，探访2500年前的古波斯建筑群",
+        "古迹探访"
+      ],
+      [
+        "_-YNOuPQqZg",
+        "We DID NOT EXPECT THIS in Iran (Persepolis travel vlog)",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/114/",
+    "coordinateSource": "https://whc.unesco.org/en/list/114/maps/",
+    "reason": "阿契美尼德王朝宫殿遗址",
+    "batch": "V23"
+  },
+  {
+    "cn": "哈图沙",
+    "en": "Hattusha",
+    "country": "土耳其",
+    "lat": 40.01389,
+    "lon": 34.62056,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins"
+    ],
+    "films": [
+      [
+        "BV15zrSBNE5N",
+        "世界文化遗产赫梯王国旧址：土耳其哈图沙",
+        "古迹探访"
+      ],
+      [
+        "EyLmKb9CrBs",
+        "HITTITES | | HITTITE EMPIRE | HATTUSHA ANCIENT CITY TOUR | CITY OF A THOUSAND GO",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/377/",
+    "coordinateSource": "https://whc.unesco.org/en/list/377/maps/",
+    "reason": "赫梯帝国都城遗址",
+    "batch": "V23"
+  },
+  {
+    "cn": "锡吉里耶",
+    "en": "Sigiriya",
+    "country": "斯里兰卡",
+    "lat": 7.95,
+    "lon": 80.75,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1F24y1J7i7",
+        "斯里兰卡 狮子岩 4K HDR 60FPS Dolby Vision - Sigiriya, Sri Lanka",
+        "古迹探访"
+      ],
+      [
+        "gKeCHE3n0Tg",
+        "🇱🇰 斯里蘭卡國寶景點獅子岩｜超詳細交通+遊覽攻略 Lion Rock Bus Guide &amp; Travel Guide 斯里兰卡锡吉里耶一日游+锡吉里耶交",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/202/",
+    "coordinateSource": "https://whc.unesco.org/en/list/202/maps/",
+    "reason": "斯里兰卡巨岩上的王宫遗址",
+    "batch": "V23"
+  },
+  {
+    "cn": "阿努拉德普勒",
+    "en": "Anuradhapura",
+    "country": "斯里兰卡",
+    "lat": 8.33333,
+    "lon": 80.38333,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "ruins"
+    ],
+    "films": [
+      [
+        "1jW7IYyUq6M",
+        "Anuradhapura - Sri Lanka's First Capital | Sri Lanka Travel Vlog",
+        "古迹探访"
+      ],
+      [
+        "f9FjGKRkSWk",
+        "The Sacred City of Anuradhapura | SRI LANKA SERIES",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/200/",
+    "coordinateSource": "https://whc.unesco.org/en/list/200/maps/",
+    "reason": "斯里兰卡古代佛教都城",
+    "batch": "V23"
+  },
+  {
+    "cn": "波隆纳鲁沃",
+    "en": "Polonnaruwa",
+    "country": "斯里兰卡",
+    "lat": 7.91583,
+    "lon": 81.00056,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "ruins"
+    ],
+    "films": [
+      [
+        "2JhL1cKDBJg",
+        "【斯里蘭卡自由行 EP3】門票竟然要35美金？！世界遺產「獅子岩」！路上驚見野生大象群出沒 🐘｜Polonnaruwa波隆納魯沃古城",
+        "古迹探访"
+      ],
+      [
+        "5MXLUDvixSo",
+        "Polonnaruwa Ruins | Indian in Sri Lanka | Travel Vlog 8",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/201/",
+    "coordinateSource": "https://whc.unesco.org/en/list/201/maps/",
+    "reason": "斯里兰卡中世纪都城遗址",
+    "batch": "V23"
+  },
+  {
+    "cn": "素可泰",
+    "en": "Sukhothai",
+    "country": "泰国",
+    "lat": 17.01,
+    "lon": 99.82,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "ruins"
+    ],
+    "films": [
+      [
+        "vC3-J7RzDt8",
+        "【人生必去】素可泰水燈節🎇｜泰國最美最浪漫節慶｜水燈節天燈節｜煙花｜泰國深度遊｜素可泰｜泰國旅遊｜泰國｜自由行｜Sukhothai｜Loy Krathong｜",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/574/",
+    "coordinateSource": "https://github.com/Yao9888/earth-roulette/blob/v20/data.js",
+    "reason": "素可泰王国历史城镇；沿用原地点代表坐标",
+    "existing": true,
+    "batch": "V23"
+  },
+  {
+    "cn": "大城",
+    "en": "Ayutthaya",
+    "country": "泰国",
+    "lat": 14.35,
+    "lon": 100.57,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "ruins"
+    ],
+    "films": [
+      [
+        "BV1XQxZeCEUB",
+        "Vlog#45.✨大城府：泰国周边被低估的小众古城 | 一日游保姆级攻略：曼谷→大城府→清迈（红丝绒列车） | 大城古都，辉煌而落寞",
+        "古迹探访"
+      ],
+      [
+        "vfht08LkRUY",
+        "大城府Ayutthaya古城寺廟/泰國二手市集/田園咖啡廳/大城超值住宿看過來/大城夜市",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/576/",
+    "coordinateSource": "https://github.com/Yao9888/earth-roulette/blob/v20/data.js",
+    "reason": "暹罗阿瑜陀耶王国都城遗址；沿用原地点代表坐标",
+    "existing": true,
+    "batch": "V23"
+  },
+  {
+    "cn": "亨比遗址",
+    "en": "Hampi",
+    "country": "印度",
+    "lat": 15.31444,
+    "lon": 76.47167,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "ruins"
+    ],
+    "films": [
+      [
+        "X6dndJYMyDM",
+        "Amazed by HAMPI 🇮🇳 Karnataka India Solo Travel Vlog",
+        "古迹探访"
+      ],
+      [
+        "4YkUr74aGOE",
+        "Hampi🇮🇳 India's Lost Stone Empire That Looks Like Another Planet | 4K",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/241/",
+    "coordinateSource": "https://whc.unesco.org/en/list/241/maps/",
+    "reason": "毗奢耶那伽罗王朝遗址",
+    "batch": "V23"
+  },
+  {
+    "cn": "菩提伽耶大菩提寺",
+    "en": "Mahabodhi Temple",
+    "country": "印度",
+    "lat": 24.69528,
+    "lon": 84.99389,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV14c411E78H",
+        "中国妹子探索佛教起源地：印菩提伽耶寺，真实的印度原来是这样",
+        "古迹探访"
+      ],
+      [
+        "OGJ7XkjDTyk",
+        "摩訶菩提摩訶毘羅寺菩提伽耶 | MAHABODHI mahavihara temple bodhgaya puja | bodhmahotsava bodhga",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1056/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1056/maps/",
+    "reason": "佛教觉悟圣地寺院",
+    "batch": "V23"
+  },
+  {
+    "cn": "法塔赫布尔西格里",
+    "en": "Fatehpur Sikri",
+    "country": "印度",
+    "lat": 27.09753,
+    "lon": 77.6665,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "architecture"
+    ],
+    "films": [
+      [
+        "2bT-XjvwwOA",
+        "फतेहपुर सीकरी | Fatehpur Sikri | Complete Tour | #ExploreAgra",
+        "古迹探访"
+      ],
+      [
+        "HtX5cR6JseA",
+        "Fatehpur Sikri | Full Guided Tour in Hindi | Travel Tips | March 2022",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/255/",
+    "coordinateSource": "https://whc.unesco.org/en/list/255/maps/",
+    "reason": "莫卧儿王朝曾用都城宫殿群",
+    "batch": "V23"
+  },
+  {
+    "cn": "古梅尔夫",
+    "en": "Ancient Merv",
+    "country": "土库曼斯坦",
+    "lat": 37.66483,
+    "lon": 62.17489,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "silk"
+    ],
+    "films": [
+      [
+        "nOdj4hwTIC0",
+        "Exploring the Wonders of Ancient Merv: Turkmenistan's Hidden Gem",
+        "古迹探访"
+      ],
+      [
+        "-BnOkcKcEKY",
+        "Westernmost Point where Buddhism Spread in the World (TURKMENISTAN 🇹🇲)",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/886/",
+    "coordinateSource": "https://whc.unesco.org/en/list/886/maps/",
+    "reason": "古丝路绿洲城市遗址",
+    "batch": "V23"
+  },
+  {
+    "cn": "希瓦伊钦·卡拉",
+    "en": "Itchan Kala",
+    "country": "乌兹别克斯坦",
+    "lat": 41.37809,
+    "lon": 60.36025,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "silk"
+    ],
+    "films": [
+      [
+        "-XeGfjPEvbk",
+        "【ウズベキスタン旅行】ヒヴァ観光｜世界遺産イチャン・カラの絶景と夜景を街歩き",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/543/",
+    "coordinateSource": "https://whc.unesco.org/en/list/543/maps/",
+    "reason": "丝路绿洲希瓦有城墙内城",
+    "batch": "V23"
+  },
+  {
+    "cn": "霍贾·艾哈迈德·亚萨维陵墓",
+    "en": "Mausoleum of Khoja Ahmed Yasawi",
+    "country": "哈萨克斯坦",
+    "lat": 43.29769,
+    "lon": 68.27106,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "silk",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1EFnfe6E61",
+        "中亚行记4：亚萨维陵墓/艾莎·比比 （丝绸之路-南哈萨克斯坦）",
+        "古迹探访"
+      ],
+      [
+        "LOPBJK1Ja9I",
+        "The Mausoleum of Hodsha Ahmed Yasawi - Pilgrimage to Turkestan, Kazakhstan | Tre",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1103/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1103/maps/",
+    "reason": "帖木儿时期重要苏菲圣人陵墓",
+    "batch": "V23"
+  },
+  {
+    "cn": "特洛伊遗址",
+    "en": "Troy",
+    "country": "土耳其",
+    "lat": 39.95644,
+    "lon": 26.239,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins"
+    ],
+    "films": [
+      [
+        "wMa5JHsuDDI",
+        "【廣東話】土耳其 特洛伊（木馬屠城記） Troy, Türkiye",
+        "古迹探访"
+      ],
+      [
+        "6dslU9fTG3E",
+        "Troya (Troy) Ancient City 4K Walking Tour Truva Çanakkale/Turkey",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/849/",
+    "coordinateSource": "https://whc.unesco.org/en/list/849/maps/",
+    "reason": "安纳托利亚多层古城遗址",
+    "batch": "V23"
+  },
+  {
+    "cn": "巴尔米拉",
+    "en": "Palmyra",
+    "country": "叙利亚",
+    "lat": 34.55417,
+    "lon": 38.26667,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "silk"
+    ],
+    "films": [
+      [
+        "Lf0zoK0yiTY",
+        "Life Inside The Syria's Most Devastated Cities | Palmyra, Syria – Story 155 | Tr",
+        "古迹探访"
+      ],
+      [
+        "z5OifxfBNzQ",
+        "Ancient City of Palmyra, Syria",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/23/",
+    "coordinateSource": "https://whc.unesco.org/en/list/23/maps/",
+    "reason": "连接东西方贸易的古代绿洲城",
+    "batch": "V23"
+  },
+  {
+    "cn": "巴姆古城",
+    "en": "Bam Citadel",
+    "country": "伊朗",
+    "lat": 29.11683,
+    "lon": 58.36667,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "silk",
+      "architecture"
+    ],
+    "films": [
+      [
+        "GEkbdDJxWGk",
+        "IRAN Bam Citadel",
+        "古迹探访"
+      ],
+      [
+        "EM6o7rLO6Tg",
+        "Iran, walking in Bam,kerman | ولاگ سفر به بم",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1208/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1208/maps/",
+    "reason": "伊朗高原古代贸易通道的土城",
+    "batch": "V23"
+  },
+  {
+    "cn": "格雷梅岩窟群",
+    "en": "Goreme Rock Sites",
+    "country": "土耳其",
+    "lat": 38.66667,
+    "lon": 34.85,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "5FZhbTv-OCw",
+        "【土耳其自由行】世界文化遺產！神秘地下城！過萬人生活｜地標卡帕多奇亞(格雷梅)一日遊：熱門綠線10小時行程｜EP4｜Kiki and May Ft. Surfs",
+        "古迹探访"
+      ],
+      [
+        "QrDyui_3cBU",
+        "【Vlog】土耳其🇹🇷 - Best Cave Hotel To View Hot Air Balloon｜土耳其 卡帕多奇亚 洞穴酒店 ｜Goreme 格",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/357/",
+    "coordinateSource": "https://whc.unesco.org/en/list/357/maps/",
+    "reason": "卡帕多奇亚混合遗产的洞穴教堂与聚落，采用格雷梅片区代表点",
+    "batch": "V23"
+  },
+  {
+    "cn": "莫斯塔尔古桥",
+    "en": "Mostar Old Bridge",
+    "country": "波斯尼亚和黑塞哥维那",
+    "lat": 43.33731,
+    "lon": 17.815,
+    "region": "欧洲",
+    "topics": [
+      "unesco",
+      "architecture"
+    ],
+    "films": [
+      [
+        "dscowqaWq1c",
+        "MOSTAR Old Town Without Crowds | Exploring Bosnia's Balkan Paradise 🇧🇦",
+        "古迹探访"
+      ],
+      [
+        "p5MwFPre6uk",
+        "Walking Tour Mostar Old Town 4K - Bosnia Herzegovina",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/946/",
+    "coordinateSource": "https://whc.unesco.org/en/list/946/maps/",
+    "reason": "奥斯曼拱桥及历史城区",
+    "batch": "V23"
+  },
+  {
+    "cn": "比萨斜塔",
+    "en": "Leaning Tower of Pisa",
+    "country": "意大利",
+    "lat": 43.72306,
+    "lon": 10.39639,
+    "region": "欧洲",
+    "topics": [
+      "unesco",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1wG4y1T7ts",
+        "跟着UP主出行看世界:80漫步游意大利佛罗伦萨2比萨斜塔下近距离徒步旅行",
+        "古迹探访"
+      ],
+      [
+        "okwXDknPg5k",
+        "Leaning Tower of Pisa Italy Walking Tour 4K",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/395/",
+    "coordinateSource": "https://whc.unesco.org/en/list/395/maps/",
+    "reason": "比萨主教座堂广场钟楼",
+    "batch": "V23"
+  },
+  {
+    "cn": "悉尼歌剧院",
+    "en": "Sydney Opera House",
+    "country": "澳大利亚",
+    "lat": -33.85667,
+    "lon": 151.21528,
+    "region": "大洋洲",
+    "topics": [
+      "unesco",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1BV411a7Pz",
+        "〖绝对4K精品画质〗悉尼歌剧院春季步行- 环形码头",
+        "古迹探访"
+      ],
+      [
+        "ON55FVyCbyA",
+        "Sydney Opera House Guided Walking Tour - Australia",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/166/",
+    "coordinateSource": "https://whc.unesco.org/en/list/166/maps/",
+    "reason": "20世纪代表性现代建筑",
+    "batch": "V23"
+  },
+  {
+    "cn": "迈泰奥拉",
+    "en": "Meteora",
+    "country": "希腊",
+    "lat": 39.71667,
+    "lon": 21.63333,
+    "region": "欧洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "JqOV2SME38A",
+        "希臘自駕遊EP3：直達「天空之城」邁泰奧拉(Meteora)！懸崖修道院的震撼之旅",
+        "古迹探访"
+      ],
+      [
+        "jLwUYrm4JsI",
+        "【大開眼界】真實版天空之城🏰☁️世界文化遺產 - Meteora",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/455/",
+    "coordinateSource": "https://whc.unesco.org/en/list/455/maps/",
+    "reason": "建在岩柱之上的东正教修道院（世界文化与自然混合遗产）",
+    "batch": "V23"
+  },
+  {
+    "cn": "阿布辛贝神庙",
+    "en": "Abu Simbel",
+    "country": "埃及",
+    "lat": 22.33722,
+    "lon": 31.62581,
+    "region": "非洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1Hm4y1F76b",
+        "带你一路走到底参观阿布辛贝神庙内部",
+        "古迹探访"
+      ],
+      [
+        "sFV2W3m_0N8",
+        "ABU SIMBEL - INSIDE the GREAT TEMPLE - ANCIENT EGYPT VLOG #travelvlog",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/88/",
+    "coordinateSource": "https://whc.unesco.org/en/list/88/maps/",
+    "reason": "拉美西斯二世时期岩石神庙；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "天坛",
+    "en": "Temple of Heaven",
+    "country": "中国",
+    "lat": 39.88217,
+    "lon": 116.40667,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1PQ4y197w1",
+        "探寻天坛公园神奇的回音壁，据说能够百米传音",
+        "古迹探访"
+      ],
+      [
+        "SWa_6VzftEU",
+        "[4K CHINA] Walking Tour In Temple of Heaven | Beijing | China Walking Tour",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/881/",
+    "coordinateSource": "https://whc.unesco.org/en/list/881/maps/",
+    "reason": "明清皇家祭天建筑群",
+    "batch": "V23"
+  },
+  {
+    "cn": "莫高窟",
+    "en": "Mogao Caves",
+    "country": "中国",
+    "lat": 40.03732,
+    "lon": 94.80421,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "silk",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1oboeYgE1r",
+        "走进莫高窟329窟（飞天莲花藻井）",
+        "古迹探访"
+      ],
+      [
+        "-NUkxiZmYx0",
+        "Dunhuang Mogao Grottoes And Colorful Night Market | China's UNESCO World Heritag",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/440/",
+    "coordinateSource": "https://mapcarta.com/N512563307",
+    "reason": "敦煌丝路佛教石窟",
+    "batch": "V23"
+  },
+  {
+    "cn": "乐山大佛",
+    "en": "Leshan Giant Buddha",
+    "country": "中国",
+    "lat": 29.54472,
+    "lon": 103.77333,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1BV4y1M7Qa",
+        "乐山大佛航拍全景，乐山大佛一日游，乐山大佛全貌",
+        "古迹探访"
+      ],
+      [
+        "0Wdw_WDOVtM",
+        "Leshan Giant Buddha - Walking Tour - Sichuan, China - 4K",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/779/",
+    "coordinateSource": "https://whc.unesco.org/en/list/779/maps/",
+    "reason": "唐代大型摩崖佛像（世界文化与自然混合遗产）；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "龙门石窟",
+    "en": "Longmen Grottoes",
+    "country": "中国",
+    "lat": 34.46667,
+    "lon": 112.46667,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1X84y1b7cJ",
+        "〖旅行短片〗跃游龙门——龙门石窟Vlog 4K",
+        "古迹探访"
+      ],
+      [
+        "MAG4BFUr0H8",
+        "Longmen Grottoes Walking Tour, The Wonder of Over 100,000 Buddha Statues | Luoya",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1003/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1003/maps/",
+    "reason": "洛阳北魏至唐代石窟艺术",
+    "batch": "V23"
+  },
+  {
+    "cn": "云冈石窟",
+    "en": "Yungang Grottoes",
+    "country": "中国",
+    "lat": 40.10972,
+    "lon": 113.12222,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1dY4y1Q72H",
+        "旅行Vlog-1 大同云冈石窟 疫情解封，我想出去浪浪山！",
+        "古迹探访"
+      ],
+      [
+        "Uxkd5ki9RT8",
+        "[4K China] World Heritage The Yungang Grottoes | Datong | 大同 云冈石窟 | China Walkin",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1039/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1039/maps/",
+    "reason": "大同北魏佛教石窟",
+    "batch": "V23"
+  },
+  {
+    "cn": "秦始皇陵兵马俑",
+    "en": "Terracotta Army",
+    "country": "中国",
+    "lat": 34.38519,
+    "lon": 109.27344,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV12XiLeuEGa",
+        "[全英] 中国旅游 VLOG | 在西安一星期 | 兵马俑, 长安十二时辰, 陕西历史博物馆, 城墙, 回民街, SAGA商场, 穿汉服",
+        "古迹探访"
+      ],
+      [
+        "KEGSTYzzVxM",
+        "西安Vlog EP 02｜「秦始皇陵兵馬俑Terracotta Army」一場穿越兩千多年的視覺盛宴｜在西安這座碳水之都竟然還能發生「Biang Biang麵」",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/441/",
+    "coordinateSource": "https://whc.unesco.org/en/list/441/maps/",
+    "reason": "秦代皇家陵墓陪葬陶俑；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "五台山",
+    "en": "Mount Wutai",
+    "country": "中国",
+    "lat": 39.03056,
+    "lon": 113.56333,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith"
+    ],
+    "films": [
+      [
+        "BV1DKxKeWEz8",
+        "五台山大朝台｜两日版Vlog",
+        "古迹探访"
+      ],
+      [
+        "r2XRJaIg6Z0",
+        "又见五台，一眼千年｜台怀镇的山风、古寺与旧时光. Returning to Wutai Mountain | A Thousand Years in One G",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1279/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1279/maps/",
+    "reason": "山西佛教圣山及寺院群",
+    "batch": "V23"
+  },
+  {
+    "cn": "胡马雍陵",
+    "en": "Humayun's Tomb",
+    "country": "印度",
+    "lat": 28.59333,
+    "lon": 77.25056,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "architecture"
+    ],
+    "films": [
+      [
+        "AHKh34t6If8",
+        "Humayun's Tomb - A tour inside and out",
+        "古迹探访"
+      ],
+      [
+        "hTN3nM6Mx40",
+        "Humayun’s Tomb - हुमायूँ का मकबरा | Humayun Tomb timing, Location and full tour ",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/232/",
+    "coordinateSource": "https://whc.unesco.org/en/list/232/maps/",
+    "reason": "德里莫卧儿园林陵墓",
+    "batch": "V23"
+  },
+  {
+    "cn": "顾特卜塔",
+    "en": "Qutb Minar",
+    "country": "印度",
+    "lat": 28.52583,
+    "lon": 77.18528,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "architecture",
+      "faith"
+    ],
+    "films": [
+      [
+        "SCRIO8yvfxc",
+        "The Incredible Qutb Minar, Delhi, India · 4K Walking Tour with Captions",
+        "古迹探访"
+      ],
+      [
+        "520ma7uvI2o",
+        "Qutb Minar (India) Vacation Travel Video Guide",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/233/",
+    "coordinateSource": "https://whc.unesco.org/en/list/233/maps/",
+    "reason": "德里伊斯兰纪念建筑群",
+    "batch": "V23"
+  },
+  {
+    "cn": "初溪土楼群",
+    "en": "Chuxi Tulou Cluster",
+    "country": "中国",
+    "lat": 24.55083,
+    "lon": 116.90028,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1Lm41127eN",
+        "打卡大鱼海棠取景地—福建初溪土楼群 真的是做梦会梦到的场景",
+        "古迹探访"
+      ],
+      [
+        "dM4qIvkTMd4",
+        "Chuxi Tulou Cluster (Fujian Tulou, China)",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1113/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1113/maps/",
+    "reason": "福建土楼世界文化遗产的初溪组团，客家夯土聚居建筑；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "桑奇佛塔",
+    "en": "Sanchi Stupa",
+    "country": "印度",
+    "lat": 23.47944,
+    "lon": 77.73972,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "films": [
+      [
+        "xy1QoNmCZnM",
+        "Sanchi Stupa Complete Tour Guide Vlog | Madhya Pradesh",
+        "古迹探访"
+      ],
+      [
+        "Bu3dIIqKtqE",
+        "穿越時光：探索古老的桑吉佛塔",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/524/",
+    "coordinateSource": "https://whc.unesco.org/en/list/524/maps/",
+    "reason": "印度早期佛教纪念建筑",
+    "batch": "V23"
+  },
+  {
+    "cn": "高昌故城",
+    "en": "Gaochang",
+    "country": "中国",
+    "lat": 42.8525,
+    "lon": 89.52778,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "silk"
+    ],
+    "films": [
+      [
+        "BV1ZV411p7yf",
+        "&lt;4K&gt;航拍·吐鲁番·交河故城·高昌故城·吐峪沟 丝绸之路世界文化遗产地",
+        "古迹探访"
+      ],
+      [
+        "_TCTlmHPMYY",
+        "中國新疆省吐魯番 高昌故城 | Landscape view of Gaochang Ruins in Turpan Xinjiang Province Chi",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "丝路吐鲁番盆地城址；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "交河故城",
+    "en": "Jiaohe",
+    "country": "中国",
+    "lat": 42.9525,
+    "lon": 89.06167,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "silk"
+    ],
+    "films": [
+      [
+        "BV1uMd6BvEV4",
+        "航拍交河故城：历经千年繁华最终于14世纪战火中废弃无人居住",
+        "古迹探访"
+      ],
+      [
+        "nrtXUbBpmkw",
+        "Explore Jiaohe Ancient City in Turpan, Xinjiang - Spectacular Silk Road Ancient ",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "丝路台地古城遗址；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "北庭故城",
+    "en": "Beshbalik",
+    "country": "中国",
+    "lat": 44.09694,
+    "lon": 89.2075,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "silk"
+    ],
+    "films": [
+      [
+        "BV1H2GJ6dET1",
+        "沉浸式体验新疆丝绸之路北庭故城遗址都说这里的朋友能看长视频 新疆自驾路上 分享我自己的见闻 希望大家喜欢",
+        "古迹探访"
+      ],
+      [
+        "BV17h411H746",
+        "新疆北庭故城，唐代都护府遗址，一个适合自驾品味历史底蕴的地方",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "丝路北道古城遗址；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "碎叶城遗址",
+    "en": "Suyab Ak-Beshim",
+    "country": "吉尔吉斯斯坦",
+    "lat": 42.80194,
+    "lon": 75.20333,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "silk"
+    ],
+    "films": [
+      [
+        "gLauxQg0mn4",
+        "李白出生不在中国？全网独家探访唐代西域重镇碎叶城Was Li Bai Born Outside of China? Exploring Suyab, a Tan",
+        "古迹探访"
+      ],
+      [
+        "HUuR_N7dLT8",
+        "Silk Roads in Kyrgyzstan. Part 2. Ak-Beshim (Suyab)",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "楚河流域丝路城市遗址；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "布拉纳塔",
+    "en": "Burana Tower",
+    "country": "吉尔吉斯斯坦",
+    "lat": 42.74667,
+    "lon": 75.25028,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "silk"
+    ],
+    "films": [
+      [
+        "xVrWimQv5lQ",
+        "Visiting Burana Tower In Kyrgyzstan",
+        "古迹探访"
+      ],
+      [
+        "dsgGID8Dwrw",
+        "How to Visit BURANA TOWER on a Day Trip from BISHKEK, KYRGYZSTAN Without a Tour",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "古巴拉萨衮遗址的宣礼塔；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "阿克尔塔斯遗址",
+    "en": "Akyrtas",
+    "country": "哈萨克斯坦",
+    "lat": 42.95361,
+    "lon": 71.80278,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "silk"
+    ],
+    "films": [
+      [
+        "n20o05IvHv4",
+        "Southern Kazakhstan. The Mysterious Palace of Akyrtas.",
+        "古迹探访"
+      ],
+      [
+        "Dc9K1l6cb94",
+        "Silk Roads in Kazakhstan: Akyrtas",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "丝路长安—天山廊道遗址点；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "克孜尔石窟",
+    "en": "Kizil Caves",
+    "country": "中国",
+    "lat": 41.78389,
+    "lon": 82.50556,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "silk",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1CGBzYQE7X",
+        "克孜尔千佛洞-包车游 ｜ 新疆旅游 iPhone 15 Pro Max Vlog",
+        "古迹探访"
+      ],
+      [
+        "bDL1VM-95Lk",
+        "44 Exploring the Ancient Silk Road｜Kizil Caves, Tianshan Canyon | Day Trip in Xi",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "龟兹佛教石窟；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "苏巴什佛寺遗址",
+    "en": "Subash Buddhist Ruins",
+    "country": "中国",
+    "lat": 41.85583,
+    "lon": 83.05111,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "silk",
+      "ruins"
+    ],
+    "films": [
+      [
+        "BV1v94y1L7Ui",
+        "〖库车〗千年的古龟兹文明，如今的新疆库车；人文和风景共存；苏巴什佛寺遗址；克孜尔千佛洞；库车大寺；热斯坦老街；库车王府；克孜尔魔鬼城；烈焰泉",
+        "古迹探访"
+      ],
+      [
+        "UgeaeDfIjs4",
+        "Exploring the Subash Buddhist Temple Ruins",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "库车佛寺遗址；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "炳灵寺石窟",
+    "en": "Bingling Temple",
+    "country": "中国",
+    "lat": 35.80789,
+    "lon": 103.04681,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "silk",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1CZ4y1A7Ao",
+        "〖游记〗甘肃炳灵寺石窟（第一集）",
+        "古迹探访"
+      ],
+      [
+        "ySpOHaj1ShI",
+        "【旅行】中国/蘭州/劉家峡ダム～炳霊寺石窟 1991年8月（黄河を船で行く）[Lanzhou,Gansu,Bingling Cave–Temple Comple",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "甘肃临夏佛教石窟；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "麦积山石窟",
+    "en": "Maijishan Grottoes",
+    "country": "中国",
+    "lat": 34.35083,
+    "lon": 106.00278,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "silk",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV121Gqz8E7J",
+        "甘肃天水（一）探四大石窟之一麦积山石窟，看1600年历史沧桑",
+        "古迹探访"
+      ],
+      [
+        "2fQEoMY_ImE",
+        "CHINA TRAVELOGUE #1 Tianshui and the Maijishan Buddhist Grottoes - Gansu - OFF T",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "甘肃天水石窟寺及泥塑；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "玉门关",
+    "en": "Yumen Pass",
+    "country": "中国",
+    "lat": 40.35361,
+    "lon": 93.86389,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "silk"
+    ],
+    "films": [
+      [
+        "BV1Gx421m7pV",
+        "〖河西走廊之旅〗汉代玉门关",
+        "古迹探访"
+      ],
+      [
+        "luB02sfpX60",
+        "甘肃敦煌玉门关，春风吹不到的地方，也是河西走廊的尽头｜Where the spring breeze cannot reach, there is Yumen ",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "汉代西北交通关隘；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "锁阳城遗址",
+    "en": "Suoyang City",
+    "country": "中国",
+    "lat": 40.24667,
+    "lon": 96.20306,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "silk"
+    ],
+    "films": [
+      [
+        "8VJ08RTEy3g",
+        "🌏775🌏 [Suoyang City Ruins] [锁阳城遗址]",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "河西走廊丝路城址；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "悬泉置遗址",
+    "en": "Xuanquan Posthouse",
+    "country": "中国",
+    "lat": 40.26472,
+    "lon": 95.32944,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "silk"
+    ],
+    "films": [
+      [
+        "BV1X14y157Q5",
+        "戈壁中的奇迹，探访敦煌悬泉置遗址，2300年前的服务区是什么样的",
+        "古迹探访"
+      ],
+      [
+        "2Gxzf2Fg2ME",
+        "悬泉置探秘 Exploring the Mystery of Xuanquanzhi",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "汉代丝路驿站遗址；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "大雁塔",
+    "en": "Great Wild Goose Pagoda",
+    "country": "中国",
+    "lat": 34.21972,
+    "lon": 108.95944,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "silk",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1rM4m1r7n5",
+        "〖西安VLOG〗拥有很多美好瞬间!12h绿皮火车/钟鼓楼逛吃打卡/大雁塔夜景",
+        "古迹探访"
+      ],
+      [
+        "sn9wZbBnklI",
+        "西安大雁塔，大唐不夜城 | Xi'an: Xi'An City Walk, Giant Wild Goose Pagoda, Datang Everbright",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1442/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1442/maps/",
+    "reason": "唐代佛教经籍传播纪念建筑；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "片治肯特古城",
+    "en": "Ancient Penjikent",
+    "country": "塔吉克斯坦",
+    "lat": 39.4869,
+    "lon": 67.61812,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "silk"
+    ],
+    "films": [
+      [
+        "HZgsSnaWRaQ",
+        "Ruines of 2500 Year Old Ancient City in Panjakent | 7 Lakes in Tajikistan | RK T",
+        "古迹探访"
+      ],
+      [
+        "G-eCqCJZSYg",
+        "Tajikistan Panjakent-(Penjikent) Part 2",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1675/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1675/maps/",
+    "reason": "粟特古城遗址；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "拉巴特·马利克驿站",
+    "en": "Rabati Malik Caravanserai",
+    "country": "乌兹别克斯坦",
+    "lat": 40.12308,
+    "lon": 65.14816,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins",
+      "silk"
+    ],
+    "films": [
+      [
+        "h5qDOdO7H6o",
+        "I Found the First Caravanserai Built by the Turks on Earth! | 1000-Year-Old Riba",
+        "古迹探访"
+      ],
+      [
+        "p9jROAPFpmA",
+        "HISTORY ALONG THE HIGHWAY - Rabati Malik Complex, Uzbekistan",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1675/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1675/maps/",
+    "reason": "中亚商旅驿站遗迹；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "沃布肯特宣礼塔",
+    "en": "Vobkent Minaret",
+    "country": "乌兹别克斯坦",
+    "lat": 40.01969,
+    "lon": 64.51798,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "silk",
+      "architecture"
+    ],
+    "films": [
+      [
+        "UFf6HD-3Uvk",
+        "Вабкентский минарет (1198-1199 гг.)",
+        "古迹探访"
+      ],
+      [
+        "dtQqXR75dtA",
+        "🇺🇿 Minaret of Vabkent. Uzbekistan #travel #MinaretofVabkent #Uzbekistan #kopuł",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1675/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1675/maps/",
+    "reason": "中亚丝路沿线古宣礼塔；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "纳格什班德建筑群",
+    "en": "Bahouddin Naqshband Complex",
+    "country": "乌兹别克斯坦",
+    "lat": 39.80238,
+    "lon": 64.53723,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "faith",
+      "silk",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BcBvVIl2ozE",
+        "Bahauddin Naqshband Bokhari Memorial Complex - Uzbekistan 4K Travel Channel",
+        "古迹探访"
+      ],
+      [
+        "X04Jaa7kp98",
+        "Uzbekistan Tour Day 4 - Visit to Imam Baha al-Din Naqshband Complex",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/1675/",
+    "coordinateSource": "https://whc.unesco.org/en/list/1675/maps/",
+    "reason": "布哈拉附近重要苏菲圣地；世界遗产组成部分",
+    "batch": "V23"
+  },
+  {
+    "cn": "贾伊瑟尔梅尔堡",
+    "en": "Jaisalmer Fort",
+    "country": "印度",
+    "lat": 26.9125,
+    "lon": 70.9125,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "castles",
+      "architecture"
+    ],
+    "films": [
+      [
+        "BV1gyoYBDEGB",
+        "印度古文化之旅(15)——打卡“金色之城”贾伊萨尔默尔",
+        "古迹探访"
+      ],
+      [
+        "C8vAu-m7MLc",
+        "Last LIVING FORT in India🇮🇳 Jaisalmer Rajasthan Travel Vlog: Jaisalmer Fort, B",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/247/",
+    "coordinateSource": "https://whc.unesco.org/en/list/247/maps/",
+    "reason": "拉贾斯坦古堡仍有居民生活",
+    "batch": "V23"
+  },
+  {
+    "cn": "贡乌尔遗址",
+    "en": "Gonur Tepe",
+    "country": "土库曼斯坦",
+    "lat": 38.21611,
+    "lon": 62.03667,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "ruins"
+    ],
+    "films": [
+      [
+        "GZxa4aulcnc",
+        "GONUR DEPE: TURKMENISTAN'S LOST CITY",
+        "古迹探访"
+      ]
+    ],
+    "source": "https://whc.unesco.org/en/list/886/",
+    "coordinateSource": "https://whc.unesco.org/en/list/886/maps/",
+    "reason": "古代马尔古什文明考古遗址",
+    "batch": "V23"
+  },
+  {
+    "cn": "撒马尔罕",
+    "en": "Samarkand",
+    "country": "乌兹别克斯坦",
+    "lat": 39.65,
+    "lon": 66.96,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "silk"
+    ],
+    "films": [],
+    "source": "https://whc.unesco.org/en/list/603/",
+    "coordinateSource": "https://github.com/Yao9888/earth-roulette/blob/v20/data.js",
+    "reason": "古丝路文化交汇城市；沿用原地点代表坐标及已有直链",
+    "existing": true,
+    "batch": "V23"
+  },
+  {
+    "cn": "布哈拉",
+    "en": "Bukhara",
+    "country": "乌兹别克斯坦",
+    "lat": 39.77,
+    "lon": 64.43,
+    "region": "亚洲",
+    "topics": [
+      "unesco",
+      "silk"
+    ],
+    "films": [],
+    "source": "https://whc.unesco.org/en/list/602/",
+    "coordinateSource": "https://github.com/Yao9888/earth-roulette/blob/v20/data.js",
+    "reason": "中亚丝路重要历史城市；沿用原地点代表坐标及已有直链",
+    "existing": true,
+    "batch": "V23"
+  },
+  {
+    "cn": "纳斯卡线",
+    "en": "Nazca Lines",
+    "country": "秘鲁",
+    "region": "南美洲",
+    "lat": -14.72583,
+    "lon": -75.14861,
+    "source": "https://whc.unesco.org/en/list/700",
+    "coordinateSource": "https://whc.unesco.org/en/list/0700/maps/",
+    "topics": [
+      "unesco",
+      "ruins"
+    ],
+    "reason": "前哥伦布时期的沙漠地画",
+    "films": [
+      [
+        "f7fQzwzSyJA",
+        "A Flying Visit Over Nazca | Backpacking Peru Travel Vlog",
+        "历史漫游"
+      ],
+      [
+        "BV147Z2YcEoH",
+        "穿过骚乱去看纳斯卡地画｜纳斯卡（秘鲁）",
+        "历史漫游"
+      ]
+    ],
+    "batch": "V23"
+  },
+  {
+    "cn": "蒂亚瓦纳科遗址",
+    "en": "Tiwanaku",
+    "country": "玻利维亚",
+    "region": "南美洲",
+    "lat": -16.555003,
+    "lon": -68.673278,
+    "source": "https://whc.unesco.org/en/list/567/maps/",
+    "coordinateSource": "https://whc.unesco.org/en/list/567/maps/",
+    "topics": [
+      "unesco",
+      "ruins",
+      "faith"
+    ],
+    "reason": "古代蒂亚瓦纳科文化的礼仪和政治中心",
+    "films": [
+      [
+        "oLvd3OviMVI",
+        "THE MYSTERIOUS RUINS OF TIWANAKU + LA PAZ CEMETERY #vlog",
+        "历史漫游"
+      ]
+    ],
+    "batch": "V23"
+  },
+  {
+    "cn": "昌昌遗址",
+    "en": "Chan Chan",
+    "country": "秘鲁",
+    "region": "南美洲",
+    "lat": -8.107836,
+    "lon": -79.074737,
+    "source": "https://whc.unesco.org/en/list/366/",
+    "coordinateSource": "https://whc.unesco.org/en/list/0366/maps/",
+    "topics": [
+      "unesco",
+      "ruins",
+      "architecture"
+    ],
+    "reason": "奇穆王国大型土坯古城",
+    "films": [
+      [
+        "POoZONhuEgs",
+        "A MAIOR CIDADE DE BARRO | Chan Chan, Trujillo, Peru | Povo Chimú",
+        "历史漫游"
+      ]
+    ],
+    "batch": "V23"
+  },
+  {
+    "cn": "复活节岛·阿胡汤加里基",
+    "en": "Ahu Tongariki",
+    "country": "智利",
+    "region": "南美洲",
+    "lat": -27.12577,
+    "lon": -109.27699,
+    "source": "https://chile.travel/en/attractions/ahu-tongariki/",
+    "coordinateSource": "https://mapcarta.com/W221696391/Map",
+    "topics": [
+      "unesco",
+      "ruins",
+      "architecture"
+    ],
+    "reason": "拉帕努伊国家公园内十五尊摩艾石像祭坛",
+    "films": [
+      [
+        "ns0JNskH4es",
+        "Days 10/11 - Tongariki and Ahu Akivi | Chile Travel Vlog",
+        "历史漫游"
+      ]
+    ],
+    "batch": "V23"
+  },
+  {
+    "cn": "卡塔赫纳历史城区",
+    "en": "Cartagena Fortified Historic Centre",
+    "country": "哥伦比亚",
+    "region": "南美洲",
+    "lat": 10.416667,
+    "lon": -75.533333,
+    "source": "https://whc.unesco.org/en/list/285/maps/",
+    "coordinateSource": "https://whc.unesco.org/en/list/285/maps/",
+    "topics": [
+      "unesco",
+      "architecture"
+    ],
+    "reason": "历史港口城墙与防御建筑群的代表点",
+    "films": [
+      [
+        "qumB2RBCV58",
+        "Cartagena: Is it worth it? The oldest historic center in South America",
+        "历史漫游"
+      ]
+    ],
+    "batch": "V23"
+  },
+  {
+    "cn": "迦太基遗址",
+    "en": "Carthage Archaeological Site",
+    "country": "突尼斯",
+    "region": "非洲",
+    "lat": 36.852778,
+    "lon": 10.323306,
+    "source": "https://whc.unesco.org/en/list/037/maps/",
+    "coordinateSource": "https://whc.unesco.org/en/list/037/maps/",
+    "topics": [
+      "unesco",
+      "ruins"
+    ],
+    "reason": "古代腓尼基和罗马文明遗址，采用山丘片区代表点",
+    "films": [
+      [
+        "bKcX-cO37P4",
+        "260- Carthage, Tunis (travel vlog in Tunisia)",
+        "历史漫游"
+      ]
+    ],
+    "batch": "V23"
+  },
+  {
+    "cn": "杰姆圆形竞技场",
+    "en": "El Jem Amphitheatre",
+    "country": "突尼斯",
+    "region": "非洲",
+    "lat": 35.29639,
+    "lon": 10.70694,
+    "source": "https://whc.unesco.org/en/list/38",
+    "coordinateSource": "https://whc.unesco.org/en/list/38/maps/",
+    "topics": [
+      "unesco",
+      "ruins",
+      "architecture"
+    ],
+    "reason": "北非保存的罗马圆形竞技场",
+    "films": [
+      [
+        "6S9fzXUrwV4",
+        "The Insane Roman Coliseum You've Never Heard Of (El Jem, Tunisia) Travel Vlog",
+        "历史漫游"
+      ],
+      [
+        "BV17QpneuEW7",
+        "突尼斯埃尔杰姆斗兽场 Amphitheater of El Jem",
+        "历史漫游"
+      ]
+    ],
+    "batch": "V23"
+  },
+  {
+    "cn": "基尔瓦基斯瓦尼遗址",
+    "en": "Kilwa Kisiwani",
+    "country": "坦桑尼亚",
+    "region": "非洲",
+    "lat": -8.957778,
+    "lon": 39.522778,
+    "source": "https://whc.unesco.org/en/list/144/maps",
+    "coordinateSource": "https://whc.unesco.org/en/list/144/maps",
+    "topics": [
+      "unesco",
+      "ruins"
+    ],
+    "reason": "印度洋贸易网络中斯瓦希里古港岛遗址",
+    "films": [
+      [
+        "NvqMGb1HBWQ",
+        "Traveling TANZANIA as solo female traveller | Kilwa Kisiwani",
+        "历史漫游"
+      ]
+    ],
+    "batch": "V23"
+  },
+  {
+    "cn": "麦罗埃金字塔",
+    "en": "Meroe Pyramids",
+    "country": "苏丹",
+    "region": "非洲",
+    "lat": 16.937383,
+    "lon": 33.75705,
+    "source": "https://whc.unesco.org/document/168998#page=6",
+    "coordinateSource": "https://whc.unesco.org/document/168998#page=6",
+    "topics": [
+      "unesco",
+      "ruins",
+      "architecture"
+    ],
+    "reason": "库施王国墓葬遗址，采用北南墓地代表点",
+    "films": [
+      [
+        "mKbHCtjZv9c",
+        "SOLO WOMAN travels thru SUDAN | Meroe Pyramids and Traditions",
+        "历史漫游"
+      ]
+    ],
+    "batch": "V23"
+  },
+  {
+    "cn": "巴西利亚大教堂",
+    "en": "Cathedral of Brasília",
+    "country": "巴西",
+    "region": "南美洲",
+    "lat": -15.79835,
+    "lon": -47.87555,
+    "source": "https://whc.unesco.org/en/list/445",
+    "coordinateSource": "https://mapcarta.com/W66379902",
+    "topics": [
+      "unesco",
+      "faith",
+      "architecture"
+    ],
+    "reason": "巴西利亚世界遗产城市内的现代主义宗教建筑",
+    "films": [
+      [
+        "Y_F2nQYqZtQ",
+        "4K SIGHTSEEING: Catedral Metropolitana de Brasília | Brazil 2020",
+        "历史漫游"
+      ]
+    ],
+    "batch": "V23"
   }
 ]
