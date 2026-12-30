@@ -98,8 +98,11 @@ function renderCountryHuman(){
    block.classList.add('country-festival-block')
    const o=document.createElement('p');o.className='festival-original';o.textContent=quote.original+' · '+quote.scope
    const dl=document.createElement('dl');dl.className='festival-details'
-   for(const [heading,content] of [['节日时间',quote.when],['来源与历史',quote.origin],['庆祝习俗',quote.custom],['文化寓意',quote.meaning]]){
-    const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=heading;dd.textContent=content;dl.append(dt,dd)
+   for(const [heading,key] of [['节日时间','when'],['来源与历史','origin'],['庆祝习俗','custom'],['文化寓意','meaning']]){
+    const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=heading;dd.textContent=quote[key];
+    const sup=document.createElement('sup');sup.className='country-citations';sup.setAttribute('aria-label',heading+'资料来源');
+    for(const ref of quote.fieldRefs?.[key]||[]){const src=p.sources[ref];if(!src||!/^https:\/\//.test(src[1]))continue;const a=document.createElement('a');a.href=src[1];a.target='_blank';a.rel='noopener noreferrer';a.textContent='['+(ref+1)+']';a.title=src[0];a.setAttribute('aria-label','查阅'+heading+'资料：'+src[0]);sup.append(a)}
+    if(sup.childElementCount)dd.append(document.createTextNode(' '),sup);dl.append(dt,dd)
    }
    text.className='country-quote-context';text.textContent='资料：'+quote.sourceName
    const a=document.createElement('a');a.className='festival-youtube';a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(quote.search);a.target='_blank';a.rel='noopener noreferrer';a.textContent='▶ YouTube 搜索';a.setAttribute('aria-label','在 YouTube 搜索 '+quote.search)
