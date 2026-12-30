@@ -474,12 +474,48 @@ function renderKnowledgeDialog(i){
  $('knowledgeNote').textContent='资料整理日期：'+card.checked+'。'+card.statNote+' 联合国地理名称及统计分类不代表对主权地位的判断。'
 }
 $('knowledgeOpen').onclick=()=>{renderKnowledgeDialog(id);$('knowledgeDialog').showModal()}
+// Smart search is entirely client-side: no background fetch, retries, scraping, or platform API.
+let smartPlatformChoice=read('smartPlatform',null)
+let lastSmartSearch={at:-Infinity,query:'',platform:''}
+const smartPlatform=$('smartPlatform'),smartResults=$('smartSearchResults'),smartStatus=$('smartSearchStatus')
+smartPlatform.onchange=()=>{
+ smartPlatformChoice=smartPlatform.value
+ save('smartPlatform',smartPlatformChoice)
+ smartStatus.textContent=''
+ renderSmartSearch()
+}
+function renderSmartSearch(){
+ const platform=smartPlatformChoice==='b'||smartPlatformChoice==='y'?smartPlatformChoice:source.value==='b'||source.value==='only'?'b':source.value==='y'?'y':preferB?'b':'y'
+ smartPlatform.value=platform
+ smartResults.replaceChildren()
+ const opts=smartSearchOptions(id,platform,collectionEl.value)
+ for(const opt of opts){
+  const a=document.createElement('a'),title=document.createElement('strong'),query=document.createElement('small')
+  a.href=opt.url;a.target='_blank';a.rel='noopener noreferrer'
+  title.textContent=opt.label+' ↗';query.textContent=opt.query
+  a.append(title,query)
+  a.addEventListener('click',e=>{
+   const now=performance.now()
+   if(!smartCanOpen(lastSmartSearch,now,platform,opt.query)){
+    e.preventDefault()
+    smartStatus.textContent='刚刚已经发起过搜索，稍等几秒再试，避免重复请求。'
+    return
+   }
+   lastSmartSearch={at:now,query:opt.query,platform}
+   smartStatus.textContent='已打开'+(platform==='b'?'哔哩哔哩':'YouTube')+'搜索页：'+opt.label
+  })
+  smartResults.append(a)
+ }
+ $('smartSearchHint').textContent=places[id][0]+' · '+opts.length+' 个推荐关键词。仅在主动点击时打开平台搜索页面。'
+}
 function renderVideos(){
+ renderSmartSearch()
  const mode=source.value,bFirst=mode==='b'||mode==='only'||(mode==='auto'&&preferB)
  net.textContent=networkHint+' · '+(mode==='only'?'仅 B站':(bFirst?'B站':'YouTube')+' 优先')
  const [c,en,n]=places[id]
  const rows=places[id].slice(5),isB=r=>r[0].startsWith('BV')
  if(!rows.length||(mode==='only'&&!rows.some(isB))){
+  $('smartSearchPanel').open=true
   const link=(url,query,label)=>{
    const a=document.createElement('a')
    a.target='_blank';a.rel='noopener noreferrer';a.className='find'
@@ -504,7 +540,7 @@ function renderVideos(){
  }).join('')
 }
 function show(i,move=true){
- id=i;const [city,en,nation,y,x]=places[i]
+ id=i;smartStatus.textContent='';const [city,en,nation,y,x]=places[i]
  $('themeLine').textContent=topicsFor(i).join('　·　')
  const d=details[i]
  $('population').textContent=d?'联合国 2025 · 第 '+d.rank+' 名 · 约 '+(d.pop/10).toFixed(1)+' 万人'+(d.note?' · '+d.note:''):''

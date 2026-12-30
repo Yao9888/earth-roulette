@@ -10,6 +10,7 @@ const code = [
  extract('function renderVideos()', 'function show('),
  `
  const ids=places.map((_,i)=>i), collectionEl={}, source={}, areas={}, scope={}
+ function renderSmartSearch(){}
  const $=()=>({value:''}), matches=()=>true, net={}, preferB=true, networkHint=''
  const document={createElement:()=>({})},videos={replaceChildren(){this.links=[]},append(a){this.links.push(a)}}
  let id
