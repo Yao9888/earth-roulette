@@ -1,2 +1,43 @@
-# earth-roulette
-地球盲盒 🌏 转动 3D 地球，随机抽取旅行目的地，跟着 B站和 YouTube 的 Vlog 看世界。Random travel destination picker with an interactive 3D globe.
+# 地球盲盒 · Earth Roulette
+
+今天去哪里？选一个主题，转动 3D 地球，看看落点附近的人怎么逛街、吃饭和生活。
+
+**[打开地球盲盒](https://earth-roulette-fahu-7k2.ripeowl256.chatgpt.site) · [查看 14 个主题的进度与计划](ROADMAP.md)**
+
+Spin an interactive globe, pick a random destination and explore it through travel vlogs on Bilibili and YouTube.
+
+## 第一次玩
+
+1. 选「各国首都」或「世界知名海岛」。想让结果更意外，就把地区和国家留在全部。
+2. 随机抽取地点，点开片单里的视频。也可以从城市库直接查看感兴趣的地方。
+3. 标记到访足迹。换设备之前先导出个人记录，网页工具包本身不包含足迹。
+
+## 当前数据
+
+站点第 10 版共收录 **722 个地点、1,075 个不同的视频编号**。其中 370 个地点符合常规随机抽取条件。专题可能重叠，视频是否仍可播放取决于原平台。
+
+例如，百万级城市图鉴里能找到 511 个城市，常规随机池里有 236 个。当前每个地点至少需要两条视频，其中至少一条来自 B 站。我们计划让所有首都和百万级城市都能抽到，并标明哪些地点暂时只有搜索入口。
+
+## 本地运行
+
+下载并解压仓库，在项目根目录运行以下命令。无需安装前端依赖。
+
+```sh
+python3 -m http.server 8000
+```
+
+打开 http://localhost:8000/ 。Windows 也可以使用 `py -m http.server 8000`。如需离线浏览，可解压 [EarthBox-9.zip](EarthBox-9.zip)，双击 EarthBox.html。视频播放需要联网，最新代码以仓库根目录为准。
+
+## 维护指南
+
+| 文件 | 修改位置 |
+| --- | --- |
+| index.html | 页面布局、样式、筛选控件和弹窗 |
+| globe.js、earth.jpg | 地球渲染与表面贴图 |
+| data.js | 地点、坐标、视频编号、主题成员和 ready 函数 |
+| app.js | 抽取、地理筛选、足迹、片单与计划面板 |
+| 其他 JPG | 部分 YouTube 视频的本地缩略图 |
+
+提交新地点时请附中英文地名、国家或地区、经纬度和来源。修复视频时请附地点、失效链接与替代 Vlog，优先推荐中文实拍。外部视频及相关素材的权利归各自权利人所有。
+
+修改数据后运行 `node coverage.cjs` 核对统计，并在页面测试随机抽取、切换主题、空结果和足迹导出。
