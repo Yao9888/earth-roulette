@@ -7,7 +7,8 @@ s=(d/'index.html').read_text()
 for file in ['data.js','globe.js','app.js']:
  js=(d/file).read_text()
  if file=='app.js':
-  js=js.replace("'earth.jpg'",json.dumps(image(d/'earth.jpg')))
+  for texture in ["earth.jpg","earth-8k.jpg"]:
+   js=js.replace(repr(texture),json.dumps(image(d/texture)))
  s=s.replace('<script src='+file+'></script>','<script>'+js+'</script>')
 with zipfile.ZipFile(d/'EarthBox.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
  z.writestr('EarthBox.html',s)
