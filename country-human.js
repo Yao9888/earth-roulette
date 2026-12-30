@@ -35,16 +35,26 @@ function renderPlaceCountryLinks(container,i,mode){
  })
  if(mode==='knowledge')target.append(document.createTextNode(' · '+places[i][0]+' · 知识卡'))
 }
-const countryHumanState={name:'',section:0,page:0}
+const countryHumanState={name:'',section:0,page:0,quoteMode:'history'}
 const chEl=id=>document.getElementById(id)
+// Same viewport rule as the globe layout (short touch landscape is mobile).
+const countryMobile=matchMedia('(max-width:767px),(max-width:999px) and (max-height:599px) and (hover:none)')
 function countrySectionPages(blocks){
- // Small fixed batches preserve comfortable line length; very long blocks are shown
- // alone. The content pane scrolls separately from the fixed header and page controls.
- const out=[];let page=[],chars=0
+ // Desktop keeps its existing batches. On phones, estimate wrapped text lines
+ // from the full bilingual content and usable reading area. Never truncate or
+ // split an oversized entry; it scrolls inside the content pane on its own page.
+ const mobile=countryMobile.matches
+ const columns=Math.max(12,Math.floor((window.innerWidth*.96-46)/14))
+ const budget=Math.max(5,Math.floor((window.innerHeight*.94-260)/24))
+ const lines=t=>String(t??'').split('\n').reduce((n,l)=>n+Math.max(1,Math.ceil([...l].reduce((sum,c)=>sum+(/[\u0000-\u024f]/.test(c)?.55:1),0)/columns)),0)
+ const out=[];let page=[],size=0
  for(const b of blocks||[]){
-  const n=(b[0]?.length||0)+(b[1]?.length||0)
-  if(page.length&&(page.length>=3||chars+n>470)){out.push(page);page=[];chars=0}
-  page.push(b);chars+=n
+  const q=b[3]
+  const n=mobile
+   ? 3+lines(b[0])+(q?lines(q.zh)+lines(q.originalLabel+'：'+q.original)+lines(q.context+'\n出处：'+q.sourceName+'\n价值线索：'+q.interpretation):lines(b[1]))
+   : (b[0]?.length||0)+(b[1]?.length||0)
+  if(page.length&&(page.length>=3||size+n>(mobile?budget:470))){out.push(page);page=[];size=0}
+  page.push(b);size+=n
  }
  if(page.length)out.push(page)
  return out.length?out:[[]]
@@ -52,18 +62,26 @@ function countrySectionPages(blocks){
 function renderCountryHuman(){
  const p=countryProfiles[countryHumanState.name];if(!p)return
  const s=countryHumanState.section
- const blocks=p.sections[s]||[]
+ const hq=p.sections[7]||[],fq=(typeof countryProverbRecords!=='undefined'?countryProverbRecords[p.name]:[])||[]
+ const folk=s===7&&countryHumanState.quoteMode==='folk'
+ const blocks=folk?fq:p.sections[s]||[]
+ chEl('countryQuoteSwitch').hidden=s!==7
+ chEl('countryHistorical').textContent='历史名言 · '+hq.length
+ chEl('countryProverbs').textContent='民间智慧与价值表达 · '+fq.length
+ chEl('countryHistorical').setAttribute('aria-pressed',String(!folk))
+ chEl('countryProverbs').setAttribute('aria-pressed',String(folk))
  const pages=countrySectionPages(blocks)
  countryHumanState.page=Math.min(Math.max(countryHumanState.page,0),pages.length-1)
  chEl('countryTitle').textContent=p.name+' · 国家人文知识系统'
  chEl('countryPicker').value=p.name
  chEl('countryMeta').textContent=p.en+' · 资料整理 '+p.checked
  chEl('countrySectionTitle').textContent=(s+1)+'. '+countryCategoryNames[s]
- chEl('countrySectionIntro').textContent=countryCategoryIntros[s]
+ chEl('countrySectionIntro').textContent=folk?'包含传统格言、俗语、文化价值表达与公共价值文献，保留资料原文及中文译意。共享语言传统并非国家独有；点击角标查阅出处。':countryCategoryIntros[s]
  const tabs=[...chEl('countryCategories').querySelectorAll('button')]
  tabs.forEach((b,i)=>{b.setAttribute('aria-selected',i===s?'true':'false');b.tabIndex=i===s?0:-1})
  chEl('countryPanel').setAttribute('aria-labelledby','countryTab'+s)
  const host=chEl('countryBlocks');host.replaceChildren()
+ if(folk&&!blocks.length){const msg=document.createElement('p');msg.textContent='该地区仍在补充可核验且有当地原文的民间格言。';host.append(msg)}
  for(const [label,line,refs,quote] of pages[countryHumanState.page]){
   const block=document.createElement('section');block.className='country-block'
   const h=document.createElement('h4'),text=document.createElement('p')
@@ -71,8 +89,8 @@ function renderCountryHuman(){
   if(s===7&&quote){
    block.classList.add('country-quote-block');const q=document.createElement('blockquote');q.textContent='“'+quote.zh.replace(/^[“"]|[”"]$/g,'')+'”'
    block.append(h,q)
-   if(quote.original&&quote.original!==quote.zh){const o=document.createElement('p');o.className='country-quote-original';o.textContent=quote.originalLabel+'：'+quote.original;block.append(o)}
-   text.className='country-quote-context';text.textContent=quote.context+'\n出处：'+quote.sourceName+'\n价值线索：'+quote.interpretation
+   if(quote.original&&(folk||quote.original!==quote.zh)){const o=document.createElement('p');o.className='country-quote-original';o.textContent=quote.originalLabel+'：'+quote.original;block.append(o)}
+   text.className='country-quote-context';text.textContent=quote.context+'\n出处：'+quote.sourceName+'\n'+(folk?'译意说明：':'价值线索：')+quote.interpretation
    block.append(text)
   }else{text.textContent=line;block.append(h,text)}
   if(refs?.length){
@@ -85,6 +103,11 @@ function renderCountryHuman(){
   }
   host.append(block)
  }
+ const jump=chEl('countryPageJump')
+ jump.max=String(pages.length-1)
+ jump.value=String(countryHumanState.page)
+ jump.setAttribute('aria-valuetext','第 '+(countryHumanState.page+1)+' / '+pages.length+' 页')
+ jump.disabled=pages.length<=1
  chEl('countryPageInfo').textContent='第 '+(countryHumanState.page+1)+' / '+pages.length+' 页 · '+blocks.length+' 个知识条目'
  chEl('countryPrev').disabled=countryHumanState.page===0
  chEl('countryNext').disabled=countryHumanState.page>=pages.length-1
@@ -93,7 +116,7 @@ function renderCountryHuman(){
 }
 function openCountryHuman(name){
  if(!Object.hasOwn(countryProfiles,name))return
- countryHumanState.name=name;countryHumanState.section=0;countryHumanState.page=0
+ countryHumanState.name=name;countryHumanState.section=0;countryHumanState.page=0;countryHumanState.quoteMode='history'
  renderCountryHuman()
  const dialog=chEl('countryDialog')
  if(!dialog.open)dialog.showModal()
@@ -112,6 +135,16 @@ function openCountryHuman(name){
   b.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%countryCategoryNames.length;else if(e.key==='ArrowLeft')next=(i+countryCategoryNames.length-1)%countryCategoryNames.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=countryCategoryNames.length-1;else return;e.preventDefault();countryHumanState.section=next;countryHumanState.page=0;renderCountryHuman();chEl('countryTab'+next).focus()})
   tabs.append(b)
  })
+ chEl('countryHistorical').onclick=()=>{countryHumanState.quoteMode='history';countryHumanState.page=0;renderCountryHuman()}
+ chEl('countryProverbs').onclick=()=>{countryHumanState.quoteMode='folk';countryHumanState.page=0;renderCountryHuman()}
  chEl('countryPrev').onclick=()=>{countryHumanState.page--;renderCountryHuman()}
  chEl('countryNext').onclick=()=>{countryHumanState.page++;renderCountryHuman()}
+ chEl('countryPageJump').addEventListener('input',e=>{countryHumanState.page=Number(e.target.value);renderCountryHuman()})
+ let resizeTimer=0
+ window.addEventListener('resize',()=>{
+  if(!chEl('countryDialog').open)return
+  clearTimeout(resizeTimer)
+  resizeTimer=setTimeout(()=>{if(chEl('countryDialog').open)renderCountryHuman()},160)
+ })
+
 })();

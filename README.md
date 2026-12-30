@@ -25,6 +25,12 @@ V20 默认加载 4K（4096×2048），不会因缩放自动加载 8K。点击倍
 
 两档贴图均由 [NASA Earth Observatory · Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/) 的 [2004 年 8 月地形和海底地貌图](https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/august/world.topo.bathy.200408.3x21600x10800.jpg) 缩小、压缩而成。原图 21600 × 10800，非实时影像。仓库不包含视频封面。
 
+## V32 · 民间智慧与价值表达、拖动翻页
+
+- 「8 · 历史名言」保留 1,141 条原有历史名言，另设「民间智慧与价值表达」：199 个国家／地区共 3,987 条补充记录，每地至少 20 条，均有资料原文、中文释意和可点击的出处。共享语言表达并非国家独有；公共价值文献不等于全民价值观。部分译文为机器辅助，优先核查原出处。
+- 国家知识库底部固定分页控制：拖动进度滑块即时翻页，也可逐页浏览；手机依据可用阅读空间分配完整条目，不折叠或截断原文。平板和桌面保持原布局。
+- 详见 [数据及来源说明](VALUE-QUOTES.md)。
+
 ## V31 · 手机随机动画与平板布局
 
 - 手机的随机下一站按钮在地球上方，与完整球体保持同屏，点击后不必滚动才能观看抽取动画。
